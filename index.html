@@ -51,7 +51,7 @@ nav a[aria-current]{color:var(--ink);border-bottom-color:var(--oro)}
 .dock h4{margin:0 0 .4rem;font:700 .8rem var(--ui);color:var(--ink)}.dock ul{list-style:none;margin:0 0 .9rem;padding:0}
 .dock li{display:flex;align-items:center;gap:.4rem;padding:.25rem .3rem;border-radius:2px;color:var(--ink2)}.dock li.on{background:var(--parch);color:var(--amber-ink);font-weight:600}.dock li i{width:.7rem;height:.7rem;display:inline-block;border-radius:1px}.dock li em{margin-left:auto;font-style:normal;color:var(--muted)}
 .rd{background:var(--paper);margin:.6rem;border:1px solid var(--rule);padding:1rem .8rem 1rem 1.2rem}
-.rd .row{display:grid;grid-template-columns:1fr 6.5rem;gap:.8rem;align-items:start;margin-bottom:.9rem;font-size:.9rem;line-height:1.55}
+.rd .row{display:grid;grid-template-columns:1fr 8rem;gap:.8rem;align-items:start;margin-bottom:.9rem;font-size:.9rem;line-height:1.55}
 .rd mark{background:transparent;color:inherit;padding:0 .05em}
 .rd .h1m{background:linear-gradient(var(--parch),var(--parch)) 0 0/0 100% no-repeat,linear-gradient(var(--oro),var(--oro)) 0 100%/0 2px no-repeat;animation:hl 1s forwards}
 .rd .row:nth-child(1) mark{animation-delay:1.4s}.rd .row:nth-child(2) mark{animation-delay:2.6s}
@@ -140,11 +140,11 @@ kbd{font:600 .75rem var(--ui);border:1px solid var(--rule);border-bottom-width:2
 .faq{max-width:50rem}.faq details{border-bottom:1px solid var(--rule)}.faq summary{cursor:pointer;font:600 1.2rem var(--disp);padding:1.1rem 2rem 1.1rem 0;list-style:none;position:relative}.faq summary::after{content:"+";position:absolute;right:.3rem;color:var(--oro);font-size:1.6rem;transition:rotate .2s}.faq details[open] summary::after{rotate:45deg}.faq details p{padding:0 0 1.2rem;color:var(--ink2);animation:fin .3s}
 @media(max-width:900px){.tree .n{grid-template-columns:1rem 1fr auto 5rem}.tree kbd{display:none}.flow,.pv,.tri,.tri2,.stp,.req4{grid-template-columns:1fr}.hub{margin:3rem auto}.hub::before,.hub::after{display:none}.wire{width:3px;height:3rem;margin:0 auto;background:repeating-linear-gradient(var(--oro) 0 8px,transparent 8px 16px)}.winlogo{width:5rem}.cmp,.mgrid,.themes{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.cats .q,.files .q{opacity:1;transform:none}.bar b{width:var(--w)}.ring,.wire,.hub::before,.hub::after{animation:none}}
-.head h1,.head p{max-width:min(46rem,calc(100% - 13rem))}.pcin .q{grid-template-columns:1fr;border-top:0}@media(max-width:900px){.head h1,.head p{max-width:100%}.head::after{display:none}}.head:has(.dl)::after{display:none}.dl>div{flex:1}.head .dl h1,.head .dl p{max-width:none}.winlogo{width:11rem}</style>
+.head h1,.head p{max-width:min(46rem,calc(100% - 13rem))}.pcin .q{grid-template-columns:1fr;border-top:0}@media(max-width:900px){.head h1,.head p{max-width:100%}.head::after{display:none}}.head:has(.dl)::after{display:none}.dl>div{flex:1}.head .dl h1,.head .dl p{max-width:none}.winlogo{width:11rem}.msi{width:1.4rem;height:1.4rem;flex:none}.ms-btn,.msl{display:inline-flex;align-items:center;gap:.6rem}.msl{display:flex!important}.ann .msi{vertical-align:-.3rem;margin-right:.5rem}</style>
 </head>
 <body>
 <a class="skip" href="#" onclick="event.preventDefault();document.getElementById('main').setAttribute('tabindex','-1');document.getElementById('main').focus()">Saltar al contenido</a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="44 44 452 452">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ms" viewBox="0 0 24 24"><path d="M8.5 8V6.5a3.5 3.5 0 017 0V8" fill="none" stroke="#5B6270" stroke-width="1.6"/><rect x="3.5" y="7.5" width="17" height="14" rx="2" fill="#F2F2F2" stroke="#C6CAD2"/><rect x="8.2" y="10.8" width="3.6" height="3.6" fill="#F25022"/><rect x="12.2" y="10.8" width="3.6" height="3.6" fill="#7FBA00"/><rect x="8.2" y="14.8" width="3.6" height="3.6" fill="#00A4EF"/><rect x="12.2" y="14.8" width="3.6" height="3.6" fill="#FFB900"/></symbol><symbol id="mark" viewBox="44 44 452 452">
   <defs>
     <clipPath id="jq-top"><rect x="251.5" y="273.5" width="89.5" height="16"/><rect x="90" y="289" width="300" height="52.5"/></clipPath>
     <clipPath id="jq-bot"><rect x="90" y="348.5" width="300" height="90"/></clipPath>
@@ -156,7 +156,7 @@ kbd{font:600 .75rem var(--ui);border:1px solid var(--rule);border-bottom-width:2
   <path d="M341.2 274.6C341.2 274.6 355.3 274.1 340.4 274.1C325.6 274.0 267.0 274.0 252.2 274.1C237.4 274.1 251.7 274.2 251.6 274.3C251.4 274.5 251.2 269.8 251.2 274.9C251.1 280.1 251.3 298.6 251.3 305.2C251.3 311.8 251.4 311.1 251.1 314.4C250.7 317.8 249.9 322.4 249.3 325.2C248.7 328.0 248.0 329.7 247.4 331.1C246.9 332.4 246.2 332.8 245.8 333.4C245.5 334.0 245.6 334.3 245.3 334.7C245.1 335.0 244.9 335.2 244.3 335.6C243.7 335.9 242.4 336.6 241.6 336.9C240.7 337.2 240.6 337.3 239.1 337.4C237.5 337.5 233.9 337.6 232.1 337.6C230.2 337.5 229.2 337.4 228.1 337.2C226.9 337.0 226.0 336.9 224.9 336.6C223.8 336.2 222.1 335.6 221.4 335.3C220.8 335.0 221.1 335.1 220.9 334.6C220.8 334.0 220.9 333.1 220.7 332.2C220.5 331.3 219.8 330.2 219.6 329.3C219.3 328.4 219.5 327.9 219.2 326.9C218.9 326.0 218.1 324.5 217.8 323.6C217.5 322.6 217.7 321.9 217.4 321.2C217.1 320.5 216.4 319.9 216.1 319.3C215.7 318.7 215.6 318.0 215.3 317.4C215.0 316.9 214.5 316.7 214.2 316.1C213.8 315.4 214.0 315.0 213.2 313.7C212.4 312.4 210.7 309.9 209.4 308.3C208.2 306.7 207.4 305.5 205.7 303.9C204.0 302.3 200.7 299.7 199.3 298.7C198.0 297.7 198.1 298.1 197.6 297.8C197.0 297.5 196.8 297.0 196.2 296.7C195.6 296.4 194.4 296.1 193.8 295.8C193.2 295.5 192.9 294.9 192.4 294.7C192.0 294.4 191.7 294.6 191.1 294.3C190.4 294.0 189.5 293.1 188.7 292.8C187.9 292.5 187.0 292.6 186.2 292.3C185.4 292.0 184.6 291.4 183.7 291.1C182.8 290.8 181.4 290.7 180.6 290.4C179.7 290.2 180.0 289.8 178.4 289.6C176.8 289.3 172.9 288.9 170.9 288.8C169.0 288.7 168.4 288.7 166.6 288.8C164.7 288.9 161.2 289.2 159.7 289.4C158.1 289.7 158.3 290.0 157.3 290.3C156.3 290.6 154.7 290.7 153.7 291.1C152.7 291.4 152.0 292.0 151.2 292.3C150.4 292.6 149.3 292.6 148.7 292.8C148.1 293.1 148.1 293.5 147.4 293.8C146.8 294.1 145.4 294.5 144.8 294.8C144.2 295.1 144.3 295.5 143.7 295.8C143.1 296.1 141.9 296.4 141.3 296.7C140.7 297.0 140.6 297.4 140.2 297.7C139.7 298.0 140.0 297.4 138.6 298.4C137.2 299.5 133.9 301.9 131.8 303.9C129.7 306.0 127.5 308.9 126.1 310.9C124.6 312.9 123.9 314.9 123.3 315.9C122.7 317.0 122.6 316.5 122.3 317.1C122.0 317.6 121.8 318.6 121.4 319.2C121.1 319.8 120.5 320.0 120.2 320.8C119.9 321.6 119.8 323.0 119.6 323.8C119.3 324.7 118.8 325.0 118.6 325.9C118.3 326.9 118.2 328.1 117.9 329.3C117.6 330.5 117.0 331.4 116.7 332.9C116.4 334.4 116.4 335.6 116.3 338.3C116.2 341.0 116.1 347.1 116.3 349.3C116.6 351.6 117.4 350.7 117.8 351.8C118.2 352.9 118.2 354.8 118.6 355.9C118.9 357.1 119.5 357.8 119.8 358.7C120.1 359.6 120.0 360.8 120.3 361.6C120.6 362.3 121.2 362.6 121.6 363.3C121.9 364.0 122.2 365.2 122.6 365.8C122.9 366.4 123.1 366.2 123.4 366.8C123.7 367.4 123.9 368.4 124.3 369.2C124.8 370.0 124.9 370.4 126.1 371.8C127.2 373.3 129.4 375.9 131.4 377.9C133.5 380.0 137.1 382.8 138.6 383.9C140.0 385.0 139.5 384.3 139.9 384.6C140.4 384.9 140.8 385.4 141.3 385.7C141.9 386.0 142.5 386.0 143.2 386.4C143.9 386.9 144.2 387.0 145.4 388.3C146.6 389.6 147.7 391.7 150.4 394.4C153.2 397.2 157.6 401.5 161.8 404.7C166.0 407.9 172.9 412.2 175.6 413.8C178.2 415.4 176.9 414.1 177.6 414.4C178.2 414.8 179.0 415.5 179.7 415.8C180.4 416.1 180.9 416.0 181.6 416.3C182.3 416.6 183.1 417.4 183.9 417.8C184.8 418.2 185.8 418.4 186.4 418.7C187.1 419.0 187.0 419.4 187.8 419.7C188.6 420.0 190.2 420.1 191.1 420.4C191.9 420.7 192.0 421.1 192.9 421.4C193.9 421.7 195.8 421.9 196.8 422.2C197.8 422.5 197.9 423.0 199.1 423.3C200.2 423.6 202.1 423.6 203.7 423.9C205.3 424.2 206.8 424.9 208.6 425.2C210.3 425.5 212.6 425.6 214.3 425.8C216.0 426.1 215.8 426.4 218.9 426.7C222.0 427.0 229.2 427.4 232.9 427.4C236.6 427.5 238.5 427.2 241.2 426.9C243.9 426.7 246.3 426.1 249.1 425.8C251.8 425.5 255.8 425.5 257.7 425.2C259.6 424.9 259.4 424.4 260.6 424.1C261.7 423.8 263.3 423.8 264.4 423.4C265.6 423.1 266.4 422.5 267.6 422.2C268.7 421.9 270.4 421.8 271.4 421.4C272.4 421.1 272.8 420.5 273.6 420.2C274.4 419.9 275.5 419.9 276.3 419.6C277.1 419.3 277.6 418.7 278.3 418.4C279.0 418.1 280.0 418.1 280.7 417.8C281.3 417.5 281.5 417.0 282.2 416.7C282.8 416.4 283.9 416.1 284.6 415.8C285.2 415.5 285.3 415.0 285.9 414.7C286.5 414.4 287.6 414.2 288.2 413.9C288.8 413.6 289.0 413.1 289.6 412.8C290.1 412.5 290.5 412.7 291.4 412.1C292.4 411.5 294.1 409.8 295.1 409.2C296.0 408.6 296.4 408.7 296.9 408.3C297.5 408.0 297.9 407.3 298.3 407.1C298.7 406.8 298.1 407.6 299.2 406.7C300.2 405.8 303.5 402.6 304.7 401.6C305.8 400.6 304.4 402.4 306.1 400.7C307.8 399.0 312.9 393.5 314.9 391.2C317.0 388.9 317.6 387.8 318.3 386.8C319.0 385.8 318.8 385.8 319.1 385.3C319.4 384.9 319.9 384.6 320.2 384.2C320.5 383.8 320.5 383.3 320.8 382.9C321.1 382.6 321.5 382.5 321.8 381.9C322.1 381.4 322.5 380.3 322.8 379.7C323.2 379.1 323.6 378.9 323.9 378.3C324.3 377.7 324.5 376.7 324.8 376.2C325.1 375.7 325.4 375.7 325.7 375.2C326.0 374.6 326.2 373.6 326.6 372.9C326.9 372.3 327.4 372.1 327.7 371.4C328.0 370.8 328.0 369.9 328.3 369.2C328.6 368.5 329.4 367.8 329.7 367.1C330.0 366.4 329.9 365.8 330.2 365.1C330.5 364.4 331.1 363.7 331.4 362.9C331.7 362.1 331.6 361.2 331.9 360.3C332.2 359.5 332.9 358.7 333.2 357.8C333.5 356.9 333.4 356.1 333.8 354.8C334.2 353.6 335.0 351.2 335.7 350.3C336.3 349.4 337.7 349.3 337.7 349.3C337.7 349.3 337.4 342.8 337.7 340.2C337.9 337.6 338.9 335.8 339.2 333.6C339.5 331.4 339.4 329.9 339.7 326.9C340.0 324.0 340.8 324.7 341.1 315.9C341.3 307.2 341.2 274.6 341.2 274.6Z" fill="#B26214" clip-path="url(#jq-bot)"/>
 </symbol></svg>
 
-<div class="ann">Próximamente en Microsoft Store <a href="#descargar">Ver cómo descargar</a></div>
+<div class="ann"><svg class="msi" aria-hidden="true"><use href="#ms"/></svg>Próximamente en Microsoft Store <a href="#descargar">Ver cómo descargar</a></div>
 <header class="top"><div class="wrap">
 <a class="brand" href="#inicio"><svg viewBox="0 0 452 452" aria-hidden="true"><use href="#mark"/></svg>JoaQDA</a>
 <nav aria-label="Principal">
@@ -175,24 +175,24 @@ kbd{font:600 .75rem var(--ui);border:1px solid var(--rule);border-bottom-width:2
 <h1>Lee, subraya y codifica tus textos sin salir de tu equipo.</h1>
 <p class="lead">JoaQDA es un programa de escritorio para analizar entrevistas, diarios de campo y documentos. Importa, marca fragmentos, asígnales códigos de colores y recupera las citas. Todo queda en tu computador.</p>
 <div class="acts"><a class="btn" href="#descargar">Descargar para Windows</a><a class="btn q" href="#funciones">Ver las funciones</a></div>
-<small>Funciona sin conexión y sin cuenta.</small>
+<small class="msl"><svg class="msi" aria-hidden="true"><use href="#ms"/></svg>Próximamente en Microsoft Store. Funciona sin conexión y sin cuenta.</small>
 </div>
 <div class="wwrap">
 <div class="win" role="img" aria-label="Captura de JoaQDA: un documento con tres fragmentos subrayados y sus códigos de colores al margen">
-<div class="wbar"><svg viewBox="0 0 452 452"><use href="#mark"/></svg><b>JoaQDA</b><span>Feria agroalimentaria</span></div>
+<div class="wbar"><svg viewBox="0 0 452 452"><use href="#mark"/></svg><b>JoaQDA</b><span>Vida en el barrio</span></div>
 <div class="rib"><div class="tabs"><span>Inicio</span><span>Importar</span><span class="on">Códigos</span><span>Memos</span><span>Proyecto</span></div>
 <div class="tools"><span class="p">Nuevo código</span><span>Codificación inteligente</span><span>Nube de códigos</span><span>Exportar</span></div></div>
 <div class="wbody">
 <aside class="dock"><h4>Documentos</h4><ul><li>Entrevista 01</li><li class="on">Entrevista 03</li><li>Diario de campo</li></ul>
-<h4>Códigos</h4><ul><li><i style="background:var(--c8)"></i>Confianza<em>14</em></li><li><i style="background:var(--c6)"></i>Precio justo<em>9</em></li><li><i style="background:var(--c4)"></i>Vecindad<em>7</em></li><li><i style="background:var(--c2)"></i>Trueque<em>4</em></li></ul></aside>
+<h4>Códigos</h4><ul><li><i style="background:var(--c8)"></i>Redes de apoyo<em>14</em></li><li><i style="background:var(--c6)"></i>Trabajo<em>9</em></li><li><i style="background:var(--c4)"></i>Participación<em>7</em></li><li><i style="background:var(--c2)"></i>Identidad<em>4</em></li></ul></aside>
 <div class="rd">
-<div class="row"><p>En la feria uno <mark class="h1m" style="--k:var(--c8)">compra a quien conoce</mark>. Si la señora de la mora le fía una vez, vuelve el sábado siguiente.</p><span class="tag" style="--k:var(--c8)">Confianza</span></div>
-<div class="row"><p>El precio se habla, pero <mark class="h1m" style="--k:var(--c6)">el trato no se discute</mark> con cualquiera; primero hay que saludar.</p><span class="tag" style="--k:var(--c6)">Precio justo</span></div>
-<div class="row"><p>Cuando uno sale a almorzar, los puestos <mark class="h1m" style="--k:var(--c4)">se cuidan entre vecinos</mark> y nadie pierde la venta.</p><span class="tag" style="--k:var(--c4)">Vecindad</span></div>
-<div class="row mute"><p>Entrevistadora: ¿Y desde cuándo viene usted al puesto de los jueves?</p><span></span></div>
+<div class="row"><p>En el barrio uno <mark class="h1m" style="--k:var(--c8)">se apoya en los vecinos</mark>. Si falta plata para el arriendo, siempre hay alguien que presta.</p><span class="tag" style="--k:var(--c8)">Redes de apoyo</span></div>
+<div class="row"><p>Antes el empleo se conseguía por conocidos; ahora <mark class="h1m" style="--k:var(--c6)">todo pasa por el celular</mark> y cuesta más enterarse.</p><span class="tag" style="--k:var(--c6)">Trabajo</span></div>
+<div class="row"><p>En las reuniones de la junta <mark class="h1m" style="--k:var(--c4)">casi nunca se oye a los jóvenes</mark> y ellos lo notan.</p><span class="tag" style="--k:var(--c4)">Participación</span></div>
+<div class="row mute"><p>Entrevistadora: ¿Desde cuándo vive usted en este sector?</p><span></span></div>
 </div></div></div>
-<div class="fl a" aria-hidden="true"><b>Nube de códigos</b><span style="color:var(--c8);font-size:1.5rem">Confianza</span> <span style="color:var(--c6);font-size:1.1rem">Precio</span> <span style="color:var(--c4);font-size:1.25rem">Vecindad</span> <span style="color:var(--c2)">Trueque</span></div>
-<div class="fl b" aria-hidden="true"><b>Memo</b>La confianza se construye saludando antes de negociar.</div>
+<div class="fl a" aria-hidden="true"><b>Nube de códigos</b><span style="color:var(--c8);font-size:1.5rem">Apoyo</span> <span style="color:var(--c6);font-size:1.1rem">Trabajo</span> <span style="color:var(--c4);font-size:1.05rem">Participación</span> <span style="color:var(--c2)">Identidad</span></div>
+<div class="fl b" aria-hidden="true"><b>Memo</b>Las redes de apoyo se construyen con el tiempo y la confianza.</div>
 </div>
 </div></section>
 
@@ -216,29 +216,29 @@ kbd{font:600 .75rem var(--ui);border:1px solid var(--rule);border-bottom-width:2
 <p>La nube de códigos muestra cuáles aparecen más en tu proyecto. Cada código conserva su color en la lista, en el margen y en la nube, y el nombre siempre va escrito junto al color.</p>
 <ul><li>Ordena los códigos por texto o por cantidad de citas.</li><li>Agrúpalos en subcódigos y revisa sus estadísticas.</li><li>Asigna accesos directos del teclado a los que más usas.</li></ul></div>
 <div class="frame"><header>Nube de códigos</header>
-<svg class="cloud" viewBox="0 0 560 320" role="img" aria-label="Nube de códigos: Confianza, Precio justo, Vecindad, Trueque, Semilla, Transporte, Memoria, Parentesco">
-<text x="70" y="140" font-size="64" fill="#8A235E" style="animation-delay:.2s">Confianza</text>
-<text x="300" y="90" font-size="44" fill="#345284" style="animation-delay:.5s">Precio justo</text>
-<text x="330" y="190" font-size="38" fill="#049675" style="animation-delay:.8s">Vecindad</text>
-<text x="40" y="225" font-size="32" fill="#6C4C02" style="animation-delay:1.1s">Trueque</text>
-<text x="190" y="265" font-size="26" fill="#955545" style="animation-delay:1.4s">Semilla</text>
-<text x="380" y="262" font-size="24" fill="#097689" style="animation-delay:1.7s">Transporte</text>
-<text x="60" y="60" font-size="22" fill="#597417" style="animation-delay:2s">Memoria</text>
-<text x="215" y="190" font-size="20" fill="#916CB9" style="animation-delay:2.3s">Parentesco</text>
+<svg class="cloud" viewBox="0 0 560 320" role="img" aria-label="Nube de códigos: Redes de apoyo, Trabajo, Participación, Identidad, Desigualdad, Migración, Territorio, Género">
+<text x="30" y="140" font-size="52" fill="#8A235E" style="animation-delay:.2s">Redes de apoyo</text>
+<text x="330" y="80" font-size="44" fill="#345284" style="animation-delay:.5s">Trabajo</text>
+<text x="290" y="200" font-size="32" fill="#049675" style="animation-delay:.8s">Participación</text>
+<text x="40" y="225" font-size="34" fill="#6C4C02" style="animation-delay:1.1s">Identidad</text>
+<text x="190" y="285" font-size="26" fill="#955545" style="animation-delay:1.4s">Desigualdad</text>
+<text x="390" y="270" font-size="24" fill="#097689" style="animation-delay:1.7s">Migración</text>
+<text x="60" y="60" font-size="22" fill="#597417" style="animation-delay:2s">Territorio</text>
+<text x="190" y="190" font-size="20" fill="#916CB9" style="animation-delay:2.3s">Género</text>
 </svg></div>
 </div></section>
 
 <section class="parch"><div class="wrap split">
 <div class="frame rv"><header>Segmentos recuperados</header>
-<div class="q" style="--k:var(--c8)"><b>Confianza</b><small>Entrevista 03</small><p>Si la señora de la mora le fía una vez, vuelve el sábado siguiente.</p></div>
-<div class="q" style="--k:var(--c4)"><b>Vecindad</b><small>Diario de campo</small><p>Los puestos se cuidan entre vecinos cuando alguien sale a almorzar.</p></div>
-<div class="q" style="--k:var(--c2)"><b>Trueque</b><small>Entrevista 01</small><p>A veces me cambian las mazorcas por queso, y así quedamos.</p></div></div>
+<div class="q" style="--k:var(--c8)"><b>Redes de apoyo</b><small>Entrevista 03</small><p>Si falta plata para el arriendo, siempre hay alguien que presta.</p></div>
+<div class="q" style="--k:var(--c4)"><b>Participación</b><small>Diario de campo</small><p>En la reunión de la junta casi ningún joven toma la palabra.</p></div>
+<div class="q" style="--k:var(--c2)"><b>Identidad</b><small>Entrevista 01</small><p>Uno se siente de aquí aunque haya nacido en otro lado.</p></div></div>
 <div><h2>Reúne todas las citas de un código</h2><p>Elige un código y JoaQDA te muestra cada fragmento con su documento de origen. Compáralos, ordénalos y exporta la selección.</p><div style="margin-top:1.6rem"><a class="btn q" href="#funciones">Ver cómo se codifica</a></div></div>
 </div></section>
 
 <section class="deep"><div class="wrap split">
 <div><h2>Escribe memos al lado de tus códigos</h2><p>Anota una idea cuando aparece. Un memo puede quedar libre o ser el memo de todo el proyecto, y puedes buscar en todos a la vez.</p><div style="margin-top:1.6rem"><a class="btn w" href="#funciones">Ver los memos</a></div></div>
-<div class="notes rv"><div class="q n1"><b>Confianza</b>Se construye saludando antes de negociar.</div><div class="q n2"><b>Revisar</b>¿El trueque cuenta como precio justo?</div><div class="q n3"><b>Comparar</b>Con el diario de campo del sábado.</div></div>
+<div class="notes rv"><div class="q n1"><b>Redes de apoyo</b>Se construyen con el tiempo y la confianza.</div><div class="q n2"><b>Revisar</b>¿Prestar plata cuenta como apoyo?</div><div class="q n3"><b>Comparar</b>Con el diario de campo del sábado.</div></div>
 </div></section>
 
 <section><div class="wrap">
@@ -259,25 +259,25 @@ kbd{font:600 .75rem var(--ui);border:1px solid var(--rule);border-bottom-width:2
 <div><h2>Un sistema de códigos que crece contigo</h2><p>Empieza con pocos códigos y ordénalos después en subcódigos. Cada uno tiene su color, su conteo de citas y, si quieres, una tecla de acceso directo.</p>
 <ul><li>Ordena por texto o por cantidad de citas.</li><li>Consulta estadísticas por subcódigo.</li><li>Importa o exporta tu sistema de códigos y trae códigos y memos desde Excel.</li></ul></div>
 <div class="frame rv"><header>Sistema de códigos</header><div class="tree">
-<div class="n q"><i style="background:var(--c8)"></i><b>Confianza</b><em>14</em><kbd>Alt+1</kbd><span class="bar"><b style="--w:100%;background:var(--c8)"></b></span></div>
-<div class="n q s"><i style="background:var(--c8)"></i>Con vecinos<em>6</em><span class="bar"><b style="--w:43%;background:var(--c8)"></b></span></div>
-<div class="n q s"><i style="background:var(--c8)"></i>Con quien compra<em>8</em><span class="bar"><b style="--w:57%;background:var(--c8)"></b></span></div>
-<div class="n q"><i style="background:var(--c6)"></i><b>Precio justo</b><em>9</em><kbd>Alt+2</kbd><span class="bar"><b style="--w:64%;background:var(--c6)"></b></span></div>
-<div class="n q"><i style="background:var(--c4)"></i><b>Vecindad</b><em>7</em><kbd>Alt+3</kbd><span class="bar"><b style="--w:50%;background:var(--c4)"></b></span></div>
-<div class="n q"><i style="background:var(--c2)"></i><b>Trueque</b><em>4</em><span class="bar"><b style="--w:29%;background:var(--c2)"></b></span></div>
+<div class="n q"><i style="background:var(--c8)"></i><b>Redes de apoyo</b><em>14</em><kbd>Alt+1</kbd><span class="bar"><b style="--w:100%;background:var(--c8)"></b></span></div>
+<div class="n q s"><i style="background:var(--c8)"></i>Entre vecinos<em>6</em><span class="bar"><b style="--w:43%;background:var(--c8)"></b></span></div>
+<div class="n q s"><i style="background:var(--c8)"></i>En la familia<em>8</em><span class="bar"><b style="--w:57%;background:var(--c8)"></b></span></div>
+<div class="n q"><i style="background:var(--c6)"></i><b>Trabajo</b><em>9</em><kbd>Alt+2</kbd><span class="bar"><b style="--w:64%;background:var(--c6)"></b></span></div>
+<div class="n q"><i style="background:var(--c4)"></i><b>Participación</b><em>7</em><kbd>Alt+3</kbd><span class="bar"><b style="--w:50%;background:var(--c4)"></b></span></div>
+<div class="n q"><i style="background:var(--c2)"></i><b>Identidad</b><em>4</em><span class="bar"><b style="--w:29%;background:var(--c2)"></b></span></div>
 </div></div></div></section>
 
 <section class="parch"><div class="wrap split">
 <div class="frame rv"><header>Codificación inteligente</header><div class="cmp">
-<div class="q" style="--k:var(--c8)"><b>Confianza</b><p>Si la señora de la mora le fía una vez, vuelve.</p><p>Uno compra a quien conoce.</p></div>
-<div class="q" style="--k:var(--c6)"><b>Precio justo</b><p>El precio se habla, pero el trato no se discute.</p><p>Regatear es parte del saludo.</p></div></div></div>
+<div class="q" style="--k:var(--c8)"><b>Redes de apoyo</b><p>Si falta plata, siempre hay alguien que presta.</p><p>Mi hermana me avisó de la vacante.</p></div>
+<div class="q" style="--k:var(--c6)"><b>Trabajo</b><p>Todo el empleo pasa por el celular ahora.</p><p>Antes se conseguía por conocidos.</p></div></div></div>
 <div><h2>Pon dos códigos frente a frente</h2><p>La herramienta de codificación inteligente recupera los segmentos de varios códigos a la vez para que veas dónde se cruzan. La codificación creativa te deja ordenar ideas antes de fijar el sistema.</p></div>
 </div></section>
 
 <section class="tint"><div class="wrap split">
 <div><h2>Un lugar para pensar mientras lees</h2><p>Escribe un memo libre, deja uno para todo el proyecto o revisa todos en una vista general. La búsqueda encuentra la palabra en cualquier memo.</p>
-<div class="search"><span>Buscar en memos</span><b>saludar</b></div></div>
-<div class="mgrid rv"><div class="q" style="--k:var(--c8)"><b>Confianza</b>Se construye saludando antes de negociar.</div><div class="q" style="--k:var(--c3)"><b>Revisar</b>¿El trueque cuenta como precio justo?</div><div class="q" style="--k:var(--c7)"><b>Proyecto</b>Pregunta central: ¿qué vuelve a un cliente?</div><div class="q" style="--k:var(--c5)"><b>Comparar</b>Con el diario de campo del sábado.</div></div>
+<div class="search"><span>Buscar en memos</span><b>arriendo</b></div></div>
+<div class="mgrid rv"><div class="q" style="--k:var(--c8)"><b>Redes de apoyo</b>Se construyen con el tiempo y la confianza.</div><div class="q" style="--k:var(--c3)"><b>Revisar</b>¿Prestar plata cuenta como apoyo?</div><div class="q" style="--k:var(--c7)"><b>Proyecto</b>Pregunta central: ¿qué sostiene a las familias del barrio?</div><div class="q" style="--k:var(--c5)"><b>Comparar</b>Con el diario de campo del sábado.</div></div>
 </div></section>
 
 <section><div class="wrap split">
@@ -289,7 +289,7 @@ kbd{font:600 .75rem var(--ui);border:1px solid var(--rule);border-bottom-width:2
 <h2>Cuida tu proyecto</h2>
 <div class="tri">
 <div><i style="background:var(--c5)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12a4 4 0 100-8 4 4 0 000 8zM16 12a4 4 0 100-8 4 4 0 000 8zM2 20c0-3 3-5 6-5s6 2 6 5"/></svg></i><h3>Trabajo en equipo</h3><p>Fusiona los proyectos de distintas personas en uno solo y conserva los códigos de cada quien.</p></div>
-<div><i style="background:var(--oro)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg></i><h3>Anonimizar</h3><p>Guarda una copia sin los datos que identifican a las personas.</p><div class="ba"><s>Augusto</s> <span>Participante 1</span></div></div>
+<div><i style="background:var(--oro)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg></i><h3>Anonimizar</h3><p>Guarda una copia sin los datos que identifican a las personas.</p><div class="ba"><s>María</s> <span>Participante 1</span></div></div>
 <div><i style="background:var(--c8)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></svg></i><h3>Diario y archivo</h3><p>Lleva un diario de tus decisiones y archiva los datos que ya no usas.</p></div>
 </div></div></section>
 <section class="cta"><div class="wrap"><div><h2>Pruébalo con tu propio material</h2><p>Importa un documento y codifica tu primer fragmento.</p></div><a class="btn" href="#descargar">Descargar para Windows</a></div></section></article>
@@ -315,7 +315,7 @@ kbd{font:600 .75rem var(--ui);border:1px solid var(--rule);border-bottom-width:2
 <section class="cta"><div class="wrap"><div><h2>Pruébalo con tu propio material</h2><p>Importa un documento y codifica tu primer fragmento.</p></div><a class="btn" href="#descargar">Descargar para Windows</a></div></section></article>
 
 <article class="page" data-r="privacidad" data-t="Privacidad | JoaQDA" hidden>
-<section class="head"><div class="wrap"><h1>Tus proyectos son archivos de tu computador</h1><p>El editor no los recibe ni puede verlos.</p></div></section>
+<section class="head"><div class="wrap"><h1>Tus proyectos son archivos de tu computador</h1><p>El creador no los recibe ni puede verlos.</p></div></section>
 <section><div class="wrap"><div class="pv rv">
 <div class="frame"><header>Tu computador</header><div class="pcin">
 <div class="q" style="--k:var(--vd)"><b>JoaQDA</b><small>Servidor local en 127.0.0.1, con puerto aleatorio y clave temporal</small></div>
@@ -334,7 +334,7 @@ kbd{font:600 .75rem var(--ui);border:1px solid var(--rule);border-bottom-width:2
 
 <article class="page" data-r="descargar" data-t="Descargar | JoaQDA" hidden>
 <section class="head"><div class="wrap dl">
-<div><h1>Descarga JoaQDA</h1><p>Versión para Windows, empaquetada para Microsoft Store.</p><div style="margin-top:1.6rem"><a class="btn" href="#descargar">Ir a Microsoft Store</a></div></div>
+<div><h1>Descarga JoaQDA</h1><p>Versión para Windows, empaquetada para Microsoft Store.</p><div style="margin-top:1.6rem"><a class="btn ms-btn" href="#descargar"><svg class="msi" aria-hidden="true"><use href="#ms"/></svg>Ir a Microsoft Store</a></div></div>
 <svg class="winlogo" viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="8" width="52" height="52" fill="#0F6F61"/><rect x="64" y="8" width="48" height="52" fill="#EB821D"/><rect x="8" y="64" width="52" height="48" fill="#B26214"/><rect x="64" y="64" width="48" height="48" fill="#15241B"/></svg>
 </div></section>
 <section><div class="wrap"><h2>Instálalo en tres pasos</h2>
@@ -356,7 +356,7 @@ kbd{font:600 .75rem var(--ui);border:1px solid var(--rule);border-bottom-width:2
 <footer><div class="wrap">
 <a class="brand" href="#inicio"><svg viewBox="0 0 452 452" aria-hidden="true"><use href="#mark"/></svg>JoaQDA</a>
 <nav aria-label="Pie"><a href="#funciones">Funciones</a><a href="#formatos">Formatos</a><a href="#privacidad">Privacidad</a><a href="#descargar">Descargar</a></nav>
-<p>Editor: Joaquín Cortés. <a href="mailto:joaquin.cortes795@gmail.com">joaquin.cortes795@gmail.com</a></p>
+<p>Creador: Joaquín Cortés</p>
 </div></footer>
 
 <script>
