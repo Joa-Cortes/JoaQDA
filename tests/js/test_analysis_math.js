@@ -1,0 +1,12 @@
+global.window = {JQ: {L: (a) => a, h: () => null, X: {}, defineTab: () => {}, coding: {}}}; global.document = {addEventListener() {}};
+global.getJSON = () => Promise.resolve({});
+const assert = require('assert');
+const m = require('../../src/joaqda/ui/static/js/joaqda-analysis.js');
+assert.strictEqual(m.mergeLen([[0, 10], [5, 15], [20, 30]]), 25);
+assert.strictEqual(m.kappa([1, 1, 0, 0], [1, 1, 0, 0]).kappa, 1);
+assert.strictEqual(m.kappa([1, 0, 1, 0], [0, 1, 0, 1]).kappa, -1);
+assert.strictEqual(m.kappa([], []).kappa, null);
+const segs = [{document_id: 1, start_offset: 0, end_offset: 10, tags: [1], author: 'a'}, {document_id: 1, start_offset: 0, end_offset: 5, tags: [1], author: 'b'}];
+const r = m.agreement(segs, 'a', 'b', [1], [{id: 1, length: 20}]);
+assert.ok(Math.abs(r[1].agree - 0.75) < 1e-9);
+console.log('ok analysis math');

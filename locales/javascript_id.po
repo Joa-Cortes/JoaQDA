@@ -1,0 +1,368 @@
+msgid ""
+msgstr ""
+"Project-Id-Version:  JoaQDA\n"
+"Report-Msgid-Bugs-To: hi@taguette.org\n"
+"POT-Creation-Date: 2025-10-17 12:53-0400\n"
+"PO-Revision-Date: 2019-05-08 22:49+0000\n"
+"Last-Translator: \n"
+"Language: id_ID\n"
+"Language-Team: Indonesian (Indonesia) "
+"(https://app.transifex.com/remram44/teams/98824/id_ID/)\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Couldn't update project metadata!"
+msgstr "Tidak dapat memperbarui metadata proyek"
+
+msgid "Edit"
+msgstr "Sunting"
+
+msgid "There are no documents in this project yet."
+msgstr "Belum ada dokumen di proyek ini"
+
+msgid "Error uploading file!"
+msgstr "Gagal mengunggah berkas!"
+
+msgid "Document name cannot be empty"
+msgstr "Nama dokumen tidak boleh kosong"
+
+msgid "Couldn't update document!"
+msgstr "Tidak dapat memperbarui dokumen!"
+
+#, python-format
+msgid "Are you sure you want to delete the document '%(doc)s'?"
+msgstr "Anda yakin hendak menghapus dokumen '%(doc)s'?"
+
+msgid "Couldn't delete document!"
+msgstr "Tidak dapat menghapus dokumen!"
+
+msgid "There are no tags in this project yet."
+msgstr "Belum ada tag di proyek ini."
+
+msgid "no tags"
+msgstr "tidak ada tag"
+
+msgid "Invalid tag name"
+msgstr "Nama tag invalid"
+
+msgid "Couldn't create tag!"
+msgstr "Tidak dapat membuat tag!"
+
+#, python-format
+msgid "Are you sure you want to delete the tag '%(tag)s'?"
+msgstr "Anda yakin hendak menghapus tag '%(tag)s'?"
+
+msgid "Couldn't delete tag!"
+msgstr "Tidak dapat menghapus tag!"
+
+msgid "Couldn't merge tags!"
+msgstr "Tidak dapat menggabungkan tag!"
+
+msgid "n"
+msgstr "b"
+
+msgid "Couldn't create highlight!"
+msgstr "Tidak dapat membuat sorotan"
+
+msgid "Couldn't delete highlight!"
+msgstr "Tidak dapat menghapus sorotan!"
+
+msgid "Full permissions"
+msgstr "Wewenang penuh"
+
+msgid "Can't change collaborators / delete project"
+msgstr "Tidak dapat mengubah kolaborator/menghapus proyek"
+
+msgid "View & make changes"
+msgstr "Melihat dan membuat perubahan"
+
+msgid "View only"
+msgstr "Melihat saja"
+
+msgid "Already a member!"
+msgstr "Sudah terdaftar!"
+
+msgid "This user doesn't exist!"
+msgstr "Pengguna tidak ditemukan"
+
+msgid "Couldn't update collaborators!"
+msgstr "Tidak dapat memperbarui kolaborator!"
+
+msgid "Load a document on the left"
+msgstr "Muat dokumen di sebelah kiri"
+
+msgid "Error loading document!"
+msgstr "Gagal memuat dokumen!"
+
+msgid "No highlights with this tag yet."
+msgstr "Belum ada sorotan dengan tag ini."
+
+msgid "Error loading tag highlights!"
+msgstr "Gagal memuat sorotan tag!"
+
+msgid "It appears that you have been logged out."
+msgstr "Sepertinya Anda sudah logout."
+
+msgid "You can no longer access this project."
+msgstr "Anda tidak dapat mengakses proyek ini lagi."
+
+msgid "Filter by tags"
+msgstr "Saring berdasarkan tag"
+
+msgid "must have"
+msgstr "harus memiliki"
+
+msgid "any of"
+msgstr "salah satu dari"
+
+msgid "exclude"
+msgstr "kecualikan"
+
+msgid "Clear filters"
+msgstr "Hapus filter"
+
+msgid "Search results for"
+msgstr "Hasil pencarian untuk"
+
+msgid "No results."
+msgstr "Tidak ada hasil."
+
+msgid "Too many results; showing the first ones. Try a more specific search."
+msgstr ""
+"Terlalu banyak hasil; yang pertama saja yang ditampilkan. Coba pencarian "
+"yang lebih spesifik."
+
+msgid "Error searching!"
+msgstr "Kesalahan saat mencari!"
+
+msgid "No memos yet."
+msgstr "Belum ada memo."
+
+msgid "Couldn't load memos!"
+msgstr "Memo tidak dapat dimuat!"
+
+msgid "Memo title"
+msgstr "Judul memo"
+
+msgid "Not linked"
+msgstr "Tidak ditautkan"
+
+msgid "Documents"
+msgstr "Dokumen"
+
+msgid "Tags"
+msgstr "Tag"
+
+msgid "Write your memo here..."
+msgstr "Tulis memo Anda di sini..."
+
+msgid "Save memo"
+msgstr "Simpan memo"
+
+msgid "Delete memo"
+msgstr "Hapus memo"
+
+msgid "Delete this memo?"
+msgstr "Hapus memo ini?"
+
+msgid "Memo deleted."
+msgstr "Memo dihapus."
+
+msgid "Couldn't delete memo!"
+msgstr "Memo tidak dapat dihapus!"
+
+msgid "Memo saved."
+msgstr "Memo disimpan."
+
+msgid "Couldn't save memo!"
+msgstr "Memo tidak dapat disimpan!"
+
+msgid "Tag frequency"
+msgstr "Frekuensi tag"
+
+msgid "Co-occurrence"
+msgstr "Kemunculan bersama"
+
+msgid "Project statistics"
+msgstr "Statistik proyek"
+
+msgid "Download CSV"
+msgstr "Unduh CSV"
+
+msgid "Highlights"
+msgstr "Sorotan"
+
+msgid "Tagged highlights"
+msgstr "Sorotan bertag"
+
+msgid "Nothing to analyse yet: highlight some text and tag it."
+msgstr "Belum ada yang dianalisis: sorot teks dan beri tag."
+
+msgid "No tagged highlights yet."
+msgstr "Belum ada sorotan bertag."
+
+msgid "Highlights per document"
+msgstr "Sorotan per dokumen"
+
+msgid "Co-occurrence of tags"
+msgstr "Kemunculan bersama tag"
+
+msgid "Number of highlights carrying both tags."
+msgstr "Jumlah sorotan yang membawa kedua tag."
+
+msgid "Most frequent words in tagged text"
+msgstr "Kata paling sering dalam teks bertag"
+
+msgid "Error loading statistics!"
+msgstr "Kesalahan saat memuat statistik!"
+
+msgid "Close"
+msgstr "Tutup"
+
+msgid "Your session expired. Reload the page and log in again."
+msgstr "Sesi Anda telah berakhir. Muat ulang halaman dan masuk lagi."
+
+msgid "You don't have permission to do this in this project."
+msgstr "Anda tidak punya izin untuk melakukan ini di proyek ini."
+
+msgid "That item no longer exists. Someone may have deleted it."
+msgstr "Item itu sudah tidak ada. Mungkin seseorang telah menghapusnya."
+
+msgid "The server had a problem and nothing was saved. Try again in a moment."
+msgstr ""
+"Server mengalami masalah dan tidak ada yang tersimpan. Coba lagi sebentar"
+" lagi."
+
+msgid "No connection to the server. Check your network and try again."
+msgstr "Tidak ada koneksi ke server. Periksa jaringan Anda dan coba lagi."
+
+msgid "Colour"
+msgstr "Warna"
+
+msgid "Expand"
+msgstr "Perluas"
+
+msgid "Collapse"
+msgstr "Ciutkan"
+
+msgid "Type a code, press Enter"
+msgstr "Ketik kode, tekan Enter"
+
+msgid "Code for the selected text"
+msgstr "Kode untuk teks yang dipilih"
+
+msgid "Keys 1–9 pick a code"
+msgstr "Tombol 1–9 memilih kode"
+
+msgid "More options…"
+msgstr "Opsi lainnya…"
+
+msgid "Code the selection"
+msgstr "Kodekan pilihan"
+
+msgid "No codes yet. Type a name to create the first one."
+msgstr "Belum ada kode. Ketik nama untuk membuat yang pertama."
+
+#, python-format
+msgid "Create code “%(name)s”"
+msgstr "Buat kode “%(name)s”"
+
+#, python-format
+msgid "Saved to “%(name)s”"
+msgstr "Disimpan ke “%(name)s”"
+
+msgid "1 highlight"
+msgstr "1 sorotan"
+
+#, python-format
+msgid "%(n)s highlights"
+msgstr "%(n)s sorotan"
+
+msgid "in this document"
+msgstr "di dokumen ini"
+
+#, python-format
+msgid "%(n)s codes"
+msgstr "%(n)s kode"
+
+#, python-format
+msgid "%(n)s documents"
+msgstr "%(n)s dokumen"
+
+msgid "All highlights"
+msgstr "Semua sorotan"
+
+msgid "Pick a document to start"
+msgstr "Pilih dokumen untuk memulai"
+
+msgid "Start your analysis"
+msgstr "Mulai analisis Anda"
+
+msgid "Choose one from the list on the left. Select a passage and give it a code."
+msgstr ""
+"Pilih salah satu dari daftar di sebelah kiri. Pilih sebuah bagian dan "
+"beri kode."
+
+msgid "Three steps and you are coding."
+msgstr "Tiga langkah dan Anda sudah mengode."
+
+msgid "Import a document"
+msgstr "Impor dokumen"
+
+msgid "PDF, Word, text, HTML, EPUB and more."
+msgstr "PDF, Word, teks, HTML, EPUB, dan lainnya."
+
+msgid "Create your first code"
+msgstr "Buat kode pertama Anda"
+
+msgid ""
+"A code is a label for an idea, like “trust” or “fear”. Use dots to nest "
+"them: trust.neighbours."
+msgstr ""
+"Kode adalah label untuk sebuah gagasan, seperti “kepercayaan” atau "
+"“takut”. Gunakan titik untuk menyarangkannya: kepercayaan.tetangga."
+
+msgid "Select a passage"
+msgstr "Pilih sebuah bagian"
+
+msgid "Type the code's name and press Enter. Keys 1–9 pick from the list."
+msgstr "Ketik nama kode lalu tekan Enter. Tombol 1–9 memilih dari daftar."
+
+msgid "with"
+msgstr "dengan"
+
+msgid "at least one of"
+msgstr "setidaknya salah satu dari"
+
+msgid "without"
+msgstr "tanpa"
+
+msgid "Highlight deleted"
+msgstr "Sorotan dihapus"
+
+msgid "Undo"
+msgstr "Urungkan"
+
+msgid "Highlight restored"
+msgstr "Sorotan dipulihkan"
+
+#, python-format
+msgid "It will be removed from %(n)s highlights. The highlighted text stays."
+msgstr "Akan dihapus dari %(n)s sorotan. Teks yang disorot tetap ada."
+
+#, python-format
+msgid "%(n)s memos"
+msgstr "%(n)s memo"
+
+msgid "Add a document"
+msgstr "Tambah dokumen"
+
+msgid "Create a tag"
+msgstr "Buat tag"
+
+msgid "Memos"
+msgstr "Memo"
+

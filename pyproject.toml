@@ -1,0 +1,146 @@
+[tool.poetry]
+name = "joaqda"
+version = "1.5.2"
+description = "Free and open source qualitative research tool (JoaQDA, based on Taguette)"
+
+packages = [
+    { include = "joaqda", from = "src" },
+]
+
+license = "BSD-3-Clause"
+
+authors = [
+    "Remi Rampin <remi@rampin.org>",
+]
+
+readme = "README.rst"
+
+repository = "https://gitlab.com/remram44/taguette"
+homepage = "https://www.taguette.org/"
+
+keywords = ["qualitative", "document", "text", "tagging", "tags", "highlights", "notes"]
+
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: BSD License",
+    "Operating System :: OS Independent",
+    "Programming Language :: JavaScript",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: Text Processing",
+]
+
+include = [
+    { path = "CHANGELOG.md", format = "sdist" },
+    { path = "tests/**/*", format = "sdist" },
+    { path = "CITATION.txt", format = "sdist" },
+
+    { path = "src/joaqda/ui/static/missing.png", format = ["sdist", "wheel"] },
+    { path = "src/joaqda/ui/static/favicon.ico", format = ["sdist", "wheel"] },
+    { path = "src/joaqda/ui/static/css/*.css", format = ["sdist", "wheel"] },
+    { path = "src/joaqda/ui/static/js/*.js", format = ["sdist", "wheel"] },
+    { path = "src/joaqda/ui/static/img/*", format = ["sdist", "wheel"] },
+    { path = "src/joaqda/ui/static/webfonts/*", format = ["sdist", "wheel"] },
+    { path = "src/joaqda/ui/templates/*.html", format = ["sdist", "wheel"] },
+    { path = "src/joaqda/ui/templates/*.txt", format = ["sdist", "wheel"] },
+    { path = "src/joaqda/ui/templates/*.js", format = ["sdist", "wheel"] },
+    { path = "src/joaqda/migrations/env.py", format = ["sdist", "wheel"] },
+    { path = "src/joaqda/migrations/script.py.mako", format = ["sdist", "wheel"] },
+    { path = "src/joaqda/migrations/versions/*.py", format = ["sdist", "wheel"] },
+    { path = "src/joaqda/l10n/*/*/*.mo", format = ["sdist", "wheel"] },
+]
+
+[tool.poetry.urls]
+"Bug Tracker" = "https://gitlab.com/remram44/taguette/-/issues"
+"Documentation" = "https://www.taguette.org/getting-started.html"
+"Chat" = "https://app.element.io/#/room/#taguette:matrix.org"
+"User Mailing List" = "https://groups.io/g/taguette"
+"Open Collective" = "https://opencollective.com/taguette"
+
+[tool.poetry.dependencies]
+python = ">=3.10,<4"
+
+alembic = ">=1.6,<1.9"
+beautifulsoup4 = "*"
+bleach = ">=6,<7"
+chardet = ">=4,<6"
+html5lib = ">=1,<2"
+importlib-resources = "*"
+mammoth = ">=1.6,<2"
+pypdf = ">=4"
+jinja2 = ">=3.1,<3.2"
+opentelemetry-api = ">=1.5,<2"
+prometheus-async = "*"
+prometheus-client = "*"
+redis = ">=3,<5"
+sentry-sdk = "*"
+SQLAlchemy = ">=1.4,<1.5"
+subtitle-parser = ">=1,<3"
+tornado = ">=6.1"
+cryptography = ">=42"
+XlsxWriter = ">=1.4,<4"
+numpy = "*"
+opencv-python-headless = "*"
+pillow = "*"
+pypdfium2 = "*"
+
+opentelemetry-distro = {version = "*", optional = true, allow-prereleases = true}
+opentelemetry-instrumentation-sqlalchemy = {version = "0.60b0", optional = true, allow-prereleases = true}
+opentelemetry-instrumentation-tornado = {version = "0.60b0", optional = true, allow-prereleases = true}
+
+psycopg2 = {version = ">=2.8,<3", optional = true}
+pymysql = {version = ">=1.0,<2", optional = true}
+
+[tool.poetry.group.validation]
+optional = true
+
+[tool.poetry.group.validation.dependencies]
+coverage = "*"
+flake8 = "*"
+readme_renderer = "*"
+
+[tool.poetry.group.selenium]
+optional = true
+
+[tool.poetry.group.selenium.dependencies]
+selenium = ">=4.5,<5"
+
+[tool.poetry.group.dev.dependencies]
+babel = ">=2.6,<3"
+bcrypt = ">=3.2.0,<6"
+aiohttp = ">=3.4,<4"
+
+[tool.poetry.group.i18n.dependencies]
+babel = ">=2.6,<3"
+
+[tool.poetry.group.pyinstaller]
+optional = true
+
+[tool.poetry.group.pyinstaller.dependencies]
+pyinstaller = "*"
+
+[tool.poetry.extras]
+otel = [
+    "opentelemetry-distro",
+    "opentelemetry-instrumentation-sqlalchemy",
+    "opentelemetry-instrumentation-tornado",
+]
+postgres = [
+    "psycopg2",
+]
+mysql = [
+    "pymysql",
+]
+
+[tool.poetry.scripts]
+joaqda = "joaqda.main:main"
+# alias histórico (el comando original de Taguette)
+taguette = "joaqda.main:main"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

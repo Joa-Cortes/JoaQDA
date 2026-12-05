@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}{% trans "page title" %}Log in{% endtrans %} | JoaQDA{% endblock %}
+
+{% block containerclass %}container-fluid p-0{% endblock %}
+
+{% block contents %}
+<main class="jq-stage">
+  <section class="jq-win jq-start-win jq-narrow" aria-labelledby="jq-login-title">
+    <header class="jq-win-title">
+      <span class="jq-win-text" id="jq-login-title">JoaQDA</span>
+    </header>
+
+    <ul class="nav nav-tabs jq-win-tabs" id="myTab" role="tablist">
+      <li class="nav-item">
+        <a class="nav-link{% if not register %} show active{% endif %}" id="log-in-tab" data-toggle="tab" href="#log-in" role="tab" aria-controls="log-in" aria-selected="{% if not register %}true{% else %}false{% endif %}">{% trans "tab" %}Log in{% endtrans %}</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link{% if not register_enabled %} disabled{% endif %}{% if register %} show active{% endif %}" id="register-tab" data-toggle="tab" href="#register" role="tab" aria-controls="register-tab" aria-selected="{% if register %}true{% else %}false{% endif %}">{% trans "tab" %}Register{% endtrans %}</a>
+      </li>
+    </ul>
+
+    <div class="tab-content" id="myTabContent">
+
+      <div class="tab-pane fade{% if not register %} show active{% endif %}" id="log-in" role="tabpanel" aria-labelledby="log-in-tab">
+        <form action="{{ reverse_url('login') }}" method="post">
+          {{ xsrf_form_html() }}
+          <div class="jq-form">
+            {% if login_error %}
+            <div class="alert alert-danger" role="alert">{{ login_error }}</div>
+            {% endif %}
+            <input type="hidden" name="next" value="{{ next }}" />
+            <div class="jq-fld">
+              <label for="log-in-login">{% trans "form label for user name" %}Login{% endtrans %}</label>
+              <input type="text" class="form-control" id="log-in-login" name="login" required autocomplete="username" autofocus />
+            </div>
+            <div class="jq-fld">
+              <label for="log-in-password">{% trans "form label" %}Password{% endtrans %}</label>
+              <input type="password" class="form-control" id="log-in-password" name="password" required autocomplete="current-password" />
+            </div>
+          </div>
+          <footer class="jq-win-foot">
+            <button type="submit" name="log-in" class="btn btn-primary">{% trans "form submit button" %}Log in{% endtrans %}</button>
+            <a href="{{ reverse_url('reset_password') }}" class="btn btn-secondary">{% trans "form link" %}Forgot password{% endtrans %}</a>
+          </footer>
+        </form>
+      </div>
+
+      {% if register_enabled %}
+      <div class="tab-pane fade{% if register %} show active{% endif %}" id="register" role="tabpanel" aria-labelledby="register-tab">
+        <form action="{{ reverse_url('register') }}" method="post" class="needs-validation">
+          {{ xsrf_form_html() }}
+          <div class="jq-form">
+            {% if register_error %}
+            <div class="alert alert-danger" role="alert">{{ register_error }}</div>
+            {% endif %}
+            <input type="hidden" name="next" value="{{ next }}" />
+            <div class="jq-fld">
+              <label for="register-login">{% trans "form label for user name" %}Login{% endtrans %}</label>
+              <input type="text" class="form-control" id="register-login" name="login" required maxlength="20" pattern="[A-Za-z0-9._\-]{1,20}" title="letters, numbers, dot, underscore, and dashes" autocomplete="username" />
+              <small>{% trans %}Please use only letters, numbers, dot, underscore, and dashes (._-){% endtrans %}</small>
+            </div>
+            <div class="jq-fld">
+              <label for="register-password1">{% trans "form label" %}Password{% endtrans %}</label>
+              <input type="password" class="form-control" id="register-password1" name="password1" required autocomplete="new-password" minlength="5" maxlength="5120" />
+            </div>
+            <div class="jq-fld">
+              <label for="register-password2">{% trans "form label" %}Confirm password{% endtrans %}</label>
+              <input type="password" class="form-control" id="register-password2" name="password2" required autocomplete="new-password" minlength="5" maxlength="5120" />
+            </div>
+            <div class="jq-fld">
+              <label for="register-email">{% trans "form label for email address" %}Email{% endtrans %}</label>
+              <input type="email" class="form-control" id="register-email" name="email" autocomplete="email" />
+              <small>{% trans %}Optional. <em>We will not share your email with anyone. This is only used in case you forget your password.</em>{% endtrans %}</small>
+            </div>
+            {% if tos %}
+            <div class="jq-fld">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="register-tos" name="tos" value="accepted" required>
+                <label class="form-check-label" for="register-tos">{% trans url=reverse_url('tos') %}I accept the <a href="{{ url }}">terms of service</a>{% endtrans %}</label>
+              </div>
+            </div>
+            {% endif %}
+          </div>
+          <footer class="jq-win-foot">
+            <button type="submit" name="register" class="btn btn-primary">{% trans "form submit button" %}Register{% endtrans %}</button>
+          </footer>
+        </form>
+      </div>
+      {% endif %}
+
+    </div>
+  </section>
+</main>
+
+<script type="text/javascript">
+
+window.addEventListener('load', function() {
+
+  $('#log-in-tab').on('shown.bs.tab', function(e) {
+    window.history.pushState({'tab': 'log-in'}, "Log in", base_path + '/login');
+  });
+  $('#register-tab').on('shown.bs.tab', function(e) {
+    window.history.pushState({'tab': 'register'}, "Register", base_path + '/register');
+  });
+
+  window.onpopstate = function(e) {
+    if(e.state) {
+      if(e.state.tab !== undefined) {
+        $('.nav-tabs a[href="#' + e.state.tab + '"]').tab('show');
+      }
+    }
+  };
+});
+</script>
+<script>
+
+window.addEventListener('load', function() {
+
+  var forms = document.getElementsByClassName('needs-validation');
+
+  var validation = Array.prototype.filter.call(forms, function(form) {
+    form.addEventListener('submit', function(event) {
+      if(form.checkValidity() === false) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      form.classList.add('was-validated');
+    }, false);
+  });
+}, false);
+</script>
+{% endblock %}

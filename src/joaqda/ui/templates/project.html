@@ -1,0 +1,488 @@
+{% extends "base.html" %}
+{% set active_page = "project" %}
+
+{% block title %}{{ project.name }} | JoaQDA{% endblock %}
+
+{% block containerclass %}container-fluid jq-workspace-container{% endblock %}
+
+{% block contents %}
+
+<div class="jq-app" id="jq-app">
+
+<div class="jq-ribbon" id="jq-ribbon">
+  <div class="jq-ribbon-top">
+    <ul class="jq-ribbon-tabs" id="myTab" role="tablist" aria-label="{% trans "ribbon label" %}Tools{% endtrans %}">
+      <li role="presentation"><a class="jq-rtab active" id="home-tab" href="#home" role="tab" data-jq-tab="home" aria-controls="ribbon-home" aria-selected="true">{% trans "ribbon tab" %}Home{% endtrans %}</a></li>
+      <li role="presentation"><a class="jq-rtab" id="import-tab" href="#import" role="tab" data-jq-tab="import" aria-controls="ribbon-import" aria-selected="false">Import</a></li>
+      <li role="presentation"><a class="jq-rtab" id="tags-tab" href="#tags" role="tab" data-jq-tab="tags" aria-controls="ribbon-tags" aria-selected="false">{% trans "ribbon tab" %}Codes{% endtrans %}</a></li>
+      <li role="presentation"><a class="jq-rtab" id="memos-tab" href="#memos" role="tab" data-jq-tab="memos" aria-controls="ribbon-memos" aria-selected="false">{% trans "ribbon tab" %}Memos{% endtrans %}</a></li>
+      <li role="presentation"><a class="jq-rtab" id="variables-tab" href="#variables" role="tab" data-jq-tab="variables" aria-controls="ribbon-variables" aria-selected="false">Variables</a></li>
+      <li role="presentation"><a class="jq-rtab" id="analysis-tab" href="#analysis" role="tab" data-jq-tab="analysis" aria-controls="ribbon-analysis" aria-selected="false">Analysis</a></li>
+      <li role="presentation"><a class="jq-rtab" id="project-tab" href="#project" role="tab" data-jq-tab="project" aria-controls="ribbon-project" aria-selected="false">{% trans "ribbon tab" %}Project{% endtrans %}</a></li>
+    </ul>
+    <button type="button" id="jq-theme" class="jq-theme" aria-pressed="false" title="{% trans "theme button" %}Light / dark{% endtrans %}" aria-label="{% trans "theme button" %}Light / dark{% endtrans %}"><i class="fas fa-adjust" aria-hidden="true"></i><span>{% trans "theme button label" %}Theme{% endtrans %}</span></button>
+  </div>
+
+  <div class="jq-ribbon-body">
+    <div class="jq-ribbon-panes">
+
+      <div class="jq-rpane active" id="ribbon-home" role="tabpanel" aria-labelledby="home-tab"></div>
+      <div class="jq-rpane" id="ribbon-import" role="tabpanel" aria-labelledby="import-tab"></div>
+      <div class="jq-rpane" id="ribbon-tags" role="tabpanel" aria-labelledby="tags-tab"></div>
+      <div class="jq-rpane" id="ribbon-memos" role="tabpanel" aria-labelledby="memos-tab"></div>
+      <div class="jq-rpane" id="ribbon-variables" role="tabpanel" aria-labelledby="variables-tab"></div>
+      <div class="jq-rpane" id="ribbon-analysis" role="tabpanel" aria-labelledby="analysis-tab"></div>
+
+      <div class="jq-rpane" id="ribbon-project" role="tabpanel" aria-labelledby="project-tab">
+        <section class="jq-group jq-group-meta">
+          <form id="project-metadata-form" class="jq-meta-form">
+            <div class="jq-field">
+              <label for="project-name">{% trans "project metadata form label" %}Name{% endtrans %}</label>
+              <input type="text" class="form-control" id="project-name" name="project-name" value="{{ project.name }}" required />
+            </div>
+            <div class="jq-field jq-field-wide">
+              <label for="project-description">{% trans "project metadata form label" %}Description{% endtrans %}</label>
+              <textarea class="form-control" id="project-description" name="project-description" rows="2">{{ project.description }}</textarea>
+            </div>
+          </form>
+        </section>
+        <section class="jq-group">
+          <div class="jq-tools">
+            <a href="javascript:showStats()" class="jq-tool" role="button"><i class="fas fa-chart-bar" aria-hidden="true"></i><span>{% trans %}Statistics{% endtrans %}</span></a>
+            {% if multiuser %}
+            <a href="javascript:showMembers()" class="jq-tool" role="button"><i class="fas fa-user-friends" aria-hidden="true"></i><span>{% trans %}Manage collaborators{% endtrans %}</span></a>
+            {% endif %}
+            <a href="{{ reverse_url('export_project_sqlite', project.id) }}" class="jq-tool" role="button"><i class="fas fa-file-export" aria-hidden="true"></i><span>{% trans %}Export project{% endtrans %}</span></a>
+          </div>
+        </section>
+        {% if can_delete_project %}
+        <section class="jq-group jq-group-danger">
+          <div class="jq-tools">
+            <a href="{{ reverse_url('delete_project', project.id) }}" class="jq-tool jq-tool-danger" role="button"><i class="fas fa-trash-alt" aria-hidden="true"></i><span>{% trans %}Delete project{% endtrans %}</span></a>
+          </div>
+        </section>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="jq-workspace" id="jq-workspace">
+  <aside class="jq-side" id="jq-side" aria-label="{% trans "panel group label" %}Documents, codes and memos{% endtrans %}">
+
+    <section class="jq-dock" id="documents" aria-labelledby="dock-title-documents">
+      <header class="jq-dock-bar">
+        <button type="button" class="jq-dock-toggle" data-dock-toggle="documents" aria-expanded="true" aria-controls="dock-body-documents">
+          <i class="fas fa-file-alt jq-dock-icon" aria-hidden="true"></i>
+          <h2 class="jq-dock-title" id="dock-title-documents">{% trans "panel title" %}Documents{% endtrans %}</h2>
+          <span class="jq-dock-count" id="dock-count-documents"></span>
+        </button>
+        <div class="jq-dock-actions">
+          <a class="jq-dock-btn" href="javascript:createDocument()" role="button" title="{% trans %}Add a document{% endtrans %}" aria-label="{% trans %}Add a document{% endtrans %}"><i class="fas fa-plus" aria-hidden="true"></i></a>
+        </div>
+      </header>
+      <div class="jq-dock-body" id="dock-body-documents">
+        <form id="search-form" class="search-form" role="search" autocomplete="off">
+          <input type="search" class="form-control form-control-sm" id="search-input" minlength="2" maxlength="200" placeholder="{% trans "search placeholder" %}Search in all documents{% endtrans %}" aria-label="{% trans "search placeholder" %}Search in all documents{% endtrans %}" />
+          <button type="submit" class="btn btn-sm btn-primary" title="{% trans "search button" %}Search{% endtrans %}" aria-label="{% trans "search button" %}Search{% endtrans %}"><i class="fas fa-search" aria-hidden="true"></i></button>
+        </form>
+        <ul class="list-group list-group-flush" id="documents-list">
+          <li class="list-group-item disabled">{% trans %}Loading...{% endtrans %}</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="jq-split jq-split-h" id="split-docs-tags" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="{% trans "splitter label" %}Resize panels{% endtrans %}"></div>
+
+    <section class="jq-dock" id="tags" aria-labelledby="dock-title-tags">
+      <header class="jq-dock-bar">
+        <button type="button" class="jq-dock-toggle" data-dock-toggle="tags" aria-expanded="true" aria-controls="dock-body-tags">
+          <i class="fas fa-tags jq-dock-icon" aria-hidden="true"></i>
+          <h2 class="jq-dock-title" id="dock-title-tags">{% trans "panel title" %}Codes{% endtrans %}</h2>
+          <span class="jq-dock-count" id="dock-count-tags"></span>
+        </button>
+        <div class="jq-dock-actions">
+          <a id="load-all-tags" class="jq-dock-btn" href="/project/{{ project.id }}/highlights/" role="button" title="{% trans %}See all highlights{% endtrans %}" aria-label="{% trans %}See all highlights{% endtrans %}"><i class="fas fa-highlighter" aria-hidden="true"></i></a>
+          <div class="dropdown">
+            <button class="jq-dock-btn dropdown-toggle" type="button" id="tag-sortby-button" data-toggle="dropdown" data-boundary="viewport" aria-haspopup="true" aria-expanded="false" title="{% trans "sort button" %}Sort{% endtrans %}" aria-label="{% trans "sort button" %}Sort{% endtrans %}"><i class="fas fa-sort" aria-hidden="true"></i></button>
+            <div class="dropdown-menu dropdown-menu-right" id="tag-sortby-menu" aria-labelledby="tag-sortby-button">
+              <a class="dropdown-item active" href="javascript:sortTagsBy('path', 'asc')">{% trans %}Text [a&rarr;z]{% endtrans %}</a>
+              <a class="dropdown-item" href="javascript:sortTagsBy('path', 'desc')">{% trans %}Text [z&rarr;a]{% endtrans %}</a>
+              <a class="dropdown-item" href="javascript:sortTagsBy('count', 'asc')">{% trans %}Count [0&rarr;9]{% endtrans %}</a>
+              <a class="dropdown-item" href="javascript:sortTagsBy('count', 'desc')">{% trans %}Count [9&rarr;0]{% endtrans %}</a>
+            </div>
+          </div>
+          <a class="jq-dock-btn" href="javascript:createTag()" role="button" title="{% trans "ribbon button" %}New code{% endtrans %}" aria-label="{% trans "ribbon button" %}New code{% endtrans %}"><i class="fas fa-plus" aria-hidden="true"></i></a>
+        </div>
+      </header>
+      <div class="jq-dock-body" id="dock-body-tags">
+        <ul class="list-group list-group-flush" id="tags-list">
+          <li class="list-group-item disabled">{% trans %}Loading...{% endtrans %}</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="jq-split jq-split-h" id="split-tags-memos" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="{% trans "splitter label" %}Resize panels{% endtrans %}"></div>
+
+    <section class="jq-dock" id="memos" aria-labelledby="dock-title-memos">
+      <header class="jq-dock-bar">
+        <button type="button" class="jq-dock-toggle" data-dock-toggle="memos" aria-expanded="true" aria-controls="dock-body-memos">
+          <i class="fas fa-sticky-note jq-dock-icon" aria-hidden="true"></i>
+          <h2 class="jq-dock-title" id="dock-title-memos">{% trans "panel title" %}Memos{% endtrans %}</h2>
+          <span class="jq-dock-count" id="dock-count-memos"></span>
+        </button>
+        <div class="jq-dock-actions">
+          <a class="jq-dock-btn" href="javascript:JQ.showMemos()" role="button" title="{% trans %}All memos{% endtrans %}" aria-label="{% trans %}All memos{% endtrans %}"><i class="fas fa-th-list" aria-hidden="true"></i></a>
+          <a class="jq-dock-btn" href="javascript:newMemo()" role="button" title="{% trans %}New memo{% endtrans %}" aria-label="{% trans %}New memo{% endtrans %}"><i class="fas fa-plus" aria-hidden="true"></i></a>
+        </div>
+      </header>
+      <div class="jq-dock-body" id="dock-body-memos">
+        <ul class="list-group list-group-flush" id="memos-list">
+          <li class="list-group-item disabled">{% trans %}Loading...{% endtrans %}</li>
+        </ul>
+      </div>
+    </section>
+
+  </aside>
+
+  <div class="jq-split jq-split-v" id="split-side-reader" role="separator" aria-orientation="vertical" tabindex="0" aria-label="{% trans "splitter label" %}Resize panels{% endtrans %}"></div>
+
+  <main class="jq-reader jq-dock">
+    <header class="jq-dock-bar jq-reader-bar" id="jq-viewer-bar">
+      <div class="jq-viewer-row">
+        <i class="fas fa-file-alt jq-dock-icon" aria-hidden="true"></i>
+        <h2 class="jq-viewer-title" id="jq-viewer-title">{% trans "viewer title" %}Document viewer{% endtrans %}</h2>
+        <nav class="jq-reader-title" aria-hidden="true" hidden><ol id="jq-crumb" class="jq-crumb"></ol></nav>
+        <div class="jq-viewer-tools" id="jq-viewer-tools" role="toolbar" aria-label="{% trans "reading controls label" %}Reading{% endtrans %}">
+          <div id="export-button" class="dropdown" style="display: none;">
+            <button class="jq-vb dropdown-toggle" type="button" id="dropdown-export" data-toggle="dropdown" data-boundary="viewport" aria-haspopup="true" aria-expanded="false" title="{% trans "viewer export" %}Export document{% endtrans %}" aria-label="{% trans "viewer export" %}Export document{% endtrans %}"><i class="fas fa-file-export" aria-hidden="true"></i></button>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdown-export">
+              <a href="#" class="dropdown-item" data-extension="html">{% trans %}HTML{% endtrans %}</a>
+              <a href="#" class="dropdown-item" data-extension="docx">{% trans %}DOCX{% endtrans %}</a>
+              <a href="#" class="dropdown-item" data-extension="pdf">{% trans %}PDF{% endtrans %}</a>
+              <a href="#" class="dropdown-item" data-extension="xlsx" data-document="false">{% trans %}Excel{% endtrans %}</a>
+              <a href="#" class="dropdown-item" data-extension="csv" data-document="false">{% trans %}CSV{% endtrans %}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="jq-reader-scroll" id="jq-reader-scroll">
+      <div id="document-view" class="document-view">
+        <div id="document-contents" style="direction: ltr;">
+          <p class="jq-empty">{% trans %}Load a document on the left{% endtrans %}</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="jq-status" class="jq-status" role="status" aria-live="polite"></div>
+</div>
+<div id="jq-toasts" aria-live="polite"></div>
+
+<script type="text/javascript">
+
+  (function() {
+    var tabs = document.querySelectorAll('[data-jq-tab]');
+    window.showSideTab = function(name) {
+      Array.prototype.forEach.call(tabs, function(t) {
+        var on = t.getAttribute('data-jq-tab') === name;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('.jq-rpane'), function(p) {
+        p.classList.toggle('active', p.id === 'ribbon-' + name);
+      });
+      var dock = name === 'import' ? 'documents' : name;
+      if(window.jqOpenDock && (dock === 'documents' || dock === 'tags' || dock === 'memos')) {
+        window.jqOpenDock(dock);
+      }
+    };
+    Array.prototype.forEach.call(tabs, function(t) {
+      t.addEventListener('click', function(e) {
+        e.preventDefault();
+        showSideTab(t.getAttribute('data-jq-tab'));
+      });
+    });
+  })();
+</script>
+
+<div class="modal" id="members-modal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{% trans %}Manage Collaborators{% endtrans %}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="{% trans "modal close button" %}Close{% endtrans %}">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="container">
+          <h5>{% trans "modal window title" %}Add Collaborators{% endtrans %}</h5>
+          <form id="members-add">
+            <fieldset id="members-add-fields">
+              <div class="row">
+                <div class="col-md-4 form-group">
+                  <input type="text" class="form-control" id="member-add-name" placeholder="{% trans "project members form placeholder" %}Username{% endtrans %}" required />
+                </div>
+                <div class="col-md-4 form-group">
+                  <select id="member-add-privileges" class="form-control">
+                    <option value="ADMIN">{% trans "permission level" %}Full permissions{% endtrans %}</option>
+                    <option value="MANAGE_DOCS">{% trans "permission level" %}Can't change collaborators / delete project{% endtrans %}</option>
+                    <option value="TAG" selected>{% trans "permission level" %}View & make changes{% endtrans %}</option>
+                    <option value="READ">{% trans "permission level" %}View only{% endtrans %}</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-info col-md-4 form-group">{% trans "form submit button" %}Add to project{% endtrans %}</button>
+              </div>
+            </fieldset>
+          </form>
+          <h5>{% trans %}Current Collaborators{% endtrans %}</h5>
+          <form id="members-current">
+          </form>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="members-submit" class="btn btn-primary">{% trans %}Save & Close{% endtrans %}</button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">{% trans %}Cancel{% endtrans %}</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="document-add-modal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <form id="document-add-form" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{% trans "modal window title" %}Add a document{% endtrans %}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="{% trans "modal close button" %}Close{% endtrans %}">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-6 form-group">
+              <input type="text" class="form-control" id="document-add-name" name="document-add-name" placeholder="{% trans "form placeholder" %}Enter a document name{% endtrans %}" />
+            </div>
+            <div class="col-md-6 form-group">
+              <input type="file" class="form-control-file" id="document-add-file" name="document-add-file" required />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-12 form-group">
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="document-add-direction" id="document-add-direction-ltr" value="LEFT_TO_RIGHT" checked />
+                <label class="form-check-label" for="document-add-direction-ltr">{% trans %}Left to right{% endtrans %}</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="document-add-direction" id="document-add-direction-rtl" value="RIGHT_TO_LEFT" />
+                <label class="form-check-label" for="document-add-direction-rtl">{% trans %}Right to left{% endtrans %}</label>
+              </div>
+            </div>
+          </div>
+          <textarea class="form-control" id="document-add-description" name="document-add-description" placeholder="{% trans "document add form placeholder" %}Description{% endtrans %}"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">{% trans "submit button" %}Import{% endtrans %}</button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">{% trans %}Cancel{% endtrans %}</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="document-change-modal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <form id="document-change-form" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{% trans "modal window title" %}Edit document{% endtrans %}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="{% trans "modal close button" %}Close{% endtrans %}">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="document-change-id" />
+        <div class="container">
+          <div class="row">
+            <div class="col-md-6 form-group">
+              <input type="text" class="form-control mb-3" id="document-change-name" name="document-change-name" placeholder="{% trans "document change form placeholder" %}Name{% endtrans %}" required />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-12 form-group">
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="document-change-direction" id="document-change-direction-ltr" value="LEFT_TO_RIGHT" checked />
+                <label class="form-check-label" for="document-change-direction-ltr">{% trans %}Left to right{% endtrans %}</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="document-change-direction" id="document-change-direction-rtl" value="RIGHT_TO_LEFT" />
+                <label class="form-check-label" for="document-change-direction-rtl">{% trans %}Right to left{% endtrans %}</label>
+              </div>
+            </div>
+          </div>
+          <textarea class="form-control" id="document-change-description" name="document-change-description" placeholder="{% trans "document change form placeholder" %}Description{% endtrans %}"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">{% trans %}Save & Close{% endtrans %}</button>
+        <button type="button" id="document-change-delete" class="btn btn-danger" data-dismiss="modal">{% trans %}Delete document{% endtrans %}</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="highlight-add-modal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <form id="highlight-add-form" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{% trans "modal window title" %}Highlight{% endtrans %}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="{% trans "modal close button" %}Close{% endtrans %}">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="highlight-add-id" />
+        <input type="hidden" id="highlight-add-start" />
+        <input type="hidden" id="highlight-add-end" />
+        <div>
+          {% trans "highlight modal label" %}Find codes:{% endtrans %} <input id="highlight-search" />
+        </div>
+        <div class="container">
+          <ul class="list-unstyled" id="highlight-add-tags">
+            <li>{% trans %}Loading...{% endtrans %}</li>
+            <li class="special-item-button"><a href="javascript:createTag()">{% trans %}Create a tag{% endtrans %}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">{% trans %}Save & Close{% endtrans %}</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal" id="highlight-delete">{% trans %}Delete highlight{% endtrans %}</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="tag-add-modal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <form id="tag-add-form" class="modal-content">
+      <div class="modal-header">
+        <h5 id="tag-add-label-new" class="modal-title">{% trans "modal window title" %}New tag{% endtrans %}</h5>
+        <h5 id="tag-add-label-change" class="modal-title" style="display: none;">{% trans "modal window title" %}Change tag{% endtrans %}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="{% trans "modal close button" %}Close{% endtrans %}">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="tag-add-id" />
+        <div class="container">
+          <input type="text" class="form-group" id="tag-add-path" name="tag-add-path" placeholder="{% trans "tag change form placeholder" %}Name{% endtrans %}" required />
+          <textarea class="form-control" id="tag-add-description" name="tag-add-description" placeholder="{% trans "tag change form placeholder" %}Description{% endtrans %}"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-info" data-dismiss="modal" id="tag-add-merge">{% trans "button in tag change modal window" %}Merge...{% endtrans %}</button>
+        <button type="submit" class="btn btn-primary">{% trans %}Save & Close{% endtrans %}</button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal" id="tag-add-cancel">{% trans %}Cancel{% endtrans %}</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal" id="tag-add-delete">{% trans %}Delete tag{% endtrans %}</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="tag-merge-modal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <form id="tag-merge-form" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{% trans "modal window title" %}Merge codes{% endtrans %}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="{% trans "modal close button" %}Close{% endtrans %}">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-5 form-group">
+              <input type="hidden" id="tag-merge-src-id" />
+              <input type="text" class="form-control" id="tag-merge-src-name" disabled />
+            </div>
+            <div class="col-md-2 form-group">
+              <label for="tag-merge-dest">{% trans "merge modal label" %}into{% endtrans %}</label>
+            </div>
+            <div class="col-md-5 form-group">
+              <select class="form-control-file" id="tag-merge-dest">
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">{% trans "submit button" %}Merge codes{% endtrans %}</button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">{% trans %}Cancel{% endtrans %}</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="spinner-modal" class="modal bd-example-modal-lg" data-backdrop="static" data-keyboard="false" tabindex="-1">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div id="spinner"></div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  var user_login = {{ user_login }};
+  var project_id = {{ project.id }};
+  var last_event = {{ last_event }};
+  var documents = {{ documents }};
+  var highlights = {};
+  var tags = {{ tags }};
+  var members = {{ members }};
+  var version = '{{ version }}';
+  var jq_urls = {
+    index: {{ reverse_url('index')|tojson }},
+    new_project: {{ reverse_url('new_project')|tojson }},
+    import_project: {{ reverse_url('import_project')|tojson }},
+    export_sqlite: {{ reverse_url('export_project_sqlite', project.id)|tojson }},
+    {% if can_import_codebook %}import_codebook: {{ reverse_url('import_codebook', project.id)|tojson }},{% endif %}
+    multiuser: {{ 'true' if multiuser else 'false' }}
+  };
+</script>
+
+<script type="text/javascript" src="{{ reverse_url('trans.js') }}"></script>
+
+<div id="hlinfo"><a class="btn btn-outline-primary" href="javascript:createHighlight(current_selection);">{% trans %}<em>n</em>ew highlight <span class="sr-only">(shortcut: n)</span>{% endtrans %}</a></div>
+
+{% endblock %}
+
+{% block morejs %}
+
+<script type="text/javascript" src="{{ static_url('js/joaqda-core.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-ux.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-undo.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-parsers.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-cinta.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-project.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-journal-lib.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-journal.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-team.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-viewer.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-panels.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-import.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-memos.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-coding.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-margin.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-quick.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-pages.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-touchdnd.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-variables.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-analysis.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-glossary.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-newcode.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-motion.js') }}"></script>
+<script type="text/javascript" src="{{ static_url('js/joaqda-tabs.js') }}"></script>
+
+{% endblock %}

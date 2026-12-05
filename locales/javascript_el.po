@@ -1,0 +1,376 @@
+msgid ""
+msgstr ""
+"Project-Id-Version:  JoaQDA\n"
+"Report-Msgid-Bugs-To: hi@taguette.org\n"
+"POT-Creation-Date: 2025-10-17 12:53-0400\n"
+"PO-Revision-Date: 2019-05-08 22:49+0000\n"
+"Last-Translator: \n"
+"Language: el_GR\n"
+"Language-Team: Greek (Greece) "
+"(https://app.transifex.com/remram44/teams/98824/el_GR/)\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Couldn't update project metadata!"
+msgstr "Δεν ήταν δυνατή η ενημέρωση των μεταδεδομένων του έργου!"
+
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+msgid "There are no documents in this project yet."
+msgstr "Δεν υπάρχουν ακόμη έγγραφα σε αυτό το έργο."
+
+msgid "Error uploading file!"
+msgstr "Σφάλμα κατά τη μεταφόρτωση του αρχείου!"
+
+msgid "Document name cannot be empty"
+msgstr "Το όνομα του εγγράφου δεν μπορεί να είναι κενό"
+
+msgid "Couldn't update document!"
+msgstr "Δεν ήταν δυνατή η ενημέρωση του εγγράφου!"
+
+#, python-format
+msgid "Are you sure you want to delete the document '%(doc)s'?"
+msgstr "Θέλετε σίγουρα να διαγράψετε το έγγραφο '%(doc)s';"
+
+msgid "Couldn't delete document!"
+msgstr "Δεν ήταν δυνατή η διαγραφή του εγγράφου!"
+
+msgid "There are no tags in this project yet."
+msgstr "Δεν υπάρχουν ακόμη ετικέτες σε αυτό το έργο."
+
+msgid "no tags"
+msgstr "δεν υπάρχουν ετικέτες"
+
+msgid "Invalid tag name"
+msgstr "Μη έγκυρο όνομα ετικέτας"
+
+msgid "Couldn't create tag!"
+msgstr "Αδυναμία δημιουργίας ετικέτας!"
+
+#, python-format
+msgid "Are you sure you want to delete the tag '%(tag)s'?"
+msgstr "Θέλετε σίγουρα να διαγράψετε την ετικέτα '%(tag)s';"
+
+msgid "Couldn't delete tag!"
+msgstr "Αδυναμία διαγραφής ετικέτας!"
+
+msgid "Couldn't merge tags!"
+msgstr "Αδυναμία συγχώνευσης ετικετών!"
+
+msgid "n"
+msgstr "n"
+
+msgid "Couldn't create highlight!"
+msgstr "Αδυναμία δημιουργίας επισήμανσης!"
+
+msgid "Couldn't delete highlight!"
+msgstr "Αδυναμία διαγραφής επισήμανσης!"
+
+msgid "Full permissions"
+msgstr "Πλήρεις άδειες"
+
+msgid "Can't change collaborators / delete project"
+msgstr "Δεν είναι δυνατή η αλλαγή συνεργατών / διαγραφή έργου"
+
+msgid "View & make changes"
+msgstr "Προβολή και πραγματοποίηση αλλαγών"
+
+msgid "View only"
+msgstr "Προβολή μόνο"
+
+msgid "Already a member!"
+msgstr "Ήδη μέλος!"
+
+msgid "This user doesn't exist!"
+msgstr "Αυτός ο χρήστης δεν υπάρχει!"
+
+msgid "Couldn't update collaborators!"
+msgstr "Δεν ήταν δυνατή η ενημέρωση των συνεργατών!"
+
+msgid "Load a document on the left"
+msgstr "Τοποθετήστε ένα έγγραφο στα αριστερά"
+
+msgid "Error loading document!"
+msgstr "Σφάλμα κατά τη φόρτωση του εγγράφου!"
+
+msgid "No highlights with this tag yet."
+msgstr "Δεν υπάρχουν ακόμα επισημάνσεις με αυτήν την ετικέτα."
+
+msgid "Error loading tag highlights!"
+msgstr "Σφάλμα κατά τη φόρτωση των επισημάνσεων της ετικέτας!"
+
+msgid "It appears that you have been logged out."
+msgstr "Φαίνεται ότι έχετε αποσυνδεθεί."
+
+msgid "You can no longer access this project."
+msgstr "Δεν έχετε πλέον πρόσβαση σε αυτό το έργο."
+
+msgid "Filter by tags"
+msgstr "Φιλτράρισμα ανά ετικέτες"
+
+msgid "must have"
+msgstr "πρέπει να έχει"
+
+msgid "any of"
+msgstr "οποιοδήποτε από"
+
+msgid "exclude"
+msgstr "εξαίρεση"
+
+msgid "Clear filters"
+msgstr "Εκκαθάριση φίλτρων"
+
+msgid "Search results for"
+msgstr "Αποτελέσματα αναζήτησης για"
+
+msgid "No results."
+msgstr "Κανένα αποτέλεσμα."
+
+msgid "Too many results; showing the first ones. Try a more specific search."
+msgstr ""
+"Πολλά αποτελέσματα· εμφανίζονται τα πρώτα. Δοκιμάστε πιο συγκεκριμένη "
+"αναζήτηση."
+
+msgid "Error searching!"
+msgstr "Σφάλμα κατά την αναζήτηση!"
+
+msgid "No memos yet."
+msgstr "Δεν υπάρχουν σημειώματα ακόμη."
+
+msgid "Couldn't load memos!"
+msgstr "Δεν ήταν δυνατή η φόρτωση των σημειωμάτων!"
+
+msgid "Memo title"
+msgstr "Τίτλος σημειώματος"
+
+msgid "Not linked"
+msgstr "Χωρίς σύνδεση"
+
+msgid "Documents"
+msgstr "Έγγραφα"
+
+msgid "Tags"
+msgstr "Ετικέτες"
+
+msgid "Write your memo here..."
+msgstr "Γράψτε εδώ το σημείωμά σας..."
+
+msgid "Save memo"
+msgstr "Αποθήκευση σημειώματος"
+
+msgid "Delete memo"
+msgstr "Διαγραφή σημειώματος"
+
+msgid "Delete this memo?"
+msgstr "Διαγραφή αυτού του σημειώματος;"
+
+msgid "Memo deleted."
+msgstr "Το σημείωμα διαγράφηκε."
+
+msgid "Couldn't delete memo!"
+msgstr "Δεν ήταν δυνατή η διαγραφή του σημειώματος!"
+
+msgid "Memo saved."
+msgstr "Το σημείωμα αποθηκεύτηκε."
+
+msgid "Couldn't save memo!"
+msgstr "Δεν ήταν δυνατή η αποθήκευση του σημειώματος!"
+
+msgid "Tag frequency"
+msgstr "Συχνότητα ετικετών"
+
+msgid "Co-occurrence"
+msgstr "Συνεμφάνιση"
+
+msgid "Project statistics"
+msgstr "Στατιστικά του έργου"
+
+msgid "Download CSV"
+msgstr "Λήψη CSV"
+
+msgid "Highlights"
+msgstr "Επισημάνσεις"
+
+msgid "Tagged highlights"
+msgstr "Επισημάνσεις με ετικέτα"
+
+msgid "Nothing to analyse yet: highlight some text and tag it."
+msgstr ""
+"Δεν υπάρχει τίποτα για ανάλυση ακόμη: επισημάνετε κείμενο και προσθέστε "
+"ετικέτα."
+
+msgid "No tagged highlights yet."
+msgstr "Δεν υπάρχουν ακόμη επισημάνσεις με ετικέτα."
+
+msgid "Highlights per document"
+msgstr "Επισημάνσεις ανά έγγραφο"
+
+msgid "Co-occurrence of tags"
+msgstr "Συνεμφάνιση ετικετών"
+
+msgid "Number of highlights carrying both tags."
+msgstr "Αριθμός επισημάνσεων με και τις δύο ετικέτες."
+
+msgid "Most frequent words in tagged text"
+msgstr "Συχνότερες λέξεις στο κείμενο με ετικέτες"
+
+msgid "Error loading statistics!"
+msgstr "Σφάλμα κατά τη φόρτωση των στατιστικών!"
+
+msgid "Close"
+msgstr "Κλείσιμο"
+
+msgid "Your session expired. Reload the page and log in again."
+msgstr "Η συνεδρία σας έληξε. Ανανεώστε τη σελίδα και συνδεθείτε ξανά."
+
+msgid "You don't have permission to do this in this project."
+msgstr "Δεν έχετε άδεια για αυτή την ενέργεια σε αυτό το έργο."
+
+msgid "That item no longer exists. Someone may have deleted it."
+msgstr "Αυτό το στοιχείο δεν υπάρχει πια. Ίσως κάποιος το διέγραψε."
+
+msgid "The server had a problem and nothing was saved. Try again in a moment."
+msgstr ""
+"Ο διακομιστής αντιμετώπισε πρόβλημα και δεν αποθηκεύτηκε τίποτα. "
+"Δοκιμάστε ξανά σε λίγο."
+
+msgid "No connection to the server. Check your network and try again."
+msgstr ""
+"Δεν υπάρχει σύνδεση με τον διακομιστή. Ελέγξτε το δίκτυό σας και "
+"δοκιμάστε ξανά."
+
+msgid "Colour"
+msgstr "Χρώμα"
+
+msgid "Expand"
+msgstr "Ανάπτυξη"
+
+msgid "Collapse"
+msgstr "Σύμπτυξη"
+
+msgid "Type a code, press Enter"
+msgstr "Πληκτρολογήστε έναν κώδικα, πατήστε Enter"
+
+msgid "Code for the selected text"
+msgstr "Κώδικας για το επιλεγμένο κείμενο"
+
+msgid "Keys 1–9 pick a code"
+msgstr "Τα πλήκτρα 1–9 επιλέγουν κώδικα"
+
+msgid "More options…"
+msgstr "Περισσότερες επιλογές…"
+
+msgid "Code the selection"
+msgstr "Κωδικοποίηση της επιλογής"
+
+msgid "No codes yet. Type a name to create the first one."
+msgstr ""
+"Δεν υπάρχουν ακόμη κώδικες. Πληκτρολογήστε ένα όνομα για να δημιουργήσετε"
+" τον πρώτο."
+
+#, python-format
+msgid "Create code “%(name)s”"
+msgstr "Δημιουργία κώδικα «%(name)s»"
+
+#, python-format
+msgid "Saved to “%(name)s”"
+msgstr "Αποθηκεύτηκε στο «%(name)s»"
+
+msgid "1 highlight"
+msgstr "1 επισήμανση"
+
+#, python-format
+msgid "%(n)s highlights"
+msgstr "%(n)s επισημάνσεις"
+
+msgid "in this document"
+msgstr "σε αυτό το έγγραφο"
+
+#, python-format
+msgid "%(n)s codes"
+msgstr "%(n)s κώδικες"
+
+#, python-format
+msgid "%(n)s documents"
+msgstr "%(n)s έγγραφα"
+
+msgid "All highlights"
+msgstr "Όλες οι επισημάνσεις"
+
+msgid "Pick a document to start"
+msgstr "Επιλέξτε ένα έγγραφο για να ξεκινήσετε"
+
+msgid "Start your analysis"
+msgstr "Ξεκινήστε την ανάλυσή σας"
+
+msgid "Choose one from the list on the left. Select a passage and give it a code."
+msgstr ""
+"Επιλέξτε ένα από τη λίστα αριστερά. Επιλέξτε ένα απόσπασμα και δώστε του "
+"έναν κώδικα."
+
+msgid "Three steps and you are coding."
+msgstr "Τρία βήματα και κωδικοποιείτε."
+
+msgid "Import a document"
+msgstr "Εισαγωγή εγγράφου"
+
+msgid "PDF, Word, text, HTML, EPUB and more."
+msgstr "PDF, Word, κείμενο, HTML, EPUB και άλλα."
+
+msgid "Create your first code"
+msgstr "Δημιουργήστε τον πρώτο σας κώδικα"
+
+msgid ""
+"A code is a label for an idea, like “trust” or “fear”. Use dots to nest "
+"them: trust.neighbours."
+msgstr ""
+"Ο κώδικας είναι μια ετικέτα για μια ιδέα, όπως «εμπιστοσύνη» ή «φόβος». "
+"Χρησιμοποιήστε τελείες για να τους εμφωλεύσετε: εμπιστοσύνη.γείτονες."
+
+msgid "Select a passage"
+msgstr "Επιλέξτε ένα απόσπασμα"
+
+msgid "Type the code's name and press Enter. Keys 1–9 pick from the list."
+msgstr ""
+"Πληκτρολογήστε το όνομα του κώδικα και πατήστε Enter. Τα πλήκτρα 1–9 "
+"επιλέγουν από τη λίστα."
+
+msgid "with"
+msgstr "με"
+
+msgid "at least one of"
+msgstr "τουλάχιστον ένα από"
+
+msgid "without"
+msgstr "χωρίς"
+
+msgid "Highlight deleted"
+msgstr "Η επισήμανση διαγράφηκε"
+
+msgid "Undo"
+msgstr "Αναίρεση"
+
+msgid "Highlight restored"
+msgstr "Η επισήμανση επαναφέρθηκε"
+
+#, python-format
+msgid "It will be removed from %(n)s highlights. The highlighted text stays."
+msgstr "Θα αφαιρεθεί από %(n)s επισημάνσεις. Το επισημασμένο κείμενο παραμένει."
+
+#, python-format
+msgid "%(n)s memos"
+msgstr "%(n)s σημειώματα"
+
+msgid "Add a document"
+msgstr "Προσθήκη εγγράφου"
+
+msgid "Create a tag"
+msgstr "Δημιουργία ετικέτας"
+
+msgid "Memos"
+msgstr "Σημειώματα"
+

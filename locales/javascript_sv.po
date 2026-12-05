@@ -1,0 +1,362 @@
+msgid ""
+msgstr ""
+"Project-Id-Version:  JoaQDA\n"
+"Report-Msgid-Bugs-To: hi@taguette.org\n"
+"POT-Creation-Date: 2025-10-17 12:53-0400\n"
+"PO-Revision-Date: 2019-05-08 22:49+0000\n"
+"Last-Translator: \n"
+"Language: sv_SE\n"
+"Language-Team: Swedish (Sweden) "
+"(https://app.transifex.com/remram44/teams/98824/sv_SE/)\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Couldn't update project metadata!"
+msgstr "Det gick inte uppdatera projektets metadata!"
+
+msgid "Edit"
+msgstr "Ändra"
+
+msgid "There are no documents in this project yet."
+msgstr "Det finns inga dokument i det här projektet ännu."
+
+msgid "Error uploading file!"
+msgstr "Det gick inte att ladda upp filen!"
+
+msgid "Document name cannot be empty"
+msgstr "Dokumentets namn får inte vara tomt"
+
+msgid "Couldn't update document!"
+msgstr "Det gick inte att uppdatera dokumentet!"
+
+#, python-format
+msgid "Are you sure you want to delete the document '%(doc)s'?"
+msgstr "Är du säker på att du vill ta bort dokumentet '%(doc)s'?"
+
+msgid "Couldn't delete document!"
+msgstr "Det gick inte att ta bort dokumentet!"
+
+msgid "There are no tags in this project yet."
+msgstr "Det finns inga taggar i det här projektet ännu."
+
+msgid "no tags"
+msgstr "inga taggar"
+
+msgid "Invalid tag name"
+msgstr "Ogiltigt namn på tagg"
+
+msgid "Couldn't create tag!"
+msgstr "Det gick inte att skapa tagg!"
+
+#, python-format
+msgid "Are you sure you want to delete the tag '%(tag)s'?"
+msgstr "Är du säker på att du vill ta bort taggen '%(tag)s'?"
+
+msgid "Couldn't delete tag!"
+msgstr "Det gick inte att ta bort taggen!"
+
+msgid "Couldn't merge tags!"
+msgstr "Det gick inte att slå samman taggarna!"
+
+msgid "n"
+msgstr "n"
+
+msgid "Couldn't create highlight!"
+msgstr "Det gick inte att skapa markering!"
+
+msgid "Couldn't delete highlight!"
+msgstr "Det gick inte att ta bort markering!"
+
+msgid "Full permissions"
+msgstr "Fullständiga behörigheter"
+
+msgid "Can't change collaborators / delete project"
+msgstr "Det går inte att ändra medarbetare / ta bort projekt"
+
+msgid "View & make changes"
+msgstr "Visa & gör ändringar"
+
+msgid "View only"
+msgstr "Visa bara"
+
+msgid "Already a member!"
+msgstr "Redan medlem!"
+
+msgid "This user doesn't exist!"
+msgstr "Användaren existerar inte!"
+
+msgid "Couldn't update collaborators!"
+msgstr "Det gick inte att uppdatera medarbetare!"
+
+msgid "Load a document on the left"
+msgstr "Ladda ett dokument till vänster"
+
+msgid "Error loading document!"
+msgstr "Det gick inte att ladda dokumentet!"
+
+msgid "No highlights with this tag yet."
+msgstr "Inga markeringar med den här taggen ännu."
+
+msgid "Error loading tag highlights!"
+msgstr "Det gick inte att läsa in taggens markeringar!"
+
+msgid "It appears that you have been logged out."
+msgstr "Det verkar som att du har blivit utloggad."
+
+msgid "You can no longer access this project."
+msgstr "Du har inte längre åtkomst till det här projektet."
+
+msgid "Filter by tags"
+msgstr "Filtrera efter taggar"
+
+msgid "must have"
+msgstr "måste ha"
+
+msgid "any of"
+msgstr "någon av"
+
+msgid "exclude"
+msgstr "uteslut"
+
+msgid "Clear filters"
+msgstr "Rensa filter"
+
+msgid "Search results for"
+msgstr "Sökresultat för"
+
+msgid "No results."
+msgstr "Inga resultat."
+
+msgid "Too many results; showing the first ones. Try a more specific search."
+msgstr "För många resultat; de första visas. Försök med en mer specifik sökning."
+
+msgid "Error searching!"
+msgstr "Fel vid sökningen!"
+
+msgid "No memos yet."
+msgstr "Inga memon ännu."
+
+msgid "Couldn't load memos!"
+msgstr "Det gick inte att läsa in memon!"
+
+msgid "Memo title"
+msgstr "Memots titel"
+
+msgid "Not linked"
+msgstr "Inte länkad"
+
+msgid "Documents"
+msgstr "Dokument"
+
+msgid "Tags"
+msgstr "Taggar"
+
+msgid "Write your memo here..."
+msgstr "Skriv ditt memo här..."
+
+msgid "Save memo"
+msgstr "Spara memo"
+
+msgid "Delete memo"
+msgstr "Ta bort memo"
+
+msgid "Delete this memo?"
+msgstr "Ta bort detta memo?"
+
+msgid "Memo deleted."
+msgstr "Memot togs bort."
+
+msgid "Couldn't delete memo!"
+msgstr "Det gick inte att ta bort memot!"
+
+msgid "Memo saved."
+msgstr "Memot sparades."
+
+msgid "Couldn't save memo!"
+msgstr "Det gick inte att spara memot!"
+
+msgid "Tag frequency"
+msgstr "Taggfrekvens"
+
+msgid "Co-occurrence"
+msgstr "Samförekomst"
+
+msgid "Project statistics"
+msgstr "Projektstatistik"
+
+msgid "Download CSV"
+msgstr "Ladda ner CSV"
+
+msgid "Highlights"
+msgstr "Markeringar"
+
+msgid "Tagged highlights"
+msgstr "Taggade markeringar"
+
+msgid "Nothing to analyse yet: highlight some text and tag it."
+msgstr "Inget att analysera ännu: markera text och tagga den."
+
+msgid "No tagged highlights yet."
+msgstr "Inga taggade markeringar ännu."
+
+msgid "Highlights per document"
+msgstr "Markeringar per dokument"
+
+msgid "Co-occurrence of tags"
+msgstr "Samförekomst av taggar"
+
+msgid "Number of highlights carrying both tags."
+msgstr "Antal markeringar med båda taggarna."
+
+msgid "Most frequent words in tagged text"
+msgstr "Vanligaste orden i taggad text"
+
+msgid "Error loading statistics!"
+msgstr "Fel vid inläsning av statistiken!"
+
+msgid "Close"
+msgstr "Stäng"
+
+msgid "Your session expired. Reload the page and log in again."
+msgstr "Din session har gått ut. Ladda om sidan och logga in igen."
+
+msgid "You don't have permission to do this in this project."
+msgstr "Du har inte behörighet att göra detta i det här projektet."
+
+msgid "That item no longer exists. Someone may have deleted it."
+msgstr "Objektet finns inte längre. Någon kan ha tagit bort det."
+
+msgid "The server had a problem and nothing was saved. Try again in a moment."
+msgstr "Servern hade ett problem och inget sparades. Försök igen om en stund."
+
+msgid "No connection to the server. Check your network and try again."
+msgstr "Ingen anslutning till servern. Kontrollera nätverket och försök igen."
+
+msgid "Colour"
+msgstr "Färg"
+
+msgid "Expand"
+msgstr "Expandera"
+
+msgid "Collapse"
+msgstr "Fäll ihop"
+
+msgid "Type a code, press Enter"
+msgstr "Skriv en kod, tryck på Retur"
+
+msgid "Code for the selected text"
+msgstr "Kod för den markerade texten"
+
+msgid "Keys 1–9 pick a code"
+msgstr "Tangenterna 1–9 väljer en kod"
+
+msgid "More options…"
+msgstr "Fler alternativ …"
+
+msgid "Code the selection"
+msgstr "Koda markeringen"
+
+msgid "No codes yet. Type a name to create the first one."
+msgstr "Inga koder ännu. Skriv ett namn för att skapa den första."
+
+#, python-format
+msgid "Create code “%(name)s”"
+msgstr "Skapa kod ”%(name)s”"
+
+#, python-format
+msgid "Saved to “%(name)s”"
+msgstr "Sparat i ”%(name)s”"
+
+msgid "1 highlight"
+msgstr "1 markering"
+
+#, python-format
+msgid "%(n)s highlights"
+msgstr "%(n)s markeringar"
+
+msgid "in this document"
+msgstr "i det här dokumentet"
+
+#, python-format
+msgid "%(n)s codes"
+msgstr "%(n)s koder"
+
+#, python-format
+msgid "%(n)s documents"
+msgstr "%(n)s dokument"
+
+msgid "All highlights"
+msgstr "Alla markeringar"
+
+msgid "Pick a document to start"
+msgstr "Välj ett dokument för att börja"
+
+msgid "Start your analysis"
+msgstr "Börja din analys"
+
+msgid "Choose one from the list on the left. Select a passage and give it a code."
+msgstr "Välj ett i listan till vänster. Markera ett stycke och ge det en kod."
+
+msgid "Three steps and you are coding."
+msgstr "Tre steg och du kodar."
+
+msgid "Import a document"
+msgstr "Importera ett dokument"
+
+msgid "PDF, Word, text, HTML, EPUB and more."
+msgstr "PDF, Word, text, HTML, EPUB med mera."
+
+msgid "Create your first code"
+msgstr "Skapa din första kod"
+
+msgid ""
+"A code is a label for an idea, like “trust” or “fear”. Use dots to nest "
+"them: trust.neighbours."
+msgstr ""
+"En kod är en etikett för en idé, som ”tillit” eller ”rädsla”. Använd "
+"punkter för att nästla dem: tillit.grannar."
+
+msgid "Select a passage"
+msgstr "Markera ett stycke"
+
+msgid "Type the code's name and press Enter. Keys 1–9 pick from the list."
+msgstr "Skriv kodens namn och tryck på Retur. Tangenterna 1–9 väljer från listan."
+
+msgid "with"
+msgstr "med"
+
+msgid "at least one of"
+msgstr "minst en av"
+
+msgid "without"
+msgstr "utan"
+
+msgid "Highlight deleted"
+msgstr "Markeringen togs bort"
+
+msgid "Undo"
+msgstr "Ångra"
+
+msgid "Highlight restored"
+msgstr "Markeringen återställdes"
+
+#, python-format
+msgid "It will be removed from %(n)s highlights. The highlighted text stays."
+msgstr "Den tas bort från %(n)s markeringar. Den markerade texten finns kvar."
+
+#, python-format
+msgid "%(n)s memos"
+msgstr "%(n)s memon"
+
+msgid "Add a document"
+msgstr "Lägg till ett dokument"
+
+msgid "Create a tag"
+msgstr "Skapa tagg"
+
+msgid "Memos"
+msgstr "Memon"
+

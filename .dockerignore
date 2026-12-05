@@ -1,0 +1,10 @@
+.git
+.github
+site
+tests
+desktop
+packaging
+docs
+*.png
+**/__pycache__
+.pytest_cache

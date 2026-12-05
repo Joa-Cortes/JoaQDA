@@ -1,0 +1,35 @@
+# Dependencias de ejecución para compilar joaqda.exe (build-store.ps1 las instala).
+# OJO: poetry.lock está desactualizado respecto a pyproject.toml (faltan mammoth y
+# pypdf), y openpyxl (web/features.py) y bcrypt (database/models.py) no están en las
+# dependencias principales. Por eso el empaquetado usa esta lista y no el lock.
+tornado>=6.1,<7
+SQLAlchemy>=1.4,<1.5
+alembic>=1.6,<1.9
+bcrypt>=3.2,<6
+cffi
+beautifulsoup4
+bleach>=6,<7
+chardet>=4,<6
+html5lib>=1,<2
+importlib-resources
+jinja2>=3.1,<3.2
+markupsafe
+mammoth>=1.6,<2
+openpyxl>=3.1,<4
+pypdf>=4
+opentelemetry-api>=1.5,<2
+prometheus-async
+prometheus-client
+redis>=3,<5
+sentry-sdk
+subtitle-parser>=1,<3
+XlsxWriter>=1.4,<4
+pyinstaller>=6
+# OCR integrado (joaqda/ocr): imágenes, fotos y PDF sin instalar Poppler
+numpy
+opencv-python-headless
+pillow
+pypdfium2
+# Equipos de trabajo (cifrado) y traducciones
+cryptography>=42
+babel

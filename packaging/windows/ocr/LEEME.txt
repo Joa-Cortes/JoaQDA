@@ -1,0 +1,9 @@
+Coloca aquí Tesseract para que viaje con el instalador:
+
+  ocr\tesseract\tesseract.exe          (+ DLL de Tesseract)
+  ocr\tesseract\tessdata\spa.traineddata, eng.traineddata, osd.traineddata
+
+osd.traineddata permite enderezar páginas giradas 90/180/270 grados (fotos de celular).
+Poppler NO hace falta: los PDF se leen con pdfium (pypdfium2). Tesseract viaja ya dentro de packaging\windows\ocr\tesseract (exe, DLL y tessdata spa+eng+osd; Apache-2.0).
+Las bibliotecas de Python opencv-python-headless, numpy, pillow y pypdfium2 se instalan
+con requirements-store.txt. Al compilar, esta carpeta se copia junto a joaqda.exe.

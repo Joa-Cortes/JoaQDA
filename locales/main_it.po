@@ -1,0 +1,1078 @@
+msgid ""
+msgstr ""
+"Project-Id-Version:  JoaQDA\n"
+"Report-Msgid-Bugs-To: hi@taguette.org\n"
+"POT-Creation-Date: 2025-10-17 12:53-0400\n"
+"PO-Revision-Date: 2019-05-08 16:49+0000\n"
+"Last-Translator: \n"
+"Language: it\n"
+"Language-Team: Italian "
+"(https://app.transifex.com/remram44/teams/98824/it/)\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 "
+"? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Port number on which to listen"
+msgstr "Numero di porta sulla quale ascoltare"
+
+msgid "Address to bind on"
+msgstr "Indirizzo per legare"
+
+msgid "Open web browser to the application"
+msgstr "Aprire il browser Web per l'applicazione"
+
+msgid "Don't open the web browser"
+msgstr "Non aprire il browser web"
+
+#, python-format
+msgid ""
+"Database location or connection string, for example 'project.db' or "
+"'postgresql://me:pw@localhost/mydb' (default: %(default)r)"
+msgstr ""
+"Posizione del database o stringa di connessione, per esempio 'project.db'"
+" o 'postgresql://me:pw@localhost/mydb' (default: %(default)r)"
+
+msgid "Set the file creation mask (umask) on systems that support it."
+msgstr ""
+
+msgid "Don't change umask on startup"
+msgstr ""
+
+msgid "additional commands"
+msgstr "Comandi aggiuntivi"
+
+msgid "Manually trigger a database migration"
+msgstr "Lancia manualmente una migrazione del database"
+
+msgid "Print the default server configuration"
+msgstr "Stampa la configurazione del server predefinito"
+
+msgid "Output to this file rather than stdout"
+msgstr "Output su questo file anziché su stdout"
+
+msgid "Run in server mode, suitable for a multi-user deployment"
+msgstr "Esecuzione in modalità server, adatta per la distribuzione multiutente"
+
+msgid ""
+"Configuration file for the server. The default configuration can be "
+"generated using the `default-config` command"
+msgstr ""
+"File di configurazione per il server. La configurazione predefinita può "
+"essere generata utilizzando il comando `default-config`"
+
+#, python-format
+msgid "Invalid umask: %(arg)s"
+msgstr ""
+
+#, python-format
+msgid "Missing required configuration variable %(var)s"
+msgstr "Variabile di configurazione richiesta mancante %(var)s"
+
+msgid "Invalid BASE_PATH"
+msgstr ""
+
+msgid "Invalid DOMAIN"
+msgstr ""
+
+#, python-format
+msgid ""
+"\n"
+"    JoaQDA %(version)s is now running. You can connect to it using this "
+"link:\n"
+"\n"
+"    %(url)s\n"
+msgstr ""
+"\n"
+"    JoaQDA %(version)s è ora in esecuzione. Puoi ora connetterti "
+"utilizzando questo collegamento:\n"
+"\n"
+"    %(url)s\n"
+
+msgid "Description is too long"
+msgstr ""
+
+msgid "Project name cannot be empty"
+msgstr "Il nome del progetto non può essere vuoto"
+
+msgid "Project name is too long"
+msgstr "Il nome del progetto è troppo lungo"
+
+msgid "User login cannot be empty"
+msgstr "L'accesso utente non può essere vuoto"
+
+msgid "User login is too long"
+msgstr "L'accesso utente è troppo lungo"
+
+msgid "User login is not lowercase"
+msgstr ""
+
+msgid "User login contains forbidden characters"
+msgstr "L'accesso utente contiene caratteri vietati"
+
+msgid "Email cannot be empty"
+msgstr "L'email non può essere vuota"
+
+msgid "Invalid email address"
+msgstr "Indirizzo email non valido"
+
+msgid "Email address is too long"
+msgstr ""
+
+msgid "Please use a longer password"
+msgstr "Si prega di utilizzare una password più lunga"
+
+msgid "Please use a shorter password"
+msgstr "Si prega di utilizzare una password più corta"
+
+msgid "Document name cannot be empty"
+msgstr "Il nome del documento non può essere vuoto"
+
+msgid "Document name is too long"
+msgstr "Il nome del documento è troppo lungo"
+
+msgid "Tag path cannot be empty"
+msgstr "Il percorso della tag non può essere vuoto"
+
+msgid "Tag path is too long"
+msgstr "Il percorso della tag è troppo lungo"
+
+msgid "File name is too long"
+msgstr ""
+
+msgid "Invalid file name"
+msgstr ""
+
+msgid "Invalid file: CSV expected"
+msgstr ""
+
+msgid "Not sure which column to use for tag name"
+msgstr ""
+
+msgid "No 'tag', 'name', or 'path' column"
+msgstr ""
+
+msgid "Not enough columns"
+msgstr ""
+
+msgid "Empty tag name"
+msgstr ""
+
+msgid "Invalid CSV file"
+msgstr ""
+
+msgid ""
+"\n"
+"    The database schema used by JoaQDA has changed! We will try to\n"
+"    update your workspace automatically.\n"
+msgstr ""
+
+#, python-format
+msgid ""
+"\n"
+"    A backup copy of your database file has been created. If the update\n"
+"    goes horribly wrong, make sure to keep that file, and let us know:\n"
+"    %(backup)s\n"
+msgstr ""
+
+#, python-format
+msgid ""
+"\n"
+"    The database schema used by JoaQDA has changed! Because you are not "
+"using\n"
+"    SQLite, we will not attempt a migration automatically; back up your "
+"data and\n"
+"    use `taguette --database=%(url)s migrate` if you want to proceed."
+msgstr ""
+
+msgid "Not logged in"
+msgstr ""
+
+msgid "Unauthorized"
+msgstr ""
+
+msgid "No such tag"
+msgstr ""
+
+msgid "Empty highlight"
+msgstr ""
+
+msgid "No such highlight"
+msgstr ""
+
+msgid "There must be one admin"
+msgstr ""
+
+msgid ""
+"This database is an unknown version. It might have been written by a more"
+" recent version of JoaQDA, please check for updates"
+msgstr ""
+
+msgid "This database could not be updated to the current version"
+msgstr ""
+
+msgid "This is not a JoaQDA project file"
+msgstr ""
+
+msgctxt "page title"
+msgid "Error 404"
+msgstr ""
+
+msgid "This page does not exist."
+msgstr ""
+
+msgid "Invalid login or password"
+msgstr "Nome utente o password non validi"
+
+msgid "Passwords do not match"
+msgstr "Le passwords non corrispondono"
+
+msgid "User name is taken"
+msgstr "Il nome utente è preso"
+
+msgid "Email address is already used"
+msgstr "L'email è già in uso"
+
+msgid "Terms of Service must be accepted"
+msgstr ""
+
+msgid "This email address is not associated with any user"
+msgstr "Questo indirizzo email non è associato a nessun utente"
+
+msgid "Password reset for JoaQDA"
+msgstr "Reimpostazione password per JoaQDA"
+
+msgid "Invalid token"
+msgstr ""
+
+msgid "No user associated with that token"
+msgstr ""
+
+msgid "Password has already been changed"
+msgstr ""
+
+msgid "interesting"
+msgstr "Interessante"
+
+msgid "Further review required"
+msgstr "Ulteriore revisione richiesta"
+
+msgid "You don't have permission to delete this project"
+msgstr ""
+
+msgid "You don't have permission to import a codebook"
+msgstr ""
+
+#, python-format
+msgid "Row %d: %s"
+msgstr ""
+
+msgid "Error importing tags, concurrent changes caused a conflict"
+msgstr ""
+
+msgid "No file provided"
+msgstr ""
+
+msgid ""
+" | Please report issues via <a "
+"href=\"https://gitlab.com/remram44/taguette\">GitLab</a> or <a "
+"href=\"mailto:hi@taguette.org\">hi@taguette.org</a>!"
+msgstr ""
+
+#, python-format
+msgctxt "page title"
+msgid "Error %d"
+msgstr ""
+
+msgctxt "page title"
+msgid "New project"
+msgstr "Nuovo progetto"
+
+msgctxt "title"
+msgid "New project"
+msgstr "Nuovo progetto"
+
+msgctxt "form label for new project name"
+msgid "Name"
+msgstr "Nome"
+
+msgctxt "form label for new project description"
+msgid "Description"
+msgstr "Descrizione"
+
+msgctxt "form submit button"
+msgid "Create"
+msgstr "Crea"
+
+msgctxt "page title"
+msgid "Terms of Service"
+msgstr ""
+
+msgctxt "page title"
+msgid "Import codebook"
+msgstr ""
+
+msgctxt "title"
+msgid "Import a codebook"
+msgstr ""
+
+msgid ""
+"Use this form to import an existing codebook into your project. Existing "
+"tags will not be deleted, new tags will be added alongside them."
+msgstr ""
+
+msgid ""
+"The file should have a column for the tag names, called 'name' or 'tag' "
+"or 'path'. It can also optionally have a column called 'description'. "
+"Other columns are ignored."
+msgstr ""
+
+msgctxt "form label for project name (readonly)"
+msgid "Project:"
+msgstr ""
+
+msgctxt "form label for codebook file"
+msgid "File:"
+msgstr ""
+
+msgid "Accepted format: CSV"
+msgstr ""
+
+msgctxt "form submit button"
+msgid "Review"
+msgstr ""
+
+msgctxt "cancel button"
+msgid "Go back"
+msgstr "Torna indietro"
+
+#, python-format
+msgid "Welcome %(user_login)s"
+msgstr "Benvenuto %(user_login)s"
+
+msgid "Welcome!"
+msgstr "Benvenuto!"
+
+msgid "Here are your projects:"
+msgstr "Qui ci sono i tuoi progetti:"
+
+msgid "You have no projects yet."
+msgstr "Non hai ancora nessun progetto."
+
+msgctxt "button in project list"
+msgid "Create a new project"
+msgstr ""
+
+msgctxt "button in project list"
+msgid "Import a project file"
+msgstr ""
+
+msgctxt "page title"
+msgid "Error"
+msgstr ""
+
+msgid ""
+"Your browser did not supply a secret token to authenticate with the "
+"application. Please check the console for the correct URL to log in, or "
+"simply restart JoaQDA."
+msgstr ""
+"Il tuo browser non ha fornito un token segreto per autenticarsi con "
+"l'applicazione. Per favore controlla il terminale per il corretto URL al "
+"quale accedere, o semplicemente riavvia JoaQDA."
+
+msgctxt "page title"
+msgid "Welcome"
+msgstr "Benvenuto"
+
+msgctxt "title"
+msgid "Welcome"
+msgstr "Benvenuto"
+
+msgid ""
+"Using this tool, you can upload a collection of documents, create a "
+"hierarchy of tags, and annotate portions of documents with tags and notes"
+" that you can recall and organize later."
+msgstr ""
+"Utilizzando questo strumento, potrai caricare una serie di documenti, "
+"creare gruppi di tag, e annotare porzioni di documenti con tag e note che"
+" ti permetteranno di ricordarti e di organizzarti in un secondo momento."
+
+#, python-format
+msgid "<a href=\"%(url)s\">Register now</a> for free and get started!"
+msgstr "<a href=\"%(url)s\">Registrati ora</a> gratis ed inizia!"
+
+#, python-format
+msgid ""
+"Someone has requested to reset the password on the JoaQDA account "
+"associated with this email. If this was you, please follow this link: <a "
+"href=\"%(link)s\">%(link)s</a>"
+msgstr ""
+"Qualcuno ha richiesto la reimpostazione della password sull'account "
+"JoaQDA associato con questa email. Se eri tu, per favore segui questo "
+"collegamento: <a href=\"%(link)s\">%(link)s</a>"
+
+#, python-format
+msgid "Your user name is: <strong>%(login)s</strong>"
+msgstr ""
+
+msgid "This link will expire in 1 day."
+msgstr "Questo collegamento scadrà in 1 giorno."
+
+msgctxt "page title"
+msgid "Reset password"
+msgstr ""
+
+msgid ""
+"If you had set an email address in your profile, you can enter it below "
+"and a link to reset your password will be sent to you."
+msgstr ""
+"Se hai impostato un indirizzo email nel tuo profilo, puoi inserirlo qui "
+"sotto e ti sarà inviato un collegamento per reimpostare la tua password."
+
+msgctxt "form label for email address"
+msgid "Email"
+msgstr "Email"
+
+msgctxt "password reset form submit button"
+msgid "Send"
+msgstr "Invia"
+
+msgid ""
+"If you didn't set an email address, you can try contacting your server "
+"administrator."
+msgstr ""
+"Se non hai impostato un indirizzo email, puoi provare a contattare il tuo"
+" amministratore del server."
+
+msgctxt "tab"
+msgid "Project info"
+msgstr "Info sul progetto"
+
+msgctxt "tab"
+msgid "Documents"
+msgstr "Documenti"
+
+msgctxt "tab"
+msgid "Highlights"
+msgstr "Evidenziazioni"
+
+msgctxt "project metadata form label"
+msgid "Name"
+msgstr "Nome"
+
+msgctxt "project metadata form label"
+msgid "Description"
+msgstr "Descrizione"
+
+msgid "Manage collaborators"
+msgstr "Gestisci collaboratori"
+
+msgid "Export project"
+msgstr ""
+
+msgid "Export codebook"
+msgstr "Esporta un codebook"
+
+msgid "QDC (XML)"
+msgstr ""
+
+msgid "Excel"
+msgstr ""
+
+msgid "CSV"
+msgstr ""
+
+msgid "HTML"
+msgstr ""
+
+msgid "DOCX"
+msgstr ""
+
+msgid "PDF"
+msgstr ""
+
+msgid "Import codebook"
+msgstr ""
+
+msgid "Delete project"
+msgstr "Elimina progetto"
+
+msgid "Add a document"
+msgstr "Aggiungi un documento"
+
+msgid "Loading..."
+msgstr "Caricamento..."
+
+msgid "Backlight"
+msgstr "Luce di sfondo"
+
+msgid "Text [a&rarr;z]"
+msgstr ""
+
+msgid "Text [z&rarr;a]"
+msgstr ""
+
+msgid "Count [0&rarr;9]"
+msgstr ""
+
+msgid "Count [9&rarr;0]"
+msgstr ""
+
+msgid "See all highlights"
+msgstr "Vedere tutte le evidenziazioni"
+
+msgid "Create a tag"
+msgstr "Crea una tag"
+
+msgid "Export this view"
+msgstr "Esporta questa vista"
+
+msgid "Load a document on the left"
+msgstr "Carica un documento sulla sinistra"
+
+msgid "Manage Collaborators"
+msgstr "Gestisci Collaboratori"
+
+msgctxt "modal window title"
+msgid "Add Collaborators"
+msgstr "Aggiungi Collaboratori"
+
+msgctxt "project members form placeholder"
+msgid "Username"
+msgstr "Nome utente"
+
+msgctxt "permission level"
+msgid "Full permissions"
+msgstr "Permessi completi"
+
+msgctxt "permission level"
+msgid "Can't change collaborators / delete project"
+msgstr "Impossibile cambiare collaboratori / eliminare il progetto"
+
+msgctxt "permission level"
+msgid "View & make changes"
+msgstr "Vedi & modifica"
+
+msgctxt "permission level"
+msgid "View only"
+msgstr "Solo visualizzazione"
+
+msgctxt "form submit button"
+msgid "Add to project"
+msgstr "Aggiungi al progetto"
+
+msgid "Current Collaborators"
+msgstr "Collaboratori Attuali"
+
+msgid "Save & Close"
+msgstr "Salva & Chiudi"
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgctxt "modal window title"
+msgid "Add a document"
+msgstr "Aggiungi un documento"
+
+msgctxt "form placeholder"
+msgid "Enter a document name"
+msgstr ""
+
+msgid "Left to right"
+msgstr ""
+
+msgid "Right to left"
+msgstr ""
+
+msgctxt "document add form placeholder"
+msgid "Description"
+msgstr "Descrizione"
+
+msgctxt "submit button"
+msgid "Import"
+msgstr "Importa"
+
+msgctxt "modal window title"
+msgid "Edit document"
+msgstr "Modifica documento"
+
+msgctxt "document change form placeholder"
+msgid "Name"
+msgstr "Nome"
+
+msgctxt "document change form placeholder"
+msgid "Description"
+msgstr "Descrizione"
+
+msgid "Delete document"
+msgstr "Elimina documento"
+
+msgctxt "modal window title"
+msgid "Highlight"
+msgstr "Evidenziazione"
+
+msgid "Delete highlight"
+msgstr "Eliminare l'evidenziazione"
+
+msgctxt "modal window title"
+msgid "New tag"
+msgstr "Nuova tag"
+
+msgctxt "modal window title"
+msgid "Change tag"
+msgstr "Cambia tag"
+
+msgctxt "tag change form placeholder"
+msgid "Name"
+msgstr "Nome"
+
+msgctxt "tag change form placeholder"
+msgid "Description"
+msgstr "Descrizione"
+
+msgctxt "button in tag change modal window"
+msgid "Merge..."
+msgstr "Unisci..."
+
+msgid "Delete tag"
+msgstr "Elimina tag"
+
+msgid "<em>n</em>ew highlight <span class=\"sr-only\">(shortcut: n)</span>"
+msgstr "<em>n</em>uova evidenziazione <span class=\"sr-only\">(shortcut: n)</span>"
+
+msgctxt "exported codebook document title"
+msgid "JoaQDA Codebook"
+msgstr "JoaQDA Codebook"
+
+#, python-format
+msgid "%(number)d highlight"
+msgid_plural "%(number)d highlights"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgctxt "page title"
+msgid "Log in"
+msgstr "Accedi"
+
+msgctxt "tab"
+msgid "Log in"
+msgstr "Accedi"
+
+msgctxt "tab"
+msgid "Register"
+msgstr "Registrati"
+
+msgctxt "form label for user name"
+msgid "Login"
+msgstr "Accedi"
+
+msgctxt "form label"
+msgid "Password"
+msgstr "Password"
+
+msgctxt "form submit button"
+msgid "Log in"
+msgstr "Accedi"
+
+msgctxt "form link"
+msgid "Forgot password"
+msgstr "Password dimenticata"
+
+msgid "Please use only letters, numbers, dot, underscore, and dashes (._-)"
+msgstr ""
+
+msgctxt "form label"
+msgid "Confirm password"
+msgstr "Conferma password"
+
+msgid ""
+"Optional. <em>We will not share your email with anyone. This is only used"
+" in case you forget your password.</em>"
+msgstr ""
+"Facoltativo. <em>Non condivideremo la tua email con nessuno. Sarà "
+"utilizzata solo nel caso tu dimenticassi la tua password.</em>"
+
+msgctxt "link from registration form"
+msgid "Terms of service"
+msgstr ""
+
+#, python-format
+msgid "I accept the <a href=\"%(url)s\">terms of service</a>"
+msgstr ""
+
+msgctxt "form submit button"
+msgid "Register"
+msgstr "Registrati"
+
+msgctxt "page title"
+msgid "Cookie warning"
+msgstr ""
+
+msgctxt "title"
+msgid "Cookie warning"
+msgstr ""
+
+msgid ""
+"This website uses cookies to store your identity (if you choose to log "
+"in) and as a protection against <a href=\"https://en.wikipedia.org/wiki"
+"/Cross-site_request_forgery\">cross-site request forgery (CSRF)</a>. "
+"Before continuing, you must accept their use by clicking the button "
+"below. Those <strong>are not</strong> \"third-party\" or \"tracking\" "
+"cookies."
+msgstr ""
+
+msgctxt "button on cookie warning page"
+msgid "Accept cookies"
+msgstr ""
+
+msgctxt "page title"
+msgid "Import project"
+msgstr ""
+
+msgctxt "title"
+msgid "Import a project"
+msgstr ""
+
+msgctxt "form label for project file"
+msgid "File:"
+msgstr ""
+
+msgctxt "form label for project dropdown"
+msgid "Project:"
+msgstr ""
+
+msgid "No file selected..."
+msgstr ""
+
+msgctxt "form submit button"
+msgid "Import project"
+msgstr ""
+
+msgid "You are about to create the following tags:"
+msgstr ""
+
+msgctxt "codebook import tag option"
+msgid "Replace"
+msgstr ""
+
+msgctxt "codebook import tag option"
+msgid "Import"
+msgstr "Importa"
+
+msgctxt "form submit button"
+msgid "Create tags"
+msgstr ""
+
+msgctxt "page title"
+msgid "Account settings"
+msgstr ""
+
+msgctxt "title"
+msgid "Account settings"
+msgstr "Impostazioni account"
+
+msgctxt "form label for language selection"
+msgid "Language"
+msgstr "Lingua"
+
+msgctxt "language selection option"
+msgid "Auto-detect"
+msgstr "Autorileva"
+
+msgid "New password"
+msgstr "Nuova password"
+
+msgid "Repeat new password"
+msgstr "Ripeti nuova password"
+
+msgctxt "form submit button"
+msgid "Update"
+msgstr "Aggiorna"
+
+#, python-format
+msgctxt "exported highlights document title"
+msgid "JoaQDA highlights: %(path)s"
+msgstr "Evidenziazioni JoaQDA: %(path)s"
+
+msgctxt "exported highlights document title"
+msgid "JoaQDA highlights"
+msgstr "Evidenziazioni JoaQDA"
+
+#, python-format
+msgctxt "exported highlight details"
+msgid "<strong>Document:</strong> %(doc)s"
+msgstr "<strong>Documento:</strong> %(doc)s"
+
+msgctxt "exported highlight details"
+msgid "Tags:"
+msgstr "Tags:"
+
+msgctxt "navigation item"
+msgid "Home"
+msgstr "Pagina iniziale"
+
+msgid "Single-user mode"
+msgstr "Modalità utente singolo"
+
+msgctxt "navigation dropdown menu"
+msgid "Account"
+msgstr "Account"
+
+msgctxt "navigation item"
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgctxt "navigation item"
+msgid "Terms of Service"
+msgstr ""
+
+msgctxt "navigation item"
+msgid "Log out"
+msgstr "Esci"
+
+msgctxt "navigation item"
+msgid "Log in"
+msgstr "Accedi"
+
+msgctxt "page title"
+msgid "Delete project"
+msgstr "Elimina progetto"
+
+msgctxt "title"
+msgid "Delete project: confirm?"
+msgstr "Eliminazione del progetto: confermi?"
+
+#, python-format
+msgctxt "project delete page"
+msgid "Name: %(project_name)s"
+msgstr "Nome: %(project_name)s"
+
+#, python-format
+msgid ""
+"Are you sure you want to delete this project? It currently has "
+"<strong>%(documents)s documents and %(highlights)s highlights in %(tags)s"
+" tags</strong>. There is no way to undo."
+msgstr ""
+"Sei sicuro di voler eliminare questo progetto? Al momento ha "
+"<strong>%(documents)s documenti e %(highlights)s evidenziazioni in "
+"%(tags)s tags</strong>. Non c'è modo di annullare."
+
+msgctxt "submit button"
+msgid "Delete forever"
+msgstr "Elimina per sempre"
+
+msgid "Please enter a new password below:"
+msgstr "Per favore inserisci una nuova password qui sotto:"
+
+msgctxt "form submit button"
+msgid "Set new password"
+msgstr "Imposta una nuova password"
+
+#, python-format
+msgctxt "navigation item"
+msgid "Taguette Guide %(external_icon)s"
+msgstr "Guida di Taguette %(external_icon)s"
+
+#, python-format
+msgid ""
+"JoaQDA %(version)s, based on <a "
+"href=\"https://gitlab.com/remram44/taguette\">Taguette</a> (BSD-3-Clause "
+"license), &#169; Rémi Rampin and Taguette contributors"
+msgstr ""
+
+msgid ""
+"<span class=\"jq-word\">JoaQDA</span> is an open-source web-based "
+"document tagging tool for qualitative data analysis."
+msgstr ""
+"Il progetto <span style=\\\"font-family:BadScript;\\\"><a "
+"href=\\\"https://www.taguette.org/\\\">JOAQDA</a></span> è un tentativo "
+"di creare uno strumento open-source basato sul web di revisione di "
+"documenti per l'analisi qualitativa dei dati."
+
+msgid "This file is too large"
+msgstr "Questo file è troppo grande"
+
+msgctxt "ribbon label"
+msgid "Tools"
+msgstr "Strumenti"
+
+msgctxt "ribbon tab"
+msgid "Home"
+msgstr "Home"
+
+msgctxt "ribbon tab"
+msgid "Codes"
+msgstr "Codici"
+
+msgctxt "ribbon tab"
+msgid "Memos"
+msgstr "Memo"
+
+msgctxt "ribbon tab"
+msgid "Project"
+msgstr "Progetto"
+
+msgctxt "theme button"
+msgid "Light / dark"
+msgstr "Chiaro / scuro"
+
+msgctxt "theme button label"
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Statistics"
+msgstr "Statistiche"
+
+msgctxt "panel group label"
+msgid "Documents, codes and memos"
+msgstr "Documenti, codici e memo"
+
+msgctxt "panel title"
+msgid "Documents"
+msgstr "Documenti"
+
+msgctxt "search placeholder"
+msgid "Search in all documents"
+msgstr "Cerca in tutti i documenti"
+
+msgctxt "search button"
+msgid "Search"
+msgstr "Cerca"
+
+msgctxt "splitter label"
+msgid "Resize panels"
+msgstr "Ridimensiona i pannelli"
+
+msgctxt "panel title"
+msgid "Codes"
+msgstr "Codici"
+
+msgctxt "sort button"
+msgid "Sort"
+msgstr "Ordina"
+
+msgctxt "ribbon button"
+msgid "New code"
+msgstr "Nuovo codice"
+
+msgctxt "panel title"
+msgid "Memos"
+msgstr "Memo"
+
+msgid "New memo"
+msgstr "Nuovo memo"
+
+msgctxt "breadcrumb label"
+msgid "Where you are"
+msgstr "Dove ti trovi"
+
+msgctxt "reading controls label"
+msgid "Reading"
+msgstr "Lettura"
+
+msgctxt "font size button"
+msgid "Smaller text"
+msgstr "Testo più piccolo"
+
+msgctxt "font size button"
+msgid "Default text size"
+msgstr "Dimensione predefinita del testo"
+
+msgctxt "font size button"
+msgid "Larger text"
+msgstr "Testo più grande"
+
+msgctxt "modal close button"
+msgid "Close"
+msgstr "Chiudi"
+
+msgctxt "highlight modal label"
+msgid "Find codes:"
+msgstr "Trova codici:"
+
+msgctxt "modal window title"
+msgid "Merge codes"
+msgstr "Unisci i codici"
+
+msgctxt "merge modal label"
+msgid "into"
+msgstr "in"
+
+msgctxt "submit button"
+msgid "Merge codes"
+msgstr "Unisci i codici"
+
+msgctxt "start window"
+msgid "Recent projects"
+msgstr "Progetti recenti"
+
+msgctxt "start window"
+msgid "No matching projects"
+msgstr "Nessun progetto corrispondente"
+
+msgctxt "start window"
+msgid "Start"
+msgstr "Inizia"
+
+msgctxt "start window"
+msgid "An empty project"
+msgstr "Un progetto vuoto"
+
+msgctxt "start window"
+msgid "From a .sqlite3 file"
+msgstr "Da un file .sqlite3"
+
+msgctxt "start window"
+msgid "User guide"
+msgstr "Guida per l’utente"
+
+msgctxt "start window"
+msgid "Opens in your browser"
+msgstr "Si apre nel browser"
+
+msgctxt "start window"
+msgid "Project:"
+msgstr "Progetto:"
+
+msgctxt "start window"
+msgid "Open"
+msgstr "Apri"
+
+msgctxt "separate number of highlights from number of documents"
+msgid "in"
+msgstr "in"
+
+#, python-format
+msgid "%(number)d document"
+msgid_plural "%(number)d documents"
+msgstr[0] "%(number)d documento"
+msgstr[1] "%(number)d di documenti"
+msgstr[2] "%(number)d documenti"
+
+msgctxt "window button"
+msgid "Minimize"
+msgstr "Riduci a icona"
+
+msgctxt "window button"
+msgid "Maximize"
+msgstr "Ingrandisci"
+
+msgctxt "window button"
+msgid "Restore"
+msgstr "Ripristina"
+
+msgctxt "tab"
+msgid "Memos"
+msgstr "Memo"
+
+msgctxt "ribbon tab"
+msgid "Documents"
+msgstr "Documenti"
+
+msgctxt "ribbon button"
+msgid "Search text"
+msgstr "Cerca testo"
+

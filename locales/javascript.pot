@@ -1,0 +1,358 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version:  JoaQDA\n"
+"Report-Msgid-Bugs-To: hi@taguette.org\n"
+"POT-Creation-Date: 2025-10-17 12:53-0400\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Couldn't update project metadata!"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "There are no documents in this project yet."
+msgstr ""
+
+msgid "Error uploading file!"
+msgstr ""
+
+msgid "Document name cannot be empty"
+msgstr ""
+
+msgid "Couldn't update document!"
+msgstr ""
+
+#, python-format
+msgid "Are you sure you want to delete the document '%(doc)s'?"
+msgstr ""
+
+msgid "Couldn't delete document!"
+msgstr ""
+
+msgid "There are no tags in this project yet."
+msgstr ""
+
+msgid "no tags"
+msgstr ""
+
+msgid "Invalid tag name"
+msgstr ""
+
+msgid "Couldn't create tag!"
+msgstr ""
+
+#, python-format
+msgid "Are you sure you want to delete the tag '%(tag)s'?"
+msgstr ""
+
+msgid "Couldn't delete tag!"
+msgstr ""
+
+msgid "Couldn't merge tags!"
+msgstr ""
+
+msgid "n"
+msgstr ""
+
+msgid "Couldn't create highlight!"
+msgstr ""
+
+msgid "Couldn't delete highlight!"
+msgstr ""
+
+msgid "Full permissions"
+msgstr ""
+
+msgid "Can't change collaborators / delete project"
+msgstr ""
+
+msgid "View & make changes"
+msgstr ""
+
+msgid "View only"
+msgstr ""
+
+msgid "Already a member!"
+msgstr ""
+
+msgid "This user doesn't exist!"
+msgstr ""
+
+msgid "Couldn't update collaborators!"
+msgstr ""
+
+msgid "Load a document on the left"
+msgstr ""
+
+msgid "Error loading document!"
+msgstr ""
+
+msgid "No highlights with this tag yet."
+msgstr ""
+
+msgid "Error loading tag highlights!"
+msgstr ""
+
+msgid "It appears that you have been logged out."
+msgstr ""
+
+msgid "You can no longer access this project."
+msgstr ""
+
+msgid "Filter by tags"
+msgstr ""
+
+msgid "must have"
+msgstr ""
+
+msgid "any of"
+msgstr ""
+
+msgid "exclude"
+msgstr ""
+
+msgid "Clear filters"
+msgstr ""
+
+msgid "Search results for"
+msgstr ""
+
+msgid "No results."
+msgstr ""
+
+msgid "Too many results; showing the first ones. Try a more specific search."
+msgstr ""
+
+msgid "Error searching!"
+msgstr ""
+
+msgid "No memos yet."
+msgstr ""
+
+msgid "Couldn't load memos!"
+msgstr ""
+
+msgid "Memo title"
+msgstr ""
+
+msgid "Not linked"
+msgstr ""
+
+msgid "Documents"
+msgstr ""
+
+msgid "Tags"
+msgstr ""
+
+msgid "Write your memo here..."
+msgstr ""
+
+msgid "Save memo"
+msgstr ""
+
+msgid "Delete memo"
+msgstr ""
+
+msgid "Delete this memo?"
+msgstr ""
+
+msgid "Memo deleted."
+msgstr ""
+
+msgid "Couldn't delete memo!"
+msgstr ""
+
+msgid "Memo saved."
+msgstr ""
+
+msgid "Couldn't save memo!"
+msgstr ""
+
+msgid "Tag frequency"
+msgstr ""
+
+msgid "Co-occurrence"
+msgstr ""
+
+msgid "Project statistics"
+msgstr ""
+
+msgid "Download CSV"
+msgstr ""
+
+msgid "Highlights"
+msgstr ""
+
+msgid "Tagged highlights"
+msgstr ""
+
+msgid "Nothing to analyse yet: highlight some text and tag it."
+msgstr ""
+
+msgid "No tagged highlights yet."
+msgstr ""
+
+msgid "Highlights per document"
+msgstr ""
+
+msgid "Co-occurrence of tags"
+msgstr ""
+
+msgid "Number of highlights carrying both tags."
+msgstr ""
+
+msgid "Most frequent words in tagged text"
+msgstr ""
+
+msgid "Error loading statistics!"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Your session expired. Reload the page and log in again."
+msgstr ""
+
+msgid "You don't have permission to do this in this project."
+msgstr ""
+
+msgid "That item no longer exists. Someone may have deleted it."
+msgstr ""
+
+msgid "The server had a problem and nothing was saved. Try again in a moment."
+msgstr ""
+
+msgid "No connection to the server. Check your network and try again."
+msgstr ""
+
+msgid "Colour"
+msgstr ""
+
+msgid "Expand"
+msgstr ""
+
+msgid "Collapse"
+msgstr ""
+
+msgid "Type a code, press Enter"
+msgstr ""
+
+msgid "Code for the selected text"
+msgstr ""
+
+msgid "Keys 1–9 pick a code"
+msgstr ""
+
+msgid "More options…"
+msgstr ""
+
+msgid "Code the selection"
+msgstr ""
+
+msgid "No codes yet. Type a name to create the first one."
+msgstr ""
+
+#, python-format
+msgid "Create code “%(name)s”"
+msgstr ""
+
+#, python-format
+msgid "Saved to “%(name)s”"
+msgstr ""
+
+msgid "1 highlight"
+msgstr ""
+
+#, python-format
+msgid "%(n)s highlights"
+msgstr ""
+
+msgid "in this document"
+msgstr ""
+
+#, python-format
+msgid "%(n)s codes"
+msgstr ""
+
+#, python-format
+msgid "%(n)s documents"
+msgstr ""
+
+msgid "All highlights"
+msgstr ""
+
+msgid "Pick a document to start"
+msgstr ""
+
+msgid "Start your analysis"
+msgstr ""
+
+msgid "Choose one from the list on the left. Select a passage and give it a code."
+msgstr ""
+
+msgid "Three steps and you are coding."
+msgstr ""
+
+msgid "Import a document"
+msgstr ""
+
+msgid "PDF, Word, text, HTML, EPUB and more."
+msgstr ""
+
+msgid "Create your first code"
+msgstr ""
+
+msgid ""
+"A code is a label for an idea, like “trust” or “fear”. Use dots to nest "
+"them: trust.neighbours."
+msgstr ""
+
+msgid "Select a passage"
+msgstr ""
+
+msgid "Type the code's name and press Enter. Keys 1–9 pick from the list."
+msgstr ""
+
+msgid "with"
+msgstr ""
+
+msgid "at least one of"
+msgstr ""
+
+msgid "without"
+msgstr ""
+
+msgid "Highlight deleted"
+msgstr ""
+
+msgid "Undo"
+msgstr ""
+
+msgid "Highlight restored"
+msgstr ""
+
+#, python-format
+msgid "It will be removed from %(n)s highlights. The highlighted text stays."
+msgstr ""
+
+#, python-format
+msgid "%(n)s memos"
+msgstr ""
+
+msgid "Add a document"
+msgstr ""
+
+msgid "Create a tag"
+msgstr ""
+
+msgid "Memos"
+msgstr ""
+

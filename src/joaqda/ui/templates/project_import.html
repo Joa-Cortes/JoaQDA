@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}{% trans "page title" %}Import project{% endtrans %} | JoaQDA{% endblock %}
+{% block bodyclass %}{{ 'jq-stage-page' if not multiuser else '' }}{% endblock %}
+
+{% block contents %}
+<main class="jq-stage">
+  <form class="jq-win jq-start-win jq-narrow" onsubmit="javascript:importProject();return false;" aria-labelledby="jq-import-title">
+    {{ xsrf_form_html() }}
+    <header class="jq-win-title">
+      <span class="jq-win-text" id="jq-import-title">{% trans "title" %}Import a project{% endtrans %}</span>
+      <a class="jq-win-close" href="{{ reverse_url('index') }}" aria-label="{% trans %}Cancel{% endtrans %}" title="{% trans %}Cancel{% endtrans %}"></a>
+    </header>
+    <div class="jq-form">
+      <div class="jq-fld">
+        <label for="project-file">{% trans "form label for project file" %}File:{% endtrans %}</label>
+        <input type="file" class="form-control-file" name="project-file" id="project-file" accept="application/x-sqlite3,.sqlite3" />
+      </div>
+      <div class="jq-fld">
+        <label for="project">{% trans "form label for project dropdown" %}Project:{% endtrans %}</label>
+        <select class="form-control" name="project" id="project" disabled>
+          <option>{% trans %}No file selected...{% endtrans %}</option>
+        </select>
+      </div>
+    </div>
+    <footer class="jq-win-foot">
+      <button type="submit" class="btn btn-primary" id="submit" disabled>{% trans "form submit button" %}Import project{% endtrans %}</button>
+      <a class="btn btn-secondary" href="{{ reverse_url('index') }}">{% trans %}Cancel{% endtrans %}</a>
+    </footer>
+  </form>
+</main>
+{% endblock %}
+
+{% block morejs %}
+<script type="text/javascript" src="{{ reverse_url('trans.js') }}"></script>
+
+<script type="text/javascript">
+var projectFile = document.getElementById('project-file');
+projectFile.addEventListener('change', function() {
+  if(!projectFile.files || !projectFile.files.length) {
+    return;
+  }
+  var file = projectFile.files[0];
+  var form_data = new FormData();
+  form_data.append('file', file);
+  var xsrf = document.cookie.match('\\b' + '_xsrf' + '=([^;]*)\\b');
+  if(xsrf) {
+    form_data.append('_xsrf', xsrf[1]);
+  }
+
+  var xhr = new XMLHttpRequest();
+  xhr.responseType = 'json';
+  xhr.open('POST', base_path + '/api/import');
+  xhr.onload = function() {
+    if(xhr.status === 200) {
+      var projectList = document.getElementById('project');
+      projectList.disabled = false;
+      projectList.innerHTML = '';
+      for(var i = 0; i < xhr.response.projects.length; ++i) {
+        var project = xhr.response.projects[i];
+        var elem = document.createElement('option');
+        elem.setAttribute('value', project.id);
+        elem.innerText = '' + project.id + ' - ' + project.name;
+        projectList.appendChild(elem);
+      }
+      document.getElementById('submit').disabled = false;
+    } else {
+      console.error("Project upload failed:", xhr.status);
+      var error = null;
+      try {
+        error = xhr.response.error;
+      } catch(e) {
+      }
+      if(!error) {
+        error = "Status " + xhr.status;
+      }
+      alert(gettext("Project upload failed!") + "\n\n" + error);
+    }
+  };
+  xhr.onerror = function(e) {
+    console.log("Project upload failed:", e);
+    alert(gettext("Project upload failed!"));
+  };
+  xhr.send(form_data);
+});
+
+function importProject() {
+  if(!projectFile.files || !projectFile.files.length) {
+    return;
+  }
+  var file = projectFile.files[0];
+  var form_data = new FormData();
+  form_data.append('project_id', parseInt(document.getElementById('project').value, 10));
+  form_data.append('file', file);
+  var xsrf = document.cookie.match('\\b' + '_xsrf' + '=([^;]*)\\b');
+  if(xsrf) {
+    form_data.append('_xsrf', xsrf[1]);
+  }
+
+  var xhr = new XMLHttpRequest();
+  xhr.responseType = 'json';
+  xhr.open('POST', base_path + '/api/import');
+  xhr.onload = function() {
+    if(xhr.status === 200) {
+      var new_project_id = xhr.response.project_id;
+      window.location.href = base_path + '/project/' + new_project_id;
+    } else {
+      console.error("Project upload failed:", xhr.status);
+      var error = null;
+      try {
+        error = xhr.response.error;
+      } catch(e) {
+      }
+      if(!error) {
+        error = "Status " + xhr.status;
+      }
+      alert(gettext("Project upload failed!") + "\n\n" + error);
+    }
+  };
+  xhr.onerror = function(e) {
+    console.log("Project upload failed:", e);
+    alert(gettext("Project upload failed!"));
+  };
+  document.getElementById('submit').disabled = true;
+  xhr.send(form_data);
+}
+</script>
+<script type="text/javascript">
+  document.addEventListener('keydown', function(e) { if(e.key === 'Escape') { window.location.href = {{ reverse_url('index')|tojson }}; } });
+</script>
+{% endblock %}

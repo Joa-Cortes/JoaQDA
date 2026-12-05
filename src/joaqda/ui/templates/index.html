@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% set active_page = "index" %}
+{% set es = (handler.locale.code[:2] == 'es') if handler is defined else True %}
+
+{% block bodyclass %}jh-home-page{% endblock %}
+
+{% block contents %}
+<a class="jh-skip" href="#jh-main">{{ 'Saltar a la lista de proyectos' if es else 'Skip to project list' }}</a>
+<div id="messages-div" role="status"></div>
+{% if show_messages %}
+<script src="{{ reverse_url('messages.js') }}" async></script>
+{% endif %}
+
+<div class="jh-home" data-jh-home>
+  <aside class="jh-rail" aria-label="{{ 'Menú de inicio' if es else 'Start menu' }}">
+    <a class="jh-brand" href="{{ reverse_url('index') }}" aria-label="JoaQDA, {{ 'inicio' if es else 'home' }}">
+      <img src="{{ static_url('img/joaqda-mark.svg') }}" alt="" width="144" height="144">
+      <span class="jh-brand-name">JoaQDA</span>
+    </a>
+    {% if multiuser %}<p class="jh-rail-user">{{ user.login }}</p>{% endif %}
+    <div class="jh-rail-foot">
+      {% if multiuser %}
+      <a class="jh-rail-link" href="{{ reverse_url('account') }}">{{ 'Mi cuenta' if es else 'My account' }}</a>
+      <a class="jh-rail-link" href="{{ reverse_url('logout') }}">{{ 'Cerrar sesión' if es else 'Log out' }}</a>
+      {% endif %}
+      <button type="button" class="jh-rail-link" id="jh-home-theme" aria-pressed="false"><span>{{ 'Modo oscuro' if es else 'Dark mode' }}</span></button>
+      <a class="jh-rail-link" href="https://www.taguette.org/getting-started.html" target="_blank" rel="noopener">{{ 'Guía de uso' if es else 'User guide' }}</a>
+      <p class="jh-rail-ver">JoaQDA {{ version }}</p>
+    </div>
+  </aside>
+
+  <main class="jh-projects" id="jh-main" tabindex="-1">
+    <header class="jh-col-head">
+      <div class="jh-title">
+        <h1>{{ 'Proyectos' if es else 'Projects' }}</h1>
+        {% if projects %}<p class="jh-count" data-jh-count>{{ projects|length }} {{ (('proyecto' if projects|length == 1 else 'proyectos') if es else ('project' if projects|length == 1 else 'projects')) }}</p>{% endif %}
+      </div>
+      <div class="jh-actions">
+        {% set t_new %}{% trans "button in project list" %}Create a new project{% endtrans %}{% endset %}
+        <a class="jh-act jh-act-main" href="{{ reverse_url('new_project') }}">{{ t_new }}</a>
+        {% if can_import_project %}
+        {% set t_imp %}{% trans "button in project list" %}Import a project file{% endtrans %}{% endset %}
+        <a class="jh-act" href="{{ reverse_url('import_project') }}">{{ t_imp }}</a>
+        {% endif %}
+      </div>
+      <div class="jh-tools" role="search">
+        <div class="jh-search">
+          <label class="jh-sr" for="jh-home-search">{{ 'Buscar por nombre' if es else 'Search by name' }}</label>
+          <input type="search" id="jh-home-search" placeholder="{{ 'Buscar por nombre' if es else 'Search by name' }}" autocomplete="off" spellcheck="false" aria-controls="jh-home-list"{% if not projects %} disabled{% endif %}>
+        </div>
+        <div class="jh-sort">
+          <span class="jh-sort-label" id="jh-sort-label">{{ 'Ordenar por' if es else 'Sort by' }}</span>
+          <div class="jh-menu" data-jh-sort>
+            <button type="button" class="jh-menu-btn" id="jh-home-sort" aria-haspopup="listbox" aria-expanded="false" aria-controls="jh-sort-list" aria-labelledby="jh-sort-label jh-sort-value"{% if not projects %} disabled{% endif %}>
+              <span id="jh-sort-value">{{ 'Último uso' if es else 'Last used' }}</span>
+              <i class="fas fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <ul class="jh-menu-list" id="jh-sort-list" role="listbox" tabindex="-1" aria-labelledby="jh-sort-label" hidden>
+              <li role="option" id="jh-sort-used" data-value="used" aria-selected="true">{{ 'Último uso' if es else 'Last used' }}</li>
+              <li role="option" id="jh-sort-name" data-value="name" aria-selected="false">{{ 'Nombre' if es else 'Name' }}</li>
+              <li role="option" id="jh-sort-created" data-value="created" aria-selected="false">{{ 'Fecha de creación' if es else 'Date created' }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </header>
+    <p class="jh-sr" id="jh-home-status" role="status" aria-live="polite"></p>
+
+    {% if projects %}
+    <div class="jh-thead" aria-hidden="true"><span>{{ 'Proyecto' if es else 'Project' }}</span><span>{{ 'Docs' if es else 'Docs' }}</span><span>{{ 'Segmentos' if es else 'Segments' }}</span><span>{{ 'Códigos' if es else 'Codes' }}</span><span>Memos</span><span>{{ 'Último uso' if es else 'Last used' }}</span></div>
+    <ul class="jh-list" id="jh-home-list">
+      {% for project in projects %}
+      {% set st = stats[project.id] %}
+      <li data-name="{{ project.name }}" data-updated="{{ updated[project.id] }}" data-created="{{ created[project.id] }}">
+        <a class="jh-row" href="{{ reverse_url('project', project.id) }}" aria-labelledby="jh-n{{ project.id }}" aria-describedby="jh-s{{ project.id }} jh-w{{ project.id }}">
+          <span class="jh-row-name" id="jh-n{{ project.id }}"><span class="jh-mark">{{ project.name }}</span></span>
+          <span class="jh-row-stats" id="jh-s{{ project.id }}">
+            <span><b>{{ st.docs }}</b><i class="jh-u"> {{ ('documento' if st.docs == 1 else 'documentos') if es else ('document' if st.docs == 1 else 'documents') }}</i></span>
+            <span><b>{{ st.highlights }}</b><i class="jh-u"> {{ ('segmento' if st.highlights == 1 else 'segmentos') if es else ('segment' if st.highlights == 1 else 'segments') }}</i></span>
+            <span><b>{{ st.tags }}</b><i class="jh-u"> {{ ('código' if st.tags == 1 else 'códigos') if es else ('code' if st.tags == 1 else 'codes') }}</i></span>
+            <span><b>{{ st.memos }}</b><i class="jh-u"> {{ ('memo' if st.memos == 1 else 'memos') }}</i></span>
+          </span>
+          <span class="jh-row-when" id="jh-w{{ project.id }}"><i class="jh-u">{{ 'Último uso: ' if es else 'Last used: ' }}</i><time class="jh-when" datetime="{{ updated[project.id] }}">{{ updated[project.id][:10] }}</time></span>
+          {% if project.description %}<span class="jh-row-desc">{{ project.description|truncate(160, True) }}</span>{% endif %}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="jh-nomatch" id="jh-nomatch" hidden>{{ 'Ningún proyecto coincide con la búsqueda.' if es else 'No project matches your search.' }}</p>
+    {% else %}
+    <div class="jh-empty">
+      <p class="jh-empty-title">{% trans %}You have no projects yet.{% endtrans %}</p>
+      <p class="jh-empty-help">{{ 'Un proyecto reúne tus documentos, códigos y memos en un solo lugar.' if es else 'A project keeps your documents, codes and memos in one place.' }}</p>
+      <a class="btn btn-primary" href="{{ reverse_url('new_project') }}">{% trans "button in project list" %}Create a new project{% endtrans %}</a>
+    </div>
+    {% endif %}
+  </main>
+</div>
+{% endblock %}

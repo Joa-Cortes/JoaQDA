@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}{% trans "page title" %}Import codebook{% endtrans %} | JoaQDA{% endblock %}
+{% block bodyclass %}{{ 'jq-stage-page' if not multiuser else '' }}{% endblock %}
+
+{% block contents %}
+<main class="jq-stage">
+  <form class="jq-win jq-start-win" action="{{ reverse_url('import_codebook', project.id) }}" method="post" enctype="multipart/form-data" aria-labelledby="jq-cb-title">
+    {{ xsrf_form_html() }}
+    <header class="jq-win-title">
+      <span class="jq-win-text" id="jq-cb-title">{% trans "title" %}Import a codebook{% endtrans %}</span>
+      <a class="jq-win-close" href="{{ reverse_url('project', project.id) }}" aria-label="{% trans "cancel button" %}Go back{% endtrans %}" title="{% trans "cancel button" %}Go back{% endtrans %}"></a>
+    </header>
+    <div class="jq-form">
+      <p class="jq-note">{% trans %}Use this form to import an existing codebook into your project. Existing tags will not be deleted, new tags will be added alongside them.{% endtrans %}</p>
+      <p class="jq-note">{% trans %}The file should have a column for the tag names, called 'name' or 'tag' or 'path'. It can also optionally have a column called 'description'. Other columns are ignored.{% endtrans %}</p>
+      {% if error %}
+      <div class="alert alert-danger" role="alert">{{ error }}</div>
+      {% endif %}
+      <div class="jq-fld">
+        <label>{% trans "form label for project name (readonly)" %}Project:{% endtrans %}</label>
+        <span class="form-control jq-readonly">{{ project.name }}</span>
+      </div>
+      <div class="jq-fld">
+        <label for="file">{% trans "form label for codebook file" %}File:{% endtrans %}</label>
+        <input type="file" class="form-control-file" name="file" id="file" accept="text/csv,.csv" />
+        <small>{% trans %}Accepted format: CSV{% endtrans %}</small>
+      </div>
+    </div>
+    <footer class="jq-win-foot">
+      <input type="submit" class="btn btn-primary" value="{% trans "form submit button" %}Review{% endtrans %}" />
+      <a href="{{ reverse_url('project', project.id) }}" class="btn btn-secondary">{% trans "cancel button" %}Go back{% endtrans %}</a>
+    </footer>
+  </form>
+</main>
+{% endblock %}
+
+{% block morejs %}
+<script type="text/javascript">
+  document.addEventListener('keydown', function(e) { if(e.key === 'Escape') { window.location.href = {{ reverse_url('project', project.id)|tojson }}; } });
+</script>
+{% endblock %}

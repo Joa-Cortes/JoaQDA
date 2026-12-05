@@ -1,0 +1,371 @@
+msgid ""
+msgstr ""
+"Project-Id-Version:  JoaQDA\n"
+"Report-Msgid-Bugs-To: hi@taguette.org\n"
+"POT-Creation-Date: 2025-10-17 12:53-0400\n"
+"PO-Revision-Date: 2019-05-08 22:49+0000\n"
+"Last-Translator: \n"
+"Language: pt_BR\n"
+"Language-Team: Portuguese (Brazil) "
+"(https://app.transifex.com/remram44/teams/98824/pt_BR/)\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % "
+"1000000 == 0 ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Couldn't update project metadata!"
+msgstr "Não foi possível atualizar os metadados do projeto!"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "There are no documents in this project yet."
+msgstr "Ainda não existem documentos nesse projeto."
+
+msgid "Error uploading file!"
+msgstr "Erro no carregamento do arquivo!"
+
+msgid "Document name cannot be empty"
+msgstr "O nome do documento não pode estar vazio"
+
+msgid "Couldn't update document!"
+msgstr "O documento não pode ser atualizado!"
+
+#, python-format
+msgid "Are you sure you want to delete the document '%(doc)s'?"
+msgstr "Você tem certeza que deseja deletar o documento '%(doc)s'?"
+
+msgid "Couldn't delete document!"
+msgstr "Não foi possível deletar o documento!"
+
+msgid "There are no tags in this project yet."
+msgstr "Ainda não existem etiquetas nesse projeto."
+
+msgid "no tags"
+msgstr "sem etiquetas"
+
+msgid "Invalid tag name"
+msgstr "Nome de etiqueta inválido"
+
+msgid "Couldn't create tag!"
+msgstr "Não foi possível criar a etiqueta!"
+
+#, python-format
+msgid "Are you sure you want to delete the tag '%(tag)s'?"
+msgstr "Você tem certeza que deseja deletar a etiqueta '%(tag)s'?"
+
+msgid "Couldn't delete tag!"
+msgstr "Não foi possível deletar a etiqueta!"
+
+msgid "Couldn't merge tags!"
+msgstr "Não foi possível combinar as etiquetas!"
+
+msgid "n"
+msgstr "n"
+
+msgid "Couldn't create highlight!"
+msgstr "Não foi possível criar o destaque!"
+
+msgid "Couldn't delete highlight!"
+msgstr "Não foi possível deletar o destaque!"
+
+msgid "Full permissions"
+msgstr "Permissão total"
+
+msgid "Can't change collaborators / delete project"
+msgstr "Não é possível mudar os colaboradores / deletar o projeto"
+
+msgid "View & make changes"
+msgstr "Visualizar & realizar mudanças"
+
+msgid "View only"
+msgstr "Visualizar apenas"
+
+msgid "Already a member!"
+msgstr "Já é um membro!"
+
+msgid "This user doesn't exist!"
+msgstr "Esse usuário não existe!"
+
+msgid "Couldn't update collaborators!"
+msgstr "Não foi possível atualizar os colaboradores!"
+
+msgid "Load a document on the left"
+msgstr "Insira o documento à esquerda"
+
+msgid "Error loading document!"
+msgstr "Erro no carregamento do documento!"
+
+msgid "No highlights with this tag yet."
+msgstr "Não existem destaques com essa etiqueta ainda."
+
+msgid "Error loading tag highlights!"
+msgstr "Erro no carregamento dos destaques da etiqueta!"
+
+msgid "It appears that you have been logged out."
+msgstr "Parece que você deslogou."
+
+msgid "You can no longer access this project."
+msgstr "Você não pode mais acessar esse projeto."
+
+msgid "Filter by tags"
+msgstr "Filtrar por etiquetas"
+
+msgid "must have"
+msgstr "deve ter"
+
+msgid "any of"
+msgstr "qualquer um de"
+
+msgid "exclude"
+msgstr "excluir"
+
+msgid "Clear filters"
+msgstr "Limpar filtros"
+
+msgid "Search results for"
+msgstr "Resultados da pesquisa para"
+
+msgid "No results."
+msgstr "Nenhum resultado."
+
+msgid "Too many results; showing the first ones. Try a more specific search."
+msgstr ""
+"Resultados demais; mostrando os primeiros. Tente uma pesquisa mais "
+"específica."
+
+msgid "Error searching!"
+msgstr "Erro ao pesquisar!"
+
+msgid "No memos yet."
+msgstr "Ainda não há memos."
+
+msgid "Couldn't load memos!"
+msgstr "Não foi possível carregar os memos!"
+
+msgid "Memo title"
+msgstr "Título do memo"
+
+msgid "Not linked"
+msgstr "Sem vínculo"
+
+msgid "Documents"
+msgstr "Documentos"
+
+msgid "Tags"
+msgstr "Etiquetas"
+
+msgid "Write your memo here..."
+msgstr "Escreva seu memo aqui..."
+
+msgid "Save memo"
+msgstr "Salvar memo"
+
+msgid "Delete memo"
+msgstr "Excluir memo"
+
+msgid "Delete this memo?"
+msgstr "Excluir este memo?"
+
+msgid "Memo deleted."
+msgstr "Memo excluído."
+
+msgid "Couldn't delete memo!"
+msgstr "Não foi possível excluir o memo!"
+
+msgid "Memo saved."
+msgstr "Memo salvo."
+
+msgid "Couldn't save memo!"
+msgstr "Não foi possível salvar o memo!"
+
+msgid "Tag frequency"
+msgstr "Frequência das etiquetas"
+
+msgid "Co-occurrence"
+msgstr "Coocorrência"
+
+msgid "Project statistics"
+msgstr "Estatísticas do projeto"
+
+msgid "Download CSV"
+msgstr "Baixar CSV"
+
+msgid "Highlights"
+msgstr "Destaques"
+
+msgid "Tagged highlights"
+msgstr "Destaques etiquetados"
+
+msgid "Nothing to analyse yet: highlight some text and tag it."
+msgstr "Ainda não há nada para analisar: destaque um texto e etiquete-o."
+
+msgid "No tagged highlights yet."
+msgstr "Ainda não há destaques etiquetados."
+
+msgid "Highlights per document"
+msgstr "Destaques por documento"
+
+msgid "Co-occurrence of tags"
+msgstr "Coocorrência de etiquetas"
+
+msgid "Number of highlights carrying both tags."
+msgstr "Número de destaques com ambas as etiquetas."
+
+msgid "Most frequent words in tagged text"
+msgstr "Palavras mais frequentes no texto etiquetado"
+
+msgid "Error loading statistics!"
+msgstr "Erro ao carregar as estatísticas!"
+
+msgid "Close"
+msgstr "Fechar"
+
+msgid "Your session expired. Reload the page and log in again."
+msgstr "Sua sessão expirou. Recarregue a página e entre novamente."
+
+msgid "You don't have permission to do this in this project."
+msgstr "Você não tem permissão para fazer isso neste projeto."
+
+msgid "That item no longer exists. Someone may have deleted it."
+msgstr "Esse item não existe mais. Alguém pode tê-lo excluído."
+
+msgid "The server had a problem and nothing was saved. Try again in a moment."
+msgstr ""
+"O servidor teve um problema e nada foi salvo. Tente novamente em "
+"instantes."
+
+msgid "No connection to the server. Check your network and try again."
+msgstr "Sem conexão com o servidor. Verifique sua rede e tente novamente."
+
+msgid "Colour"
+msgstr "Cor"
+
+msgid "Expand"
+msgstr "Expandir"
+
+msgid "Collapse"
+msgstr "Recolher"
+
+msgid "Type a code, press Enter"
+msgstr "Digite um código e pressione Enter"
+
+msgid "Code for the selected text"
+msgstr "Código para o texto selecionado"
+
+msgid "Keys 1–9 pick a code"
+msgstr "As teclas 1–9 escolhem um código"
+
+msgid "More options…"
+msgstr "Mais opções…"
+
+msgid "Code the selection"
+msgstr "Codificar a seleção"
+
+msgid "No codes yet. Type a name to create the first one."
+msgstr "Ainda não há códigos. Digite um nome para criar o primeiro."
+
+#, python-format
+msgid "Create code “%(name)s”"
+msgstr "Criar código “%(name)s”"
+
+#, python-format
+msgid "Saved to “%(name)s”"
+msgstr "Salvo em “%(name)s”"
+
+msgid "1 highlight"
+msgstr "1 destaque"
+
+#, python-format
+msgid "%(n)s highlights"
+msgstr "%(n)s destaques"
+
+msgid "in this document"
+msgstr "neste documento"
+
+#, python-format
+msgid "%(n)s codes"
+msgstr "%(n)s códigos"
+
+#, python-format
+msgid "%(n)s documents"
+msgstr "%(n)s documentos"
+
+msgid "All highlights"
+msgstr "Todos os destaques"
+
+msgid "Pick a document to start"
+msgstr "Escolha um documento para começar"
+
+msgid "Start your analysis"
+msgstr "Comece sua análise"
+
+msgid "Choose one from the list on the left. Select a passage and give it a code."
+msgstr ""
+"Escolha um na lista à esquerda. Selecione um trecho e atribua um código a"
+" ele."
+
+msgid "Three steps and you are coding."
+msgstr "Três passos e você já está codificando."
+
+msgid "Import a document"
+msgstr "Importar um documento"
+
+msgid "PDF, Word, text, HTML, EPUB and more."
+msgstr "PDF, Word, texto, HTML, EPUB e mais."
+
+msgid "Create your first code"
+msgstr "Crie seu primeiro código"
+
+msgid ""
+"A code is a label for an idea, like “trust” or “fear”. Use dots to nest "
+"them: trust.neighbours."
+msgstr ""
+"Um código é um rótulo para uma ideia, como “confiança” ou “medo”. Use "
+"pontos para aninhá-los: confianca.vizinhos."
+
+msgid "Select a passage"
+msgstr "Selecione um trecho"
+
+msgid "Type the code's name and press Enter. Keys 1–9 pick from the list."
+msgstr ""
+"Digite o nome do código e pressione Enter. As teclas 1–9 escolhem da "
+"lista."
+
+msgid "with"
+msgstr "com"
+
+msgid "at least one of"
+msgstr "pelo menos um de"
+
+msgid "without"
+msgstr "sem"
+
+msgid "Highlight deleted"
+msgstr "Destaque excluído"
+
+msgid "Undo"
+msgstr "Desfazer"
+
+msgid "Highlight restored"
+msgstr "Destaque restaurado"
+
+#, python-format
+msgid "It will be removed from %(n)s highlights. The highlighted text stays."
+msgstr "Será removido de %(n)s destaques. O texto destacado permanece."
+
+#, python-format
+msgid "%(n)s memos"
+msgstr "%(n)s memos"
+
+msgid "Add a document"
+msgstr "Adicionar um documento"
+
+msgid "Create a tag"
+msgstr "Criar uma etiqueta"
+
+msgid "Memos"
+msgstr "Memos"
+

@@ -1,0 +1,62 @@
+:root {
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in:  cubic-bezier(.5, 0, .9, .4);
+  --m-quick: 120ms;
+  --m-base:  180ms;
+  --m-ink:   280ms;
+}
+
+@property --sweep { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+
+@keyframes jq-ink { from { --sweep: 0%; } to { --sweep: 100%; } }
+
+#document-view .highlight.jq-ink {
+  --tint: color-mix(in srgb, var(--hl) 20%, var(--paper));
+  background-color: transparent;
+  background-image: linear-gradient(var(--tint), var(--tint)), linear-gradient(var(--hl), var(--hl));
+  background-repeat: no-repeat;
+  background-position: left center, left bottom;
+  background-size: var(--sweep) 100%, var(--sweep) 2px;
+  border-bottom-color: transparent;
+  animation: jq-ink var(--dur, var(--m-ink)) var(--ease-out) var(--delay, 0ms) both;
+}
+#document-view .highlight.jq-ink[data-multi] {
+  background-size: var(--sweep) 100%, var(--sweep) 4px;
+}
+
+@keyframes jq-unfold-x { from { clip-path: inset(0 100% 0 0); opacity: .5; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+@keyframes jq-unfold-y { from { clip-path: inset(0 0 100% 0); opacity: .5; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+
+.jq-enter-x { animation: jq-unfold-x var(--m-base) var(--ease-out) both; }
+.jq-enter-y { animation: jq-unfold-y var(--m-base) var(--ease-out) both; }
+
+.jq-rpane.active { animation: jq-unfold-x var(--m-base) var(--ease-out) both; }
+
+.jq-rtab { transition: background var(--m-quick), color var(--m-quick); }
+
+.jq-tool, .jq-dock-btn, .btn { transition-property: background, border-color, color, transform; }
+.jq-tool:active, .jq-dock-btn:active, .btn:active { transform: translateY(1px); transition-duration: 60ms; }
+
+@keyframes jq-confirm { 0% { box-shadow: inset 0 0 0 2px var(--verdigris); } 100% { box-shadow: inset 0 0 0 2px transparent; } }
+.jq-confirmed { animation: jq-confirm 420ms var(--ease-out) both; }
+
+.dropdown-menu.show { animation: jq-unfold-y var(--m-quick) var(--ease-out) both; }
+
+.fade { transition: opacity var(--m-quick) linear; }
+.modal.fade .modal-dialog { transform: translateY(-10px); transition: transform var(--m-base) var(--ease-out); }
+.modal.show .modal-dialog { transform: none; }
+
+@keyframes jq-toast-in  { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@keyframes jq-toast-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(14px); } }
+.jq-toast { animation: jq-toast-in var(--m-base) var(--ease-out) both; }
+.jq-toast.is-leaving { animation: jq-toast-out var(--m-quick) var(--ease-in) both; }
+
+#spinner { animation-duration: 1.1s; animation-timing-function: linear; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jq-enter-x, .jq-enter-y, .jq-rpane.active, .dropdown-menu.show,
+  .jq-toast, .jq-toast.is-leaving, .jq-confirmed { animation: none !important; }
+  #document-view .highlight.jq-ink { animation: none !important; background-size: 100% 100%, 100% 2px; }
+  .jq-tool:active, .jq-dock-btn:active, .btn:active { transform: none; }
+  .modal.fade .modal-dialog { transform: none; transition: none; }
+}

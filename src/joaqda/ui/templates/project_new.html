@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}{% trans "page title" %}New project{% endtrans %} | JoaQDA{% endblock %}
+{% block bodyclass %}{{ 'jq-stage-page' if not multiuser else '' }}{% endblock %}
+
+{% block contents %}
+<main class="jq-stage">
+  <form class="jq-win jq-start-win jq-narrow" action="{{ reverse_url('new_project') }}" method="post" aria-labelledby="jq-new-title">
+    {{ xsrf_form_html() }}
+    <header class="jq-win-title">
+      <span class="jq-win-text" id="jq-new-title">{% trans "title" %}New project{% endtrans %}</span>
+      <a class="jq-win-close" href="{{ reverse_url('index') }}" aria-label="{% trans %}Cancel{% endtrans %}" title="{% trans %}Cancel{% endtrans %}"></a>
+    </header>
+    <div class="jq-form">
+      {% if error %}
+      <div class="alert alert-danger" role="alert">{{ error }}</div>
+      {% endif %}
+      <div class="jq-fld">
+        <label for="project-name">{% trans "form label for new project name" %}Name{% endtrans %}</label>
+        <input type="text" class="form-control" id="project-name" name="name" value="{{ name }}" required autofocus />
+      </div>
+      <div class="jq-fld">
+        <label for="project-description">{% trans "form label for new project description" %}Description{% endtrans %}</label>
+        <textarea class="form-control" id="project-description" name="description">{{ description }}</textarea>
+      </div>
+      <div class="jq-fld jq-mode">
+        <label class="jq-switch" for="project-team">
+          <input type="checkbox" id="project-team" name="team" value="1" role="switch"{% if team %} checked{% endif %} />
+          <span class="jq-switch-track" aria-hidden="true"></span>
+          <span class="jq-switch-label">{% trans "switch label" %}Collaborative project{% endtrans %}</span>
+        </label>
+        <p class="jq-hint" id="project-team-hint" data-off="{% trans "mode hint personal" %}Personal: only you work on it. You can turn on teamwork later from the project menu.{% endtrans %}" data-on="{% trans "mode hint team" %}Collaborative: each person keeps a copy and you merge your work with encrypted packages or directly. Your name is stored with everything you do.{% endtrans %}"></p>
+      </div>
+      <div class="jq-fld" id="project-member-fld" hidden>
+        <label for="project-member">{% trans "form label for team member name" %}Your name in the team{% endtrans %}</label>
+        <input type="text" class="form-control" id="project-member" name="member" value="{{ member }}" maxlength="60" autocomplete="name" />
+      </div>
+    </div>
+    <footer class="jq-win-foot">
+      <button type="submit" class="btn btn-primary">{% trans "form submit button" %}Create{% endtrans %}</button>
+      <a class="btn btn-secondary" href="{{ reverse_url('index') }}">{% trans %}Cancel{% endtrans %}</a>
+    </footer>
+  </form>
+</main>
+{% endblock %}
+
+{% block morejs %}
+<script type="text/javascript">
+  document.addEventListener('keydown', function(e) { if(e.key === 'Escape') { window.location.href = {{ reverse_url('index')|tojson }}; } });
+
+  (function() {
+    var sw = document.getElementById('project-team');
+    var hint = document.getElementById('project-team-hint');
+    var fld = document.getElementById('project-member-fld');
+    var inp = document.getElementById('project-member');
+    function sync() {
+      hint.textContent = sw.checked ? hint.getAttribute('data-on') : hint.getAttribute('data-off');
+      fld.hidden = !sw.checked;
+      inp.required = sw.checked;
+    }
+    sw.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+{% endblock %}

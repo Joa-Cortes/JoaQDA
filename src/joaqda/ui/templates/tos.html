@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% set active_page = "tos" %}
+
+{% block title %}{% trans "page title" %}Terms of Service{% endtrans %} | JoaQDA{% endblock %}
+
+{% block contents %}
+{{ tos_text }}
+{% endblock %}

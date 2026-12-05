@@ -1,0 +1,45 @@
+/* ───────────────────────────────────────────────────────────────
+   joaqda-square.css — se carga el ÚLTIMO.
+   1) Una sola forma para todo: el mismo radio (4 px, sobrio y funcional) en botones,
+      paneles, menús, diálogos, campos, pestañas, etiquetas, barras, etc.
+   2) Ancho estándar de los botones de los paneles (cinta y diálogos).
+   Para volver a redondear algo, cambiar solo --jq-corner.
+   ─────────────────────────────────────────────────────────────── */
+:root {
+  --jq-corner: 4px;   /* 0–2 seco · 4–6 sobrio (herramientas/paneles) · 8–10 amable · 999 píldora */
+  --r: var(--jq-corner); --r-lg: var(--jq-corner); --r-in: var(--jq-corner);
+  --radius: var(--jq-corner); --r-btn: var(--jq-corner); --win-ctl-r: var(--jq-corner);
+  --jq-tool-w: 6.5rem;      /* ancho de todos los botones grandes de la cinta */
+  --jq-mini-w: 9.5rem;      /* ancho de los botones pequeños apilados de la cinta */
+  --jq-dlg-btn-w: 8rem;     /* ancho de los botones de los diálogos */
+}
+
+*, *::before, *::after,
+.btn, .btn-sm, .btn-lg, .form-control, .custom-select, .modal-content, .card, .dropdown-menu,
+.jq-dock, .jq-dock-bar, .jq-dock-body, .jq-tool, .jq-mini, .jq-rtab, .nav-tabs .nav-link,
+.badge, .alert, .jq-menu, .jq-toast, .jq-dn, .jq-page, .document-view {
+  border-radius: var(--jq-corner) !important;
+}
+::-webkit-scrollbar-thumb, ::-webkit-color-swatch, ::-webkit-color-swatch-wrapper { border-radius: var(--jq-corner) !important; }
+
+/* ── Botones de la cinta: mismo ancho ── */
+.jq-tool, .jq-tool-wide,
+.jq-ribbon .jq-tool {
+  box-sizing: border-box;
+  width: var(--jq-tool-w); min-width: var(--jq-tool-w); max-width: var(--jq-tool-w);
+  flex: 0 0 var(--jq-tool-w);
+}
+.jq-tool-primary { min-width: var(--jq-tool-w); }
+.jq-tool.jq-tool-inline { width: auto; min-width: 0; max-width: none; flex: 0 0 auto; }
+@media (max-width: 1500px) {
+  .jq-tool, .jq-tool-wide { width: var(--jq-tool-w); min-width: var(--jq-tool-w); max-width: var(--jq-tool-w); }
+}
+
+/* ── Botones pequeños apilados: mismo ancho ── */
+.jq-stack .jq-mini { box-sizing: border-box; width: var(--jq-mini-w); min-width: var(--jq-mini-w); }
+.jq-stack .jq-mini span { overflow: hidden; text-overflow: ellipsis; }
+
+/* ── Botones de los diálogos: mismo ancho ── */
+.modal-content .modal-footer .btn, .jq-win-foot .btn, .jq-dialog .modal-footer .btn {
+  box-sizing: border-box; width: var(--jq-dlg-btn-w); min-width: var(--jq-dlg-btn-w); padding-left: .5rem; padding-right: .5rem;
+}

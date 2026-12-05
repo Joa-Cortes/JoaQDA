@@ -1,0 +1,18 @@
+:root {
+
+  --minio-hover: #B72533;
+  --amber-ink:   #5C3514;
+
+  --code-azul:        #345284;
+  --code-terracota:   #955545;
+  --code-oliva:       #6C4C02;
+  --code-petroleo:    #097689;
+  --code-magenta:     #8A235E;
+  --code-verde-azul:  #049675;
+  --code-verde-hoja:  #597417;
+  --code-ciruela:     #916CB9;
+}
+:root[data-theme="dark"] {
+  --amber-ink:   #F4D6B4;
+}
+.btn-danger:hover, .btn-danger:focus { background: var(--minio-hover) !important; border-color: var(--minio-hover) !important; }

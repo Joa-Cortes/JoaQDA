@@ -1,0 +1,15 @@
+# Blueprint de Render: crea el servicio web con disco persistente.
+# El disco exige un plan de pago (starter). Sin disco, los datos se pierden en cada reinicio.
+services:
+  - type: web
+    name: joaqda
+    runtime: docker
+    plan: starter
+    healthCheckPath: /
+    disk:
+      name: joaqda-data
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: JOAQDA_ADMIN_PASSWORD
+        sync: false   # Render te la pide al crear el servicio

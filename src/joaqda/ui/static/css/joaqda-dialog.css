@@ -1,0 +1,81 @@
+/* Diálogos estándar de JoaQDA: una sola forma para todos los menús de botones. */
+.jq-dialog .modal-content{border:1px solid var(--line,rgba(0,0,0,.12));border-radius:var(--radius);box-shadow:0 18px 48px rgba(20,24,30,.22);overflow:hidden}
+.jq-dialog .modal-header{padding:.9rem 1.15rem .7rem;border-bottom:0;align-items:center}
+.jq-dialog .modal-title{font-size:1.08rem;font-weight:650;display:flex;align-items:center;gap:.55rem}
+.jq-dialog .modal-title .jq-dlg-ico{width:1.9rem;height:1.9rem;border-radius:var(--radius);display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--verdigris,#097689) 14%,transparent);color:var(--verdigris,#097689);font-size:.95rem}
+.jq-dialog .modal-body{padding:.2rem 1.15rem 1rem}
+.jq-dialog .modal-footer{border-top:0;padding:.6rem 1.15rem 1rem;gap:.5rem;justify-content:flex-end}
+.jq-dialog .modal-footer .btn{border-radius:var(--radius);min-width:5.2rem;padding:.42rem 1rem;font-weight:550}
+.jq-dialog .form-control{border-radius:var(--radius)}
+.jq-dialog .form-group{margin-bottom:.85rem}
+.jq-dialog .form-group>label{font-size:.82rem;font-weight:600;margin-bottom:.25rem}
+.jq-dialog .jq-lead{margin:0 0 .9rem;color:var(--muted,#667);font-size:.92rem;line-height:1.4}
+.jq-dialog .jq-drop{border:1.5px dashed var(--line,#bbb);border-radius:var(--radius);padding:1.1rem;text-align:center;color:var(--muted,#667);cursor:pointer}
+.jq-dialog .jq-drop:hover,.jq-dialog .jq-drop.is-over{border-color:var(--verdigris,#097689);background:color-mix(in srgb,var(--verdigris,#097689) 8%,transparent)}
+.jq-dialog .jq-points{list-style:none;margin:0 0 .6rem;padding:0}
+.jq-dialog .jq-points li{display:flex;gap:.55rem;align-items:flex-start;padding:.25rem 0;font-size:.92rem}
+.jq-dialog .jq-points li>i{width:1.2rem;margin-top:.2rem;color:var(--verdigris,#097689);text-align:center}
+.jq-dialog .jq-note{font-size:.82rem;color:var(--muted,#667);background:color-mix(in srgb,currentColor 6%,transparent);border-radius:var(--radius);padding:.5rem .7rem}
+
+/* Nuevo código */
+.jq-nc-colors{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.jq-nc-swatches{display:flex;gap:.4rem;flex-wrap:wrap}
+.jq-nc-sw,.jq-nc-picker{width:1.7rem;height:1.7rem;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.jq-nc-sw.is-on,.jq-nc-picker.is-on{outline:2px solid var(--ink,#222);outline-offset:2px}
+.jq-nc-picker{flex:0 0 1.7rem;min-width:1.7rem;min-height:1.7rem;box-sizing:border-box;background:none;-webkit-appearance:none;appearance:none;overflow:hidden}
+.jq-nc-picker::-webkit-color-swatch-wrapper{padding:0}.jq-nc-picker::-webkit-color-swatch{border:0;border-radius:50%}
+.jq-nc-check{display:flex;align-items:center;gap:.55rem;font-size:.9rem;margin:.15rem 0;cursor:pointer}
+.jq-nc-check.is-disabled{opacity:.45;cursor:default}
+.jq-nc-memo-btn{background:none;border:0;padding:.35rem 0;margin-top:.5rem;font-weight:600;font-size:.9rem;color:inherit;cursor:pointer}
+.jq-nc-memo-btn i{width:1rem;font-size:.75rem}
+.jq-nc-memo{margin-top:.3rem}.jq-nc-memo[hidden]{display:none}
+.jq-dialog .jq-drop.has-file{border-style:solid;border-color:var(--verdigris,#097689);color:inherit;font-weight:600}
+.jq-dialog .jq-drop .jq-drop-name{display:block;margin-top:.3rem}
+.jq-dialog .form-control-file{width:100%;padding:.55rem;border:1.5px dashed var(--line,#bbb);border-radius:var(--radius)}
+.jq-dialog .modal-body>p.text-muted:first-child{margin:0 0 .9rem;font-size:.92rem}
+.jq-dialog .modal-body ul:not(.jq-points){padding-left:1.2rem}
+.jq-dialog .modal-lg .table{font-size:.88rem}
+.jq-dialog .modal-body>.jq-lead:first-child{margin-top:.7rem}
+
+/* Botones: esquinas algo más cuadradas (6 px) que el resto de recuadros (--radius 10 px).
+   Punto medio entre el redondeado suave y el cuadrado tipo Microsoft. Se cambia solo aquí. */
+:root { --r-btn: 6px; }
+.btn, .btn-sm, .btn-lg,
+.modal-content .modal-footer .btn, .jq-win-foot .btn,
+.jq-tool, .jq-ribbon .jq-tool, .jq-mini, .jq-tb, .jq-vb,
+.jq-dock-btn, .jq-scroll-btn, .jh-rail-btn, .jh-menu-btn { border-radius: var(--r-btn); }
+.jq-tool.is-pressed, .jq-ribbon .jq-tool.is-pressed { border-radius: var(--r-btn) var(--r-btn) 0 0; }
+
+/* Panel izquierdo: tres paneles con un divisor delgado entre cada par (antes: hueco + divisor + hueco) */
+.jq-side { gap: 0; }
+.jq-split-h { height: .4rem; }
+.jq-split.jq-hidden + .jq-dock, .jq-split[hidden] + .jq-dock { margin-top: .4rem; }
+
+/* Casilla de activar (datos y códigos): siempre visible y en la misma columna, con marca clara */
+.jq-side input.jq-act {
+  -webkit-appearance: none; appearance: none; flex: 0 0 1.05rem; width: 1.05rem; height: 1.05rem;
+  margin: 0 .35rem 0 0 !important; padding: 0; position: relative; cursor: pointer;
+  border: 1.5px solid var(--stone); border-radius: 3px; /* radius-ok */ background: var(--paper);
+  opacity: 1 !important; transition: background .12s, border-color .12s;
+}
+.jq-side input.jq-act:hover { border-color: var(--verdigris); }
+.jq-side input.jq-act:checked { background: var(--verdigris); border-color: var(--verdigris); }
+.jq-side input.jq-act:checked::after {
+  content: ""; position: absolute; left: 31%; top: 9%; width: 28%; height: 56%;
+  border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.jq-side input.jq-act:focus-visible { outline: 2px solid var(--verdigris); outline-offset: 2px; }
+
+/* Resaltadores de la barra de codificación: el símbolo y una barra gruesa llevan el color del resaltador */
+.jq-tb.jq-pen { position: relative; color: var(--pen) !important; }
+.jq-tb.jq-pen > i.fas.fa-highlighter { --ic: var(--pen) !important; color: var(--pen) !important; filter: drop-shadow(0 0 .6px rgba(0,0,0,.6)); }
+.jq-tb.jq-pen::after { content: ""; position: absolute; left: .35rem; right: .35rem; bottom: .2rem; height: 4px; border-radius: 2px; background: var(--pen); box-shadow: 0 0 0 .5px rgba(0,0,0,.45); }
+.jq-tb.jq-pen:hover, .jq-tb.jq-pen:focus-visible { background: color-mix(in srgb, var(--pen) 16%, transparent); border-color: var(--pen); }
+
+/* Zoom en documentos con páginas (escaneos/PDF con OCR): la hoja entera crece o se encoge con el zoom,
+   porque aquí el texto va pegado a la imagen de la página y cambiar solo la letra no se vería. */
+.jq-reader-scroll .jq-sheet-row:has(#document-contents.has-pages) { justify-content: safe center; }
+.jq-reader-scroll .jq-sheet-row > .document-view:has(#document-contents.has-pages) {
+  flex: 0 0 calc(46rem * var(--doc-font-scale, 1)); max-width: none; width: calc(46rem * var(--doc-font-scale, 1));
+}
+.jq-reader-scroll .document-view:has(#document-contents.has-pages) { max-width: none; }

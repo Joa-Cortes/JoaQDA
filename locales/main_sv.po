@@ -1,0 +1,1098 @@
+msgid ""
+msgstr ""
+"Project-Id-Version:  JoaQDA\n"
+"Report-Msgid-Bugs-To: hi@taguette.org\n"
+"POT-Creation-Date: 2025-10-17 12:53-0400\n"
+"PO-Revision-Date: 2019-05-08 16:49+0000\n"
+"Last-Translator: \n"
+"Language: sv_SE\n"
+"Language-Team: Swedish (Sweden) "
+"(https://app.transifex.com/remram44/teams/98824/sv_SE/)\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Port number on which to listen"
+msgstr "Portnummer att lyssna på"
+
+msgid "Address to bind on"
+msgstr "Adress att binda på"
+
+msgid "Open web browser to the application"
+msgstr "Öppna webbläsaren till applikationen"
+
+msgid "Don't open the web browser"
+msgstr "Öppna inte webbläsaren"
+
+#, python-format
+msgid ""
+"Database location or connection string, for example 'project.db' or "
+"'postgresql://me:pw@localhost/mydb' (default: %(default)r)"
+msgstr ""
+"Plats för databas eller anslutningssträng, exempel 'project.db' eller "
+"'postgresql://me:pw@localhost/mydb' (default: %(default)r)"
+
+msgid "Set the file creation mask (umask) on systems that support it."
+msgstr "Ställ in filskapande mask (umask) på system som stöder det."
+
+msgid "Don't change umask on startup"
+msgstr "Ändra inte umask vid start"
+
+msgid "additional commands"
+msgstr "ytterligare kommandon"
+
+msgid "Manually trigger a database migration"
+msgstr "Utlös en databasmigrering manuellt"
+
+msgid "Print the default server configuration"
+msgstr "Skriv ut standardkonfigurationen för server"
+
+msgid "Output to this file rather than stdout"
+msgstr "Utdata till den här filen istället för stdout"
+
+msgid "Run in server mode, suitable for a multi-user deployment"
+msgstr "Kör i serverläge, lämpligt för en distribution med flera användare"
+
+msgid ""
+"Configuration file for the server. The default configuration can be "
+"generated using the `default-config` command"
+msgstr ""
+"Konfigurationsfil för servern. Standardkonfigurationen kan genereras med "
+"kommandot `default-config`"
+
+#, python-format
+msgid "Invalid umask: %(arg)s"
+msgstr "Ogiltig umask: %(arg)s"
+
+#, python-format
+msgid "Missing required configuration variable %(var)s"
+msgstr "Nödvändig konfigurationsvariabel saknas %(var)s"
+
+msgid "Invalid BASE_PATH"
+msgstr "Ogiltig BASE_PATH"
+
+msgid "Invalid DOMAIN"
+msgstr ""
+
+#, python-format
+msgid ""
+"\n"
+"    JoaQDA %(version)s is now running. You can connect to it using this "
+"link:\n"
+"\n"
+"    %(url)s\n"
+msgstr ""
+"\n"
+"    JoaQDA %(version)s är nu igång. Du kan ansluta via denna länk:\n"
+"\n"
+"    %(url)s\n"
+
+msgid "Description is too long"
+msgstr "Beskrivningen är för lång"
+
+msgid "Project name cannot be empty"
+msgstr "Projektnamnet får inte vara tomt"
+
+msgid "Project name is too long"
+msgstr "Projektnamnet är för långt"
+
+msgid "User login cannot be empty"
+msgstr "Användarinloggning kan inte vara tom"
+
+msgid "User login is too long"
+msgstr "Användarinloggningen är för lång"
+
+msgid "User login is not lowercase"
+msgstr ""
+
+msgid "User login contains forbidden characters"
+msgstr "Användarinloggning innehåller förbjudna tecken"
+
+msgid "Email cannot be empty"
+msgstr "E-post får inte vara tom"
+
+msgid "Invalid email address"
+msgstr "Ogiltig e-postadress"
+
+msgid "Email address is too long"
+msgstr "E-postadressen är för lång"
+
+msgid "Please use a longer password"
+msgstr "Använd ett längre lösenord"
+
+msgid "Please use a shorter password"
+msgstr "Använd ett kortare lösenord"
+
+msgid "Document name cannot be empty"
+msgstr "Dokumentets namn får inte vara tomt"
+
+msgid "Document name is too long"
+msgstr "Dokumentnamnet är för långt"
+
+msgid "Tag path cannot be empty"
+msgstr "Taggsökvägen får inte vara tom"
+
+msgid "Tag path is too long"
+msgstr "Taggsökvägen är för lång"
+
+msgid "File name is too long"
+msgstr ""
+
+msgid "Invalid file name"
+msgstr ""
+
+msgid "Invalid file: CSV expected"
+msgstr "Ogiltig fil: CSV förväntad"
+
+msgid "Not sure which column to use for tag name"
+msgstr "Osäker på vilken kolumn som ska användas för taggnamn"
+
+msgid "No 'tag', 'name', or 'path' column"
+msgstr "Ingen kolumn för \"tagg\", \"namn\" eller \"sökväg\"."
+
+msgid "Not enough columns"
+msgstr "Inte tillräckligt med kolumner"
+
+msgid "Empty tag name"
+msgstr "Tomt taggnamn"
+
+msgid "Invalid CSV file"
+msgstr "Ogiltig CSV-fil"
+
+msgid ""
+"\n"
+"    The database schema used by JoaQDA has changed! We will try to\n"
+"    update your workspace automatically.\n"
+msgstr ""
+"\n"
+"Databasschemat som används av JoaQDA har ändrats! Vi ska försöka\n"
+"uppdatera din arbetsyta automatiskt.\n"
+
+#, python-format
+msgid ""
+"\n"
+"    A backup copy of your database file has been created. If the update\n"
+"    goes horribly wrong, make sure to keep that file, and let us know:\n"
+"    %(backup)s\n"
+msgstr ""
+"\n"
+"   En säkerhetskopia av din databasfil har skapats. Om uppdateringen\n"
+"   går fruktansvärt fel, se till att behålla den filen och låt oss veta:\n"
+"   %(backup)s\n"
+
+#, python-format
+msgid ""
+"\n"
+"    The database schema used by JoaQDA has changed! Because you are not "
+"using\n"
+"    SQLite, we will not attempt a migration automatically; back up your "
+"data and\n"
+"    use `taguette --database=%(url)s migrate` if you want to proceed."
+msgstr ""
+"\n"
+"Databasschemat som används av JoaQDA har ändrats! Eftersom du inte "
+"använder SQLite, kommer vi           inte att försöka migrera "
+"automatiskt; säkerhetskopiera dina data och använd `taguette "
+"--database=%(url)s migrate` om du vill fortsätta."
+
+msgid "Not logged in"
+msgstr "Ej inloggad"
+
+msgid "Unauthorized"
+msgstr "Obehörig"
+
+msgid "No such tag"
+msgstr "Ingen sådan tagg"
+
+msgid "Empty highlight"
+msgstr ""
+
+msgid "No such highlight"
+msgstr "Ingen sådan markering"
+
+msgid "There must be one admin"
+msgstr "Det måste finnas en administratör"
+
+msgid ""
+"This database is an unknown version. It might have been written by a more"
+" recent version of JoaQDA, please check for updates"
+msgstr ""
+"Denna databas är en okänd version. Det kan ha skrivits av en nyare "
+"version av JoaQDA, se efter uppdateringar"
+
+msgid "This database could not be updated to the current version"
+msgstr "Denna databas kunde inte uppdateras till den aktuella versionen"
+
+msgid "This is not a JoaQDA project file"
+msgstr "Detta är inte en projektfil av JoaQDA"
+
+msgctxt "page title"
+msgid "Error 404"
+msgstr "Error 404"
+
+msgid "This page does not exist."
+msgstr "Den här sidan finns inte."
+
+msgid "Invalid login or password"
+msgstr "Ogiltigt användarnamn eller lösenord"
+
+msgid "Passwords do not match"
+msgstr "Lösenorden matchar inte"
+
+msgid "User name is taken"
+msgstr "Upptaget användarnamn"
+
+msgid "Email address is already used"
+msgstr "E-postadressen används redan"
+
+msgid "Terms of Service must be accepted"
+msgstr "Användarvillkoren måste accepteras"
+
+msgid "This email address is not associated with any user"
+msgstr "Denna e-postadress är inte kopplad till någon användare"
+
+msgid "Password reset for JoaQDA"
+msgstr "Lösenordsåterställning för JoaQDA"
+
+msgid "Invalid token"
+msgstr "Ogiltig token"
+
+msgid "No user associated with that token"
+msgstr "Token ej kopplad till en användare"
+
+msgid "Password has already been changed"
+msgstr "Lösenordet har redan ändrats"
+
+msgid "interesting"
+msgstr "Intressant"
+
+msgid "Further review required"
+msgstr "Ytterligare granskning krävs"
+
+msgid "You don't have permission to delete this project"
+msgstr "Du har inte behörighet att ta bort det här projektet"
+
+msgid "You don't have permission to import a codebook"
+msgstr "Du har inte behörighet att importera en kodbok"
+
+#, python-format
+msgid "Row %d: %s"
+msgstr "Rad %d: %s"
+
+msgid "Error importing tags, concurrent changes caused a conflict"
+msgstr "Fel vid import av taggar, samtidiga ändringar orsakade en konflikt"
+
+msgid "No file provided"
+msgstr "Ingen fil försedd"
+
+msgid ""
+" | Please report issues via <a "
+"href=\"https://gitlab.com/remram44/taguette\">GitLab</a> or <a "
+"href=\"mailto:hi@taguette.org\">hi@taguette.org</a>!"
+msgstr ""
+" | Vänligen rapportera problem via <a "
+"href=\"https://gitlab.com/remram44/taguette\">GitLab</a> eller<a "
+"href=\"mailto:hi@taguette.org\">hi@taguette.org</a>!"
+
+#, python-format
+msgctxt "page title"
+msgid "Error %d"
+msgstr "Error %d"
+
+msgctxt "page title"
+msgid "New project"
+msgstr "Nytt projekt"
+
+msgctxt "title"
+msgid "New project"
+msgstr "Nytt projekt"
+
+msgctxt "form label for new project name"
+msgid "Name"
+msgstr "Namn"
+
+msgctxt "form label for new project description"
+msgid "Description"
+msgstr "Beskrivning"
+
+msgctxt "form submit button"
+msgid "Create"
+msgstr "Skapa"
+
+msgctxt "page title"
+msgid "Terms of Service"
+msgstr "Användarvillkor"
+
+msgctxt "page title"
+msgid "Import codebook"
+msgstr "Importera kodbok"
+
+msgctxt "title"
+msgid "Import a codebook"
+msgstr "Importera en kodbok"
+
+msgid ""
+"Use this form to import an existing codebook into your project. Existing "
+"tags will not be deleted, new tags will be added alongside them."
+msgstr ""
+"Använd det här formuläret för att importera en befintlig kodbok till ditt"
+" projekt. Befintliga taggar kommer inte att raderas, nya taggar läggs "
+"till bredvid dem."
+
+msgid ""
+"The file should have a column for the tag names, called 'name' or 'tag' "
+"or 'path'. It can also optionally have a column called 'description'. "
+"Other columns are ignored."
+msgstr ""
+
+msgctxt "form label for project name (readonly)"
+msgid "Project:"
+msgstr "Projekt:"
+
+msgctxt "form label for codebook file"
+msgid "File:"
+msgstr "Fil:"
+
+msgid "Accepted format: CSV"
+msgstr "Accepterat format: CSV"
+
+msgctxt "form submit button"
+msgid "Review"
+msgstr "Granska"
+
+msgctxt "cancel button"
+msgid "Go back"
+msgstr "Gå tillbaka"
+
+#, python-format
+msgid "Welcome %(user_login)s"
+msgstr "Välkommen %(user_login)s"
+
+msgid "Welcome!"
+msgstr "Välkommen!"
+
+msgid "Here are your projects:"
+msgstr "Dina projekt:"
+
+msgid "You have no projects yet."
+msgstr "Du har inga projekt ännu."
+
+msgctxt "button in project list"
+msgid "Create a new project"
+msgstr "Skapa ett nytt projekt"
+
+msgctxt "button in project list"
+msgid "Import a project file"
+msgstr "Importera en projektfil"
+
+msgctxt "page title"
+msgid "Error"
+msgstr "Fel"
+
+msgid ""
+"Your browser did not supply a secret token to authenticate with the "
+"application. Please check the console for the correct URL to log in, or "
+"simply restart JoaQDA."
+msgstr ""
+"Din webbläsare tillhandahöll inte en hemlig token för att autentisera med"
+" programmet. Kontrollera konsolen efter rätt URL för att logga in, eller "
+"starta om JoaQDA."
+
+msgctxt "page title"
+msgid "Welcome"
+msgstr "Välkommen"
+
+msgctxt "title"
+msgid "Welcome"
+msgstr "Välkommen"
+
+msgid ""
+"Using this tool, you can upload a collection of documents, create a "
+"hierarchy of tags, and annotate portions of documents with tags and notes"
+" that you can recall and organize later."
+msgstr ""
+"Med det här verktyget kan du ladda upp en samling dokument, skapa en "
+"hierarki av taggar och kommentera delar av dokument med taggar och "
+"anteckningar som du kan återvända till och organisera senare."
+
+#, python-format
+msgid "<a href=\"%(url)s\">Register now</a> for free and get started!"
+msgstr "<a href=\"%(url)s\">Registrera dig nu</a> och kom igång!"
+
+#, python-format
+msgid ""
+"Someone has requested to reset the password on the JoaQDA account "
+"associated with this email. If this was you, please follow this link: <a "
+"href=\"%(link)s\">%(link)s</a>"
+msgstr ""
+"Någon har begärt att få återställa lösenordet på JoaQDA-kontot som är "
+"kopplat till denna mail. Om det här var du, följ länken: <a "
+"href=\"%(link)s\">%(link)s</a>"
+
+#, python-format
+msgid "Your user name is: <strong>%(login)s</strong>"
+msgstr "Ditt användarnamn: <strong>%(login)s</strong>"
+
+msgid "This link will expire in 1 day."
+msgstr "Den här länken upphör att gälla om 1 dag."
+
+msgctxt "page title"
+msgid "Reset password"
+msgstr "Återställ lösenord"
+
+msgid ""
+"If you had set an email address in your profile, you can enter it below "
+"and a link to reset your password will be sent to you."
+msgstr ""
+"Om du hade angett en e-postadress i din profil kan du ange den nedan och "
+"en länk för att återställa ditt lösenord kommer att skickas till dig."
+
+msgctxt "form label for email address"
+msgid "Email"
+msgstr "Email"
+
+msgctxt "password reset form submit button"
+msgid "Send"
+msgstr "Skicka"
+
+msgid ""
+"If you didn't set an email address, you can try contacting your server "
+"administrator."
+msgstr ""
+"Om du inte har angett en e-postadress kan du försöka kontakta din "
+"serveradministratör."
+
+msgctxt "tab"
+msgid "Project info"
+msgstr "Projektinfo"
+
+msgctxt "tab"
+msgid "Documents"
+msgstr "Dokument"
+
+msgctxt "tab"
+msgid "Highlights"
+msgstr "Markeringar"
+
+msgctxt "project metadata form label"
+msgid "Name"
+msgstr "Namn"
+
+msgctxt "project metadata form label"
+msgid "Description"
+msgstr "Beskrivning"
+
+msgid "Manage collaborators"
+msgstr "Hantera medarbetare"
+
+msgid "Export project"
+msgstr "Exportera projekt"
+
+msgid "Export codebook"
+msgstr "Exportera kodbok"
+
+msgid "QDC (XML)"
+msgstr "QDC (XML)"
+
+msgid "Excel"
+msgstr "Excel"
+
+msgid "CSV"
+msgstr "CSV"
+
+msgid "HTML"
+msgstr "HTML"
+
+msgid "DOCX"
+msgstr "DOCX"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Import codebook"
+msgstr "Importera kodbok"
+
+msgid "Delete project"
+msgstr "Ta bort projekt"
+
+msgid "Add a document"
+msgstr "Lägg till dokument"
+
+msgid "Loading..."
+msgstr "Laddar..."
+
+msgid "Backlight"
+msgstr "Bakljus"
+
+msgid "Text [a&rarr;z]"
+msgstr ""
+
+msgid "Text [z&rarr;a]"
+msgstr ""
+
+msgid "Count [0&rarr;9]"
+msgstr ""
+
+msgid "Count [9&rarr;0]"
+msgstr ""
+
+msgid "See all highlights"
+msgstr "Se alla markeringar"
+
+msgid "Create a tag"
+msgstr "Skapa tagg"
+
+msgid "Export this view"
+msgstr "Exportera vy"
+
+msgid "Load a document on the left"
+msgstr "Ladda ett dokument till vänster"
+
+msgid "Manage Collaborators"
+msgstr "Hantera Medarbetare"
+
+msgctxt "modal window title"
+msgid "Add Collaborators"
+msgstr "Lägg Till Medarbetare"
+
+msgctxt "project members form placeholder"
+msgid "Username"
+msgstr "Användarnamn"
+
+msgctxt "permission level"
+msgid "Full permissions"
+msgstr "Fullständiga behörigheter"
+
+msgctxt "permission level"
+msgid "Can't change collaborators / delete project"
+msgstr "Det går inte att ändra medarbetare / ta bort projekt"
+
+msgctxt "permission level"
+msgid "View & make changes"
+msgstr "Visa & gör ändringar"
+
+msgctxt "permission level"
+msgid "View only"
+msgstr "Visa bara"
+
+msgctxt "form submit button"
+msgid "Add to project"
+msgstr "Lägg till i projekt"
+
+msgid "Current Collaborators"
+msgstr "Aktuella medarbetare"
+
+msgid "Save & Close"
+msgstr "Spara & Stäng"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgctxt "modal window title"
+msgid "Add a document"
+msgstr "Lägg till dokument"
+
+msgctxt "form placeholder"
+msgid "Enter a document name"
+msgstr "Ange ett dokumentnamn"
+
+msgid "Left to right"
+msgstr "Vänster till höger"
+
+msgid "Right to left"
+msgstr "Höger till vänster"
+
+msgctxt "document add form placeholder"
+msgid "Description"
+msgstr "Beskrivning"
+
+msgctxt "submit button"
+msgid "Import"
+msgstr "Importera"
+
+msgctxt "modal window title"
+msgid "Edit document"
+msgstr "Ändra dokument"
+
+msgctxt "document change form placeholder"
+msgid "Name"
+msgstr "Namn"
+
+msgctxt "document change form placeholder"
+msgid "Description"
+msgstr "Beskrivning"
+
+msgid "Delete document"
+msgstr "Ta bort dokument"
+
+msgctxt "modal window title"
+msgid "Highlight"
+msgstr "Markering"
+
+msgid "Delete highlight"
+msgstr "Ta bort markering"
+
+msgctxt "modal window title"
+msgid "New tag"
+msgstr "Ny tagg"
+
+msgctxt "modal window title"
+msgid "Change tag"
+msgstr "Ändra tagg"
+
+msgctxt "tag change form placeholder"
+msgid "Name"
+msgstr "Namn"
+
+msgctxt "tag change form placeholder"
+msgid "Description"
+msgstr "Beskrivning"
+
+msgctxt "button in tag change modal window"
+msgid "Merge..."
+msgstr "Sammanfoga..."
+
+msgid "Delete tag"
+msgstr "Ta bort tagg"
+
+msgid "<em>n</em>ew highlight <span class=\"sr-only\">(shortcut: n)</span>"
+msgstr "<em>n</em>y markering <span class=\"sr-only\">(genväg: n)</span>"
+
+msgctxt "exported codebook document title"
+msgid "JoaQDA Codebook"
+msgstr "JoaQDA Kodbok"
+
+#, python-format
+msgid "%(number)d highlight"
+msgid_plural "%(number)d highlights"
+msgstr[0] "%(number)d markering"
+msgstr[1] "%(number)d markeringar"
+
+msgctxt "page title"
+msgid "Log in"
+msgstr "Logga in"
+
+msgctxt "tab"
+msgid "Log in"
+msgstr "Logga in"
+
+msgctxt "tab"
+msgid "Register"
+msgstr "Registrera"
+
+msgctxt "form label for user name"
+msgid "Login"
+msgstr "Inlogg"
+
+msgctxt "form label"
+msgid "Password"
+msgstr "Lösenord"
+
+msgctxt "form submit button"
+msgid "Log in"
+msgstr "Logga in"
+
+msgctxt "form link"
+msgid "Forgot password"
+msgstr "Glömt lösenord"
+
+msgid "Please use only letters, numbers, dot, underscore, and dashes (._-)"
+msgstr ""
+
+msgctxt "form label"
+msgid "Confirm password"
+msgstr "Bekräfta lösenord"
+
+msgid ""
+"Optional. <em>We will not share your email with anyone. This is only used"
+" in case you forget your password.</em>"
+msgstr ""
+"Frivilligt. <em>Vi kommer inte att dela din e-post med någon. Detta "
+"används endast om du skulle glömma ditt lösenord.</em>"
+
+msgctxt "link from registration form"
+msgid "Terms of service"
+msgstr "Användarvillkor"
+
+#, python-format
+msgid "I accept the <a href=\"%(url)s\">terms of service</a>"
+msgstr "Jag accepterar <a href=\"%(url)s\">användarvillkoren</a>"
+
+msgctxt "form submit button"
+msgid "Register"
+msgstr "Registrera"
+
+msgctxt "page title"
+msgid "Cookie warning"
+msgstr "Cookie-varning"
+
+msgctxt "title"
+msgid "Cookie warning"
+msgstr "Cookie-varning"
+
+msgid ""
+"This website uses cookies to store your identity (if you choose to log "
+"in) and as a protection against <a href=\"https://en.wikipedia.org/wiki"
+"/Cross-site_request_forgery\">cross-site request forgery (CSRF)</a>. "
+"Before continuing, you must accept their use by clicking the button "
+"below. Those <strong>are not</strong> \"third-party\" or \"tracking\" "
+"cookies."
+msgstr ""
+"Denna webbplats använder cookies för att lagra din identitet (om du "
+"väljer att logga in) och som ett skydd mot <a "
+"href=\"https://en.wikipedia.org/wiki/Cross-site_request_forgery\">cross-"
+"site request forgery (CSRF)</a>. Innan du fortsätter måste du acceptera "
+"deras användning genom att klicka på knappen nedan. Dessa <strong>är "
+"inte</strong> \"tredjeparts\" eller \"spårnings\" cookies."
+
+msgctxt "button on cookie warning page"
+msgid "Accept cookies"
+msgstr "Acceptera cookies"
+
+msgctxt "page title"
+msgid "Import project"
+msgstr "Importera projekt"
+
+msgctxt "title"
+msgid "Import a project"
+msgstr "Importera ett projekt"
+
+msgctxt "form label for project file"
+msgid "File:"
+msgstr "Fil:"
+
+msgctxt "form label for project dropdown"
+msgid "Project:"
+msgstr "Projekt:"
+
+msgid "No file selected..."
+msgstr "Ingen fil vald..."
+
+msgctxt "form submit button"
+msgid "Import project"
+msgstr "Importera projekt"
+
+msgid "You are about to create the following tags:"
+msgstr "Du håller på att skapa följande taggar:"
+
+msgctxt "codebook import tag option"
+msgid "Replace"
+msgstr "Ersätt"
+
+msgctxt "codebook import tag option"
+msgid "Import"
+msgstr "Importera"
+
+msgctxt "form submit button"
+msgid "Create tags"
+msgstr "Skapa taggar"
+
+msgctxt "page title"
+msgid "Account settings"
+msgstr "Kontoinställningar"
+
+msgctxt "title"
+msgid "Account settings"
+msgstr "Kontoinställningar"
+
+msgctxt "form label for language selection"
+msgid "Language"
+msgstr "Språk"
+
+msgctxt "language selection option"
+msgid "Auto-detect"
+msgstr "Autoupptäck"
+
+msgid "New password"
+msgstr "Nytt lösenord"
+
+msgid "Repeat new password"
+msgstr "Upprepa lösenord"
+
+msgctxt "form submit button"
+msgid "Update"
+msgstr "Uppdatera"
+
+#, python-format
+msgctxt "exported highlights document title"
+msgid "JoaQDA highlights: %(path)s"
+msgstr "JoaQDA markeringar: %(path)s"
+
+msgctxt "exported highlights document title"
+msgid "JoaQDA highlights"
+msgstr "JoaQDA markeringar"
+
+#, python-format
+msgctxt "exported highlight details"
+msgid "<strong>Document:</strong> %(doc)s"
+msgstr "<strong>Dokument:</strong> %(doc)s"
+
+msgctxt "exported highlight details"
+msgid "Tags:"
+msgstr "Taggar:"
+
+msgctxt "navigation item"
+msgid "Home"
+msgstr "Hem"
+
+msgid "Single-user mode"
+msgstr "Singelanvändarläge"
+
+msgctxt "navigation dropdown menu"
+msgid "Account"
+msgstr "Konto"
+
+msgctxt "navigation item"
+msgid "Settings"
+msgstr "Inställningar"
+
+msgctxt "navigation item"
+msgid "Terms of Service"
+msgstr "Användarvillkor"
+
+msgctxt "navigation item"
+msgid "Log out"
+msgstr "Logga ut"
+
+msgctxt "navigation item"
+msgid "Log in"
+msgstr "Logga in"
+
+msgctxt "page title"
+msgid "Delete project"
+msgstr "Ta bort projekt"
+
+msgctxt "title"
+msgid "Delete project: confirm?"
+msgstr "Ta bort projekt: Bekräfta?"
+
+#, python-format
+msgctxt "project delete page"
+msgid "Name: %(project_name)s"
+msgstr "Namn: %(project_name)s"
+
+#, python-format
+msgid ""
+"Are you sure you want to delete this project? It currently has "
+"<strong>%(documents)s documents and %(highlights)s highlights in %(tags)s"
+" tags</strong>. There is no way to undo."
+msgstr ""
+"Är du säker på att du vill ta bort projektet? Det har för närvarande "
+"<strong>%(documents)s dokument och %(highlights)s markeringar i %(tags)s "
+"taggar</strong>. Det går inte att ångra."
+
+msgctxt "submit button"
+msgid "Delete forever"
+msgstr "Ta bort för alltid"
+
+msgid "Please enter a new password below:"
+msgstr "Vänligen ange ett nytt lösenord nedan:"
+
+msgctxt "form submit button"
+msgid "Set new password"
+msgstr "Ange nytt lösenord"
+
+#, python-format
+msgctxt "navigation item"
+msgid "Taguette Guide %(external_icon)s"
+msgstr "Taguette Guide %(external_icon)s"
+
+#, python-format
+msgid ""
+"JoaQDA %(version)s, based on <a "
+"href=\"https://gitlab.com/remram44/taguette\">Taguette</a> (BSD-3-Clause "
+"license), &#169; Rémi Rampin and Taguette contributors"
+msgstr ""
+
+msgid ""
+"<span class=\"jq-word\">JoaQDA</span> is an open-source web-based "
+"document tagging tool for qualitative data analysis."
+msgstr ""
+"<span class=\"jq-word\">JoaQDA</span> är ett webbaserat "
+"dokumenttaggningsverktyg med öppen källkod för kvalitativ dataanalys."
+
+msgid "This file is too large"
+msgstr "Filen är för stor"
+
+msgctxt "ribbon label"
+msgid "Tools"
+msgstr "Verktyg"
+
+msgctxt "ribbon tab"
+msgid "Home"
+msgstr "Hem"
+
+msgctxt "ribbon tab"
+msgid "Codes"
+msgstr "Koder"
+
+msgctxt "ribbon tab"
+msgid "Memos"
+msgstr "Memon"
+
+msgctxt "ribbon tab"
+msgid "Project"
+msgstr "Projekt"
+
+msgctxt "theme button"
+msgid "Light / dark"
+msgstr "Ljust / mörkt"
+
+msgctxt "theme button label"
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Statistics"
+msgstr "Statistik"
+
+msgctxt "panel group label"
+msgid "Documents, codes and memos"
+msgstr "Dokument, koder och memon"
+
+msgctxt "panel title"
+msgid "Documents"
+msgstr "Dokument"
+
+msgctxt "search placeholder"
+msgid "Search in all documents"
+msgstr "Sök i alla dokument"
+
+msgctxt "search button"
+msgid "Search"
+msgstr "Sök"
+
+msgctxt "splitter label"
+msgid "Resize panels"
+msgstr "Ändra panelernas storlek"
+
+msgctxt "panel title"
+msgid "Codes"
+msgstr "Koder"
+
+msgctxt "sort button"
+msgid "Sort"
+msgstr "Sortera"
+
+msgctxt "ribbon button"
+msgid "New code"
+msgstr "Ny kod"
+
+msgctxt "panel title"
+msgid "Memos"
+msgstr "Memon"
+
+msgid "New memo"
+msgstr "Nytt memo"
+
+msgctxt "breadcrumb label"
+msgid "Where you are"
+msgstr "Var du är"
+
+msgctxt "reading controls label"
+msgid "Reading"
+msgstr "Läsning"
+
+msgctxt "font size button"
+msgid "Smaller text"
+msgstr "Mindre text"
+
+msgctxt "font size button"
+msgid "Default text size"
+msgstr "Standardtextstorlek"
+
+msgctxt "font size button"
+msgid "Larger text"
+msgstr "Större text"
+
+msgctxt "modal close button"
+msgid "Close"
+msgstr "Stäng"
+
+msgctxt "highlight modal label"
+msgid "Find codes:"
+msgstr "Hitta koder:"
+
+msgctxt "modal window title"
+msgid "Merge codes"
+msgstr "Slå ihop koder"
+
+msgctxt "merge modal label"
+msgid "into"
+msgstr "till"
+
+msgctxt "submit button"
+msgid "Merge codes"
+msgstr "Slå ihop koder"
+
+msgctxt "start window"
+msgid "Recent projects"
+msgstr "Senaste projekt"
+
+msgctxt "start window"
+msgid "No matching projects"
+msgstr "Inga matchande projekt"
+
+msgctxt "start window"
+msgid "Start"
+msgstr "Start"
+
+msgctxt "start window"
+msgid "An empty project"
+msgstr "Ett tomt projekt"
+
+msgctxt "start window"
+msgid "From a .sqlite3 file"
+msgstr "Från en .sqlite3-fil"
+
+msgctxt "start window"
+msgid "User guide"
+msgstr "Användarguide"
+
+msgctxt "start window"
+msgid "Opens in your browser"
+msgstr "Öppnas i webbläsaren"
+
+msgctxt "start window"
+msgid "Project:"
+msgstr "Projekt:"
+
+msgctxt "start window"
+msgid "Open"
+msgstr "Öppna"
+
+msgctxt "separate number of highlights from number of documents"
+msgid "in"
+msgstr "i"
+
+#, python-format
+msgid "%(number)d document"
+msgid_plural "%(number)d documents"
+msgstr[0] "%(number)d dokument"
+msgstr[1] "%(number)d dokument"
+
+msgctxt "window button"
+msgid "Minimize"
+msgstr "Minimera"
+
+msgctxt "window button"
+msgid "Maximize"
+msgstr "Maximera"
+
+msgctxt "window button"
+msgid "Restore"
+msgstr "Återställ"
+
+msgctxt "tab"
+msgid "Memos"
+msgstr "Memon"
+
+msgctxt "ribbon tab"
+msgid "Documents"
+msgstr "Dokument"
+
+msgctxt "ribbon button"
+msgid "Search text"
+msgstr "Sök text"
+

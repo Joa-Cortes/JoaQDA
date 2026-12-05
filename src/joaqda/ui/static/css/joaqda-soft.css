@@ -1,0 +1,178 @@
+/* JoaQDA · acabado suave (se carga después de joaqda-taller.css)
+   1) Zoom del texto: solo la letra cambia; la hoja mantiene su ancho.
+   2) Selección de texto suave en vez del recuadro azul clásico del sistema.
+   3) Codificación: resaltado pastel en el texto y etiquetas tintadas en el margen. */
+
+/* ── 1 · Zoom del texto ───────────────────────────────────────────────────────────────────────────────────── */
+/* El ancho de la columna se fija en rem (no en em): con 38 em el ancho crecía con la letra y movía todo lo demás. */
+#document-contents, .jq-reader-scroll #document-contents {
+  font-size: calc(1.05rem * var(--doc-font-scale, 1));
+  max-width: 39.9rem;
+}
+.memo-body { font-size: calc(1.25rem * var(--doc-font-scale, 1)); }
+
+/* ── 2 · Selección suave ──────────────────────────────────────────────────────────────────────────────────── */
+:root { --sel: color-mix(in srgb, var(--verdigris) 24%, transparent); }
+:root[data-theme="dark"] { --sel: color-mix(in srgb, var(--verdigris-soft) 30%, transparent); }
+::selection { background: var(--sel); }
+::-moz-selection { background: var(--sel); }
+input::selection, textarea::selection { background: var(--sel); }
+#document-contents ::selection, #document-contents::selection { background: var(--sel); }
+/* con un rotulador activo, la selección toma el color del código */
+body.jq-pl-on #document-view ::selection { background: color-mix(in srgb, var(--pluma, var(--verdigris)) 30%, transparent); }
+
+/* ── 3 · Codificación: el texto ───────────────────────────────────────────────────────────────────────────── */
+#document-view .highlight {
+  background: color-mix(in srgb, var(--hl) 20%, var(--paper));
+  border-bottom: 0 !important; text-decoration: none !important; color: inherit !important; cursor: pointer;
+  border-radius: .28em; /* radius-ok: marca en línea, no es un recuadro */
+  padding: .06em .14em; margin: 0 -.14em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: background .12s, box-shadow .12s;
+}
+#document-view .highlight:hover { background: color-mix(in srgb, var(--hl) 34%, var(--paper)); }
+#document-view .highlight[data-multi] { border-bottom: 0 !important; background-image: linear-gradient(color-mix(in srgb, var(--hl) 12%, transparent), color-mix(in srgb, var(--hl) 12%, transparent)); }
+#document-view .highlight.jq-focus, #document-view .highlight.jq-hover {
+  background: color-mix(in srgb, var(--hl) 38%, var(--paper));
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--hl) 65%, transparent);
+}
+#document-view.jq-has-focus .highlight:not(.jq-focus) { background: color-mix(in srgb, var(--hl) 8%, transparent); box-shadow: none; }
+#document-view .highlight.jq-off { background: transparent; box-shadow: none; }
+
+/* ── 3 · Codificación: el margen (etiquetas tintadas, sin corchetes ni líneas) ────────────────────────────── */
+.jq-br, .jq-stem, .jq-rail { display: none !important; }
+.jq-margin { --gx: 12px; }
+.jq-seg { padding: 0; background: transparent !important; border-radius: 0; }
+.jq-seg + .jq-seg { margin-top: 0; }
+.jq-cc {
+  position: relative; overflow: hidden; display: flex; align-items: center; gap: var(--s1);
+  min-height: 2rem; margin: 0 0 3px; padding: .25rem .6rem .25rem 1rem;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--hl) 15%, var(--paper));
+  color: var(--ink); font: 700 var(--t-sm)/1.25 var(--f-ui);
+  transition: background .12s, box-shadow .12s;
+}
+.jq-cc::before { left: 0; top: 0; bottom: 0; width: 4px; border-radius: 0; background: var(--hl); }
+.jq-sheet-row[data-side="left"] .jq-cc { padding: .25rem 1rem .25rem .6rem; }
+.jq-sheet-row[data-side="left"] .jq-cc::before { left: auto; right: 0; }
+.jq-cc-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jq-cc-path { font-weight: 500; color: var(--ink-2); }
+.jq-cc:hover, .jq-seg:hover .jq-cc, .jq-seg.is-linked .jq-cc, .jq-cc.is-linked { background: color-mix(in srgb, var(--hl) 24%, var(--paper)); }
+.jq-cc.is-active { background: color-mix(in srgb, var(--hl) 30%, var(--paper)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--hl) 70%, transparent); }
+.jq-cc-more { right: 4px; background: color-mix(in srgb, var(--hl) 24%, var(--paper)); }
+.jq-sheet-row[data-side="left"] .jq-cc-more { left: 4px; right: auto; }
+:root[data-theme="dark"] .jq-cc { background: color-mix(in srgb, var(--hl) 26%, var(--paper)); }
+:root[data-theme="dark"] #document-view .highlight { background: color-mix(in srgb, var(--hl) 30%, var(--paper)); }
+
+/* la hoja y su margen de códigos forman un solo bloque centrado (etiquetas pegadas al texto, como en una ficha) */
+.jq-reader-scroll .jq-sheet-row { justify-content: center; }
+.jq-reader-scroll .jq-sheet-row > .document-view { margin: var(--s5) 0 0; flex: 0 1 46rem; }
+.jq-reader-scroll .jq-sheet-row.has-margin > .jq-margin { margin-top: var(--s5); }
+
+/* ── Arrastrar códigos ───────────────────────────────────────────────────────────────────────────────────── */
+/* Sin recuadros punteados: al llevar un código sobre el texto, el segmento destino solo se tiñe. */
+.jq-dragging-code .jq-reader-scroll { outline: 0 !important; }
+.jq-seg.jq-drop, #document-view .highlight.jq-drop { outline: 0 !important; }
+.jq-seg.jq-drop .jq-cc, #document-view .highlight.jq-drop { background: color-mix(in srgb, var(--hl) 40%, var(--paper)) !important; box-shadow: 0 0 0 2px color-mix(in srgb, var(--hl) 60%, transparent); }
+
+/* Indicador al arrastrar un código sobre otro: recuadro = fusionar · línea con sangría = subcódigo · línea al final = principal */
+.jq-dn { position: fixed; z-index: 2100; pointer-events: none; }
+.jq-dn[hidden] { display: none; }
+.jq-dn.is-merge { border-radius: var(--radius); background: color-mix(in srgb, var(--verdigris) 18%, transparent); box-shadow: inset 0 0 0 2px var(--verdigris); }
+.jq-dn.is-child, .jq-dn.is-root { background: var(--verdigris); border-radius: 999px; }
+.jq-dn.is-child::before, .jq-dn.is-root::before { content: ""; position: absolute; left: -3px; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 2.5px var(--verdigris); }
+.jq-dn-chip {
+  position: absolute; display: inline-flex; align-items: center; gap: .35rem; max-width: 100%;
+  padding: .12rem .55rem; border-radius: var(--radius); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: var(--verdigris-deep, var(--verdigris)); color: #fff; font: 600 .8rem/1.3 var(--f-ui); box-shadow: var(--elev-2);
+}
+.jq-dn.is-merge .jq-dn-chip { right: 6px; top: 50%; transform: translateY(-50%); }
+.jq-dn.is-child .jq-dn-chip, .jq-dn.is-root .jq-dn-chip { right: 0; bottom: 5px; }
+.jq-dn.is-child .jq-dn-chip::before, .jq-dn.is-root .jq-dn-chip::before { content: "\21B3"; font-weight: 700; }
+.jq-dn.is-merge .jq-dn-chip::before { content: "\21E2"; font-weight: 700; }
+
+/* ── Iconos proporcionales a su texto ─────────────────────────────────────────────────────────────────────── */
+/* Cada icono mide --ico veces la letra que tiene al lado (antes eran del mismo tamaño o menores y se perdían).
+   Los iconos grandes de la cinta de opciones ya eran generosos y no se tocan. */
+:root { --ico: 1.32; }
+.jq-dock-toggle > i, .jq-dock-icon, .jq-reader-bar > i, .jq-reader-bar .jq-dock-toggle > i,
+.jq-dock-btn > i, .jq-filter > i, .jq-sets-title > i, .jq-status i, .jq-stat i,
+.jq-ra > i, .jq-star, .jq-star > i, .jq-mini > i, .jq-rootrow > i, .jq-mg-seg > i,
+.jq-tb > i, .jq-vb > i, .nav-link > i, .jq-top-btn > i, .jq-bb > i, .jq-tool > .fa-caret-down,
+.jq-team-chip > i, .jq-theme > i, .jq-scroll-btn > i, .jq-menu-item > i {
+  font-size: calc(1em * var(--ico)) !important; line-height: 1;
+}
+.jq-bb > i { font-size: calc(1em * var(--ico)) !important; }
+.jq-twisty { font-size: calc(1em * var(--ico)) !important; }
+.jq-side li.document-link .document-link-a::before { font-size: calc(1em * var(--ico)); vertical-align: -.08em; margin-right: .55rem; }
+.jq-side li.jq-tag-row .jq-dot { height: 1.35rem; flex-basis: 1.05rem; width: 1.05rem; }
+.jq-star { font-size: calc(1em * var(--ico)) !important; }
+.jq-side li.jq-tag-row, .jq-side li.jq-vrow, .jq-side li.document-link, .jq-side li.jq-rootrow { min-height: 2rem !important; }
+.jq-dock-btn { min-width: 1.7rem; height: 1.7rem; }
+.jq-tb { min-width: 1.9rem; }
+
+/* ── Escaneos con OCR: página original + texto encima ── */
+#document-contents .jq-page{position:relative;width:100%;margin:0 0 1.2rem;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 1px 4px rgba(20,24,30,.18)}
+#document-contents .jq-page>img{display:block;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#document-contents .jq-page .jq-ol{position:absolute;white-space:nowrap;transform-origin:0 0;color:transparent;cursor:text;font-family:var(--f-read,serif)}
+#document-contents .jq-page .jq-ol .highlight{background:color-mix(in srgb,var(--hl,#9CA2AE) 38%,transparent) !important;mix-blend-mode:multiply;border-radius:2px}
+#document-contents .jq-page .jq-ol::selection,#document-contents .jq-page .jq-ol *::selection{background:var(--sel);color:transparent}
+#document-contents.has-pages{max-width:none}
+
+/* ── Cinta: todos los botones grandes con la misma caja; el principal ya no ocupa todo el alto ── */
+.jq-ribbon .jq-group{align-items:flex-start}
+.jq-ribbon .jq-tools:not(.jq-stack){align-items:flex-start;gap:var(--s1)}
+.jq-ribbon .jq-tool{box-sizing:border-box;min-height:3.9rem;margin:0;align-self:flex-start}
+.jq-ribbon .jq-tool > i.fas:first-child{font-size:calc(1.6rem * 1) !important;height:1.7rem;line-height:1.7rem}
+.jq-ribbon .jq-tool-primary{background:color-mix(in srgb,var(--verdigris) 13%,transparent);border:1px solid color-mix(in srgb,var(--verdigris) 55%,transparent);color:var(--ink) !important;margin:0 var(--s1);min-width:5.25rem}
+.jq-ribbon .jq-tool-primary > i.fas:first-child,.jq-ribbon .jq-tool-primary i{color:var(--verdigris)}
+.jq-ribbon .jq-tool-primary:hover,.jq-ribbon .jq-tool-primary:focus{background:var(--verdigris);color:#fff !important}
+.jq-ribbon .jq-tool-primary:hover i,.jq-ribbon .jq-tool-primary:focus i{color:#fff}
+.jq-ribbon .jq-tool{height:6.2rem;min-height:6.2rem;justify-content:flex-start}
+.jq-ribbon .jq-tool span{-webkit-line-clamp:3}
+.jq-ribbon .jq-ribbon-body{height:7.7rem}
+
+/* ── Iconos de marca (logotipos de X y YouTube, con su color) ── */
+:root{--jq-i-x:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z'/%3E%3C/svg%3E");--jq-i-youtube:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z'/%3E%3C/svg%3E")}
+.fas.jq-brand-x::before,.fas.jq-brand-yt::before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.14em;background:var(--ic,currentColor);-webkit-mask:var(--jq-m) center/contain no-repeat;mask:var(--jq-m) center/contain no-repeat}
+.fas.jq-brand-x{--jq-m:var(--jq-i-x);--ic:var(--ink,#111)}
+.fas.jq-brand-yt{--jq-m:var(--jq-i-youtube);--ic:#E62117}
+:root[data-theme="dark"] .fas.jq-brand-x{--ic:#f2f2f2}
+/* Los botones principales de cada cinta (Textos/PDF, Nuevo código, Nuevo memo…) miden exactamente lo mismo */
+.jq-ribbon .jq-tool-primary{width:6.6rem;min-width:6.6rem;max-width:6.6rem;flex:0 0 6.6rem}
+
+/* arrastre táctil de códigos */
+.jq-touch-ghost{position:fixed;z-index:3000;pointer-events:none;transform:translate(-50%,-130%);padding:.35rem .7rem;border-radius:var(--radius);background:var(--ink,#222);color:#fff;font-size:.9rem;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.3);max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.jq-touch-dragging,body.jq-touch-dragging *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#tags-list li.jq-tag-row{-webkit-touch-callout:none}
+
+/* Variables y análisis */
+.jq-var-wrap { max-height: 60vh; overflow: auto; }
+.jq-var-table th, .jq-var-table td { white-space: nowrap; vertical-align: middle; }
+.jq-var-table thead th, .jq-var-wrap thead th { position: sticky; top: 0; background: var(--paper, #fff); z-index: 1; }
+.jq-var-table tbody th { position: sticky; left: 0; background: var(--paper, #fff); font-weight: 500; max-width: 16rem; overflow: hidden; text-overflow: ellipsis; }
+.jq-var-table .form-control { min-width: 8rem; }
+.jq-var-auto { color: var(--muted, #6b7280); background: rgba(0,0,0,.03); }
+.jq-row2 { display: flex; gap: .75rem; align-items: center; justify-content: space-between; padding: .15rem 0; }
+.jq-row2 > .form-group { flex: 1; }
+.jq-row2 select { max-width: 11rem; }
+.jq-hit { margin-bottom: .75rem; }
+.jq-hit ul { margin: .25rem 0 0; padding-left: 1.2rem; color: var(--muted, #6b7280); font-size: .9em; }
+
+/* Memos: mismas filas que Documentos y Códigos */
+.jq-side .list-group-item.memo-item { display: block !important; flex-direction: row; padding: .14rem .26rem .14rem 1.05rem !important; cursor: pointer; border-width: 0 !important; }
+.jq-side li.memo-item > .d-flex { align-items: center; gap: var(--s1); justify-content: flex-start; min-width: 0; }
+.jq-side li.memo-item .memo-title { flex: 1 1 auto !important; min-width: 0; display: block !important; font-size: 10.56px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jq-side li.memo-item:hover { background: color-mix(in srgb, var(--verdigris) 10%, transparent); }
+.jq-side li.memo-item.tag-current { background: color-mix(in srgb, var(--verdigris) 17%, transparent) !important; }
+.jq-side li.memo-item.tag-current .memo-title { font-weight: 700; }
+#memos-list.is-folded > li:not(.jq-rootrow) { display: none; }
+
+/* OCR: lecturas dudosas y modo «solo texto» */
+#document-contents .jq-page .jq-ol.jq-lc{box-shadow:0 2px 0 -0px color-mix(in srgb,#D97706 70%,transparent)}
+#document-contents.jq-textmode .jq-page{aspect-ratio:auto !important;height:auto !important;box-shadow:none;background:transparent;border-radius:0;margin:0 0 1.4rem;overflow:visible}
+#document-contents.jq-textmode .jq-page::before{content:attr(data-page) "";display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#667);margin:.2rem 0 .5rem;border-bottom:1px solid var(--rule,#ddd)}
+#document-contents.jq-textmode .jq-page>img{display:none}
+#document-contents.jq-textmode .jq-page .jq-ol{position:static !important;display:inline !important;left:auto !important;top:auto !important;height:auto !important;line-height:inherit !important;font-size:inherit !important;transform:none !important;white-space:normal !important;color:inherit !important;cursor:text}
+#document-contents.jq-textmode .jq-page .jq-ol.jq-lc{box-shadow:none;text-decoration:underline dotted #D97706;text-underline-offset:3px}
+#jq-v-mode.is-on{background:color-mix(in srgb,var(--verdigris) 16%,transparent)}
